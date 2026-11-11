@@ -14,54 +14,148 @@ export const SITE_CONFIG = {
   mediaPartnerContactUrl: "https://www.instagram.com/ristekftunnes/",
 };
 
+// ============================================================================
+// IDENTITAS KABINET
+// ============================================================================
+// ============================================================================
+// 1. IDENTITAS KABINET
+// ============================================================================
+export const CABINET_INFO = {
+  name: "Lentera Ukhuwah",
+  year: "2026",
+  hijriYear: "1447H / 1448H",
+  grandNarrative: "Menyalakan lentera keilmuan, memperkokoh pondasi keimanan, dan menghangatkan ikatan ukhuwah bagi seluruh sivitas akademika muslim Fakultas Teknik UNNES.",
+  philosophy: "Lentera melambangkan cahaya petunjuk dan harapan di tengah zaman yang dinamis, sementara Ukhuwah adalah energi persaudaraan yang memastikan tidak ada satu pun kader yang tertinggal dalam perjalanan dakwah ini.",
+  logoUrl: "/images/logo-kabinet.png",
+  // Tambahkan Visi Misi Kabinet di sini:
+  vision: "Menjadi wadah pembinaan dan pergerakan mahasiswa muslim Fakultas Teknik UNNES yang profesional, berkarakter Islami, dan unggul dalam menebar kebermanfaatan.",
+  missions: [
+    "Menyelenggarakan sistem pembinaan karakter (kaderisasi) yang berjenjang, komprehensif, dan berkelanjutan.",
+    "Mengoptimalkan peran masjid kampus sebagai pusat ibadah, diskusi intelektual, dan perajut ukhuwah mahasiswa.",
+    "Membangun pelayanan sosial dan kemanusiaan yang responsif terhadap dinamika kampus dan masyarakat.",
+    "Menjalin sinergi dan kolaborasi strategis dengan birokrasi, lembaga kemahasiswaan, dan alumni Fakultas Teknik.",
+    "Mewujudkan kemandirian finansial organisasi melalui unit usaha dan pengelolaan ekonomi kreatif yang profesional."
+  ]
+};
+
+// ============================================================================
+// 2. STRUKTUR PIMPINAN (BPH) - Format Instagram Feed
+// ============================================================================
 export const LEADERSHIP_CORE = [
-  { role: "Mas'ul (Ketua Umum)", name: "Rasyad Fatih Rabbani" },
-  { role: "Wamas'ul (Wakil Ketua)", name: "Kemaludin Yoga Pratama" },
-  { role: "Koordinator Akhwat (Korwat)", name: "Aisyah Nadhifah" },
-  { role: "Sekretaris Umum 1 & 2", name: "Risna Melani & Diah Ayu Ningtyas" },
-  { role: "Bendahara Umum 1 & 2", name: "Lulu Fauziah & Asma Nur Azizah" },
+  {
+    id: "masul",
+    role: "Mas'ul (Ketua Umum)",
+    name: "Rasyad Fatih Rabbani",
+    major: "Fakultas Teknik UNNES", // Lengkapi jurusannya nanti
+    quote: "Bergerak dengan ilmu, memimpin dengan keteladanan.",
+    image: "/images/placeholder-masul.jpg",
+    group: "top", // Muncul di baris paling atas
+  },
+  {
+    id: "wamasul",
+    role: "Wamas'ul (Wakil Ketua)",
+    name: "Kemaludin Yoga Pratama",
+    major: "Fakultas Teknik UNNES",
+    quote: "Membersamai setiap langkah, memastikan arah tetap lurus.",
+    image: "/images/placeholder-wamasul.jpg",
+    group: "top",
+  },
+  {
+    id: "korwat",
+    role: "Koordinator Akhwat (Korwat)",
+    name: "Aisyah Nadhifah",
+    major: "Fakultas Teknik UNNES",
+    quote: "Menjaga kehormatan dakwah muslimah, menguatkan dari dalam.",
+    image: "/images/placeholder-korwat.jpg",
+    group: "top",
+  },
+  {
+    id: "sekum",
+    role: "Sekretaris Umum 1 & 2",
+    name: "Risna Melani & Diah Ayu Ningtyas",
+    major: "Pengurus Inti",
+    quote: "Merawat memori organisasi, menata roda administrasi.",
+    image: "/images/placeholder-sekum.jpg",
+    group: "core", // Muncul di baris kedua
+  },
+  {
+    id: "bendum",
+    role: "Bendahara Umum 1 & 2",
+    name: "Lulu Fauziah & Asma Nur Azizah",
+    major: "Pengurus Inti",
+    quote: "Mengelola amanah umat dengan transparan dan berkah.",
+    image: "/images/placeholder-bendum.jpg",
+    group: "core",
+  },
 ];
 
+// ============================================================================
+// 3. ETALASE 8 DEPARTEMEN
+// ============================================================================
 export const DEPARTMENTS = [
   {
-    code: "01 / MIO",
+    id: "mio",
     name: "Manajemen Internal Organisasi",
-    focus: "Penjagaan soliditas internal, evaluasi LPJ Tengah Periode (LPJ TP), dan apresiasi Staff of Three Months (SOTM).",
+    alias: "MIO",
+    focus: "Soliditas & Apresiasi",
+    headName: "-", // Isi dengan nama Kadep jika ada
+    description: "Penjagaan soliditas internal, evaluasi LPJ Tengah Periode (LPJ TP), dan apresiasi Staff of Three Months (SOTM).",
   },
   {
-    code: "02 / KADERISASI",
+    id: "kaderisasi",
     name: "Departemen Kaderisasi",
-    focus: "Penyelenggara PKMIT 1, 2, dan 3, Training for Trainer (TFT) 2.0, MECCA RISTEK, serta SIMABA FT.",
+    alias: "Kader",
+    focus: "Regenerasi Kader",
+    headName: "-",
+    description: "Penyelenggara PKMIT 1, 2, dan 3, Training for Trainer (TFT) 2.0, MECCA RISTEK, serta SIMABA FT.",
   },
   {
-    code: "03 / SYIAR",
+    id: "syiar",
     name: "Departemen Syiar",
-    focus: "Penggerak kajian PECIS (Pembuka Cakrawala Islam), DIRTEK (Diskusi Ristek), dan syiar kreatif kampus.",
+    alias: "Syiar",
+    focus: "Kajian & Syiar Kreatif",
+    headName: "-",
+    description: "Penggerak kajian PECIS (Pembuka Cakrawala Islam), DIRTEK (Diskusi Ristek), dan syiar kreatif kampus.",
   },
   {
-    code: "04 / KEMUSLIMAHAN",
+    id: "kemuslimahan",
     name: "Departemen Kemuslimahan",
-    focus: "Wadah Muslimah Academy, Series Bincang di Ruang Perempuan, dan Saluran Kemuslimahan FT UNNES.",
+    alias: "Muslimah",
+    focus: "Wadah Pemberdayaan",
+    headName: "-",
+    description: "Wadah Muslimah Academy, Series Bincang di Ruang Perempuan, dan Saluran Kemuslimahan FT UNNES.",
   },
   {
-    code: "05 / PEMBINAAN",
+    id: "pembinaan",
     name: "Departemen Pembinaan",
-    focus: "Pengelolaan Grand Opening Mentoring, GERATIS (Gerakan Tilawah Al-Qur'an), Kabata, dan Tabata.",
+    alias: "Bina",
+    focus: "Mentoring & Al-Qur'an",
+    headName: "-",
+    description: "Pengelolaan Grand Opening Mentoring, GERATIS (Gerakan Tilawah Al-Qur'an), Kabata, dan Tabata.",
   },
   {
-    code: "06 / PELAYANAN UMAT",
+    id: "pelumat",
     name: "Departemen Pelayanan Umat",
-    focus: "Aksi Ristek Peduli (Karhutla Indonesia), RI-CYCLE (donasi barang layak pakai), Pekan Amal, dan Ristek Mengajar.",
+    alias: "Pelumat",
+    focus: "Sosial Kemanusiaan",
+    headName: "-",
+    description: "Aksi Ristek Peduli (Karhutla Indonesia), RI-CYCLE (donasi barang layak pakai), Pekan Amal, dan Ristek Mengajar.",
   },
   {
-    code: "07 / EKONOMI KREATIF",
+    id: "ekraf",
     name: "Departemen Ekonomi Kreatif",
-    focus: "Layanan kemandirian organisasi melalui Ristek Open Rental (proyektor, sound system, kamera, HT, tripod).",
+    alias: "Ekraf",
+    focus: "Kemandirian Dana",
+    headName: "-",
+    description: "Layanan kemandirian organisasi melalui Ristek Open Rental (proyektor, sound system, kamera, HT, tripod).",
   },
   {
-    code: "08 / KOMDIGI",
+    id: "komdigi",
     name: "Departemen Komunikasi & Digital",
-    focus: "Pengelolaan branding visual Lentera Ukhuwah, Video Profile, Ristek Reminder bulanan, dan relasi Media Partner.",
+    alias: "Komdigi",
+    focus: "Visual & Relasi",
+    headName: "-",
+    description: "Pengelolaan branding visual Lentera Ukhuwah, Video Profile, Ristek Reminder bulanan, dan relasi Media Partner.",
   },
 ];
 

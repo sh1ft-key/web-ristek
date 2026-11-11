@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, QrCode, Handshake, Package } from "lucide-react";
+import { ArrowUpRight, MapPin, Mail } from "lucide-react";
 import { SITE_CONFIG } from "@/data/ristek-data";
 
 export default function Footer() {
@@ -7,187 +7,137 @@ export default function Footer() {
 
   return (
     <footer className="bg-ristek-void text-surface border-t-4 border-ristek-gold relative overflow-hidden">
-      <div className="film-grain absolute inset-0 pointer-events-none" />
+      {/* Efek Tekstur Sinematik */}
+      <div className="film-grain absolute inset-0 pointer-events-none opacity-50" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-ristek-teal/50">
-          {/* Kolom 1: Identitas Kabinet Lentera Ukhuwah (5 Kolom) */}
-          <div className="lg:col-span-5 py-14 lg:pr-10 lg:border-r border-ristek-teal/50 space-y-6">
-            <div className="flex items-center gap-3.5">
+        <div className="py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 border-b border-ristek-teal/30">
+          
+          {/* Bagian Kiri: Identitas Utama (6 Kolom) */}
+          <div className="lg:col-span-6 space-y-8">
+            <div className="flex items-center gap-4">
               <div
                 aria-hidden="true"
-                className="w-10 h-12 bg-ristek-gold text-ristek-void mihrab-arch flex items-center justify-center font-extrabold text-lg"
+                className="w-12 h-14 bg-ristek-gold text-ristek-void mihrab-arch flex items-center justify-center font-extrabold text-xl shadow-lg"
               >
                 R
               </div>
               <div>
-                <span className="block font-extrabold text-xl tracking-tight text-surface">
+                <span className="block font-extrabold text-2xl tracking-tight text-surface">
                   {SITE_CONFIG.name}
                 </span>
-                <span className="block text-xs font-mono uppercase tracking-widest text-ristek-gold">
-                  {SITE_CONFIG.cabinetName} • {SITE_CONFIG.hijriYear}
+                <span className="block text-xs font-mono uppercase tracking-widest text-ristek-teal">
+                  FAKULTAS TEKNIK UNNES
                 </span>
               </div>
             </div>
 
-            <p className="font-editorial text-lg text-surface-muted leading-relaxed">
-              “Menyalakan lentera ilmu, iman, dan ukhuwah dari Masjid Baitul Al-Fikri untuk seluruh mahasiswa muslim Fakultas Teknik UNNES.”
-            </p>
+            <h3 className="font-editorial text-2xl sm:text-3xl text-surface-muted leading-relaxed max-w-lg">
+              “Mengakar pada keilmuan, teguh dalam keimanan, dan hangat dalam persaudaraan.”
+            </h3>
 
-            <p className="text-xs font-mono text-divider">
-              Basis Kegiatan: {SITE_CONFIG.mosqueBase}
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <a
-                href={SITE_CONFIG.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-11 inline-flex items-center gap-2 bg-ristek-deep hover:bg-ristek-teal text-surface text-xs font-mono font-bold uppercase tracking-wider px-4 py-2.5 border border-ristek-gold/40 rounded-xs transition-colors duration-200"
-              >
-                <span>Instagram {SITE_CONFIG.instagramHandle}</span>
-                <ArrowUpRight aria-hidden="true" className="w-4 h-4 text-ristek-gold" />
-              </a>
-              <a
-                href={SITE_CONFIG.recruitmentFormUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-11 inline-flex items-center gap-2 bg-ristek-gold hover:bg-ristek-gold/90 text-ristek-void text-xs font-mono font-extrabold uppercase tracking-wider px-4 py-2.5 rounded-xs transition-colors duration-200"
-              >
-                <span>Oprec Ristek 2026</span>
-                <ArrowUpRight aria-hidden="true" className="w-4 h-4" />
-              </a>
+            {/* Kontak & Lokasi */}
+            <div className="space-y-4 pt-2">
+              <div className="flex items-start gap-3 text-sm text-divider font-mono">
+                <MapPin className="w-5 h-5 text-ristek-teal shrink-0" />
+                <p>
+                  Sekretariat Ristek FT<br />
+                  {SITE_CONFIG.mosqueBase}<br />
+                  Kampus Timur UNNES, Sekaran, Gunungpati
+                </p>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-divider font-mono">
+                <Mail className="w-5 h-5 text-ristek-teal shrink-0" />
+                <a href="mailto:ristekft@gmail.com" className="hover:text-ristek-gold transition-colors">
+                  ristekft@gmail.com
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* Kolom 2: 8 Departemen & Program Asli (4 Kolom) */}
-          <div className="lg:col-span-4 py-14 lg:px-10 border-t lg:border-t-0 lg:border-r border-ristek-teal/50 grid grid-cols-2 gap-8 text-sm">
+          {/* Bagian Kanan: Menu Cepat & Sosial Media (6 Kolom) */}
+          <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            {/* Jelajahi */}
             <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold mb-4">
-                01 / Departemen
-              </h2>
-              <ul className="space-y-1 text-divider text-xs">
-                <li>
-                  <Link href="/pengurus" className="min-h-11 inline-flex items-center hover:text-ristek-gold">
-                    MIO & Kaderisasi
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/pengurus" className="min-h-11 inline-flex items-center hover:text-ristek-gold">
-                    Syiar & Pembinaan
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/pengurus" className="min-h-11 inline-flex items-center hover:text-ristek-gold">
-                    Kemuslimahan
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/pengurus" className="min-h-11 inline-flex items-center hover:text-ristek-gold">
-                    Pelumat, Ekraf & Komdigi
-                  </Link>
-                </li>
+              <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold mb-6">
+                Jelajahi
+              </h4>
+              <ul className="space-y-3 text-sm text-surface/80">
+                <li><Link href="/" className="hover:text-ristek-teal transition-colors">Beranda</Link></li>
+                <li><Link href="/tentang" className="hover:text-ristek-teal transition-colors">Tentang Kami</Link></li>
+                <li><Link href="/program" className="hover:text-ristek-teal transition-colors">Program & Agenda</Link></li>
+                <li><Link href="/galeri" className="hover:text-ristek-teal transition-colors">Galeri & Arsip</Link></li>
               </ul>
             </div>
 
+            {/* Aksi & Layanan */}
             <div>
-              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold mb-4">
-                02 / Agenda Utama
-              </h2>
-              <ul className="space-y-1 text-divider text-xs">
-                <li>
-                  <Link href="/program-kerja" className="min-h-11 inline-flex items-center hover:text-ristek-gold">
-                    PECIS, GERATIS & DIRTEK
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/program-kerja" className="min-h-11 inline-flex items-center hover:text-ristek-gold">
-                    PKMIT 1–3 & SIMABA FT
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/program-kerja" className="min-h-11 inline-flex items-center hover:text-ristek-gold">
-                    Muslimah Academy
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/program-kerja" className="min-h-11 inline-flex items-center hover:text-ristek-gold">
-                    Gebyar Ramadhan (GRT)
-                  </Link>
-                </li>
+              <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold mb-6">
+                Layanan
+              </h4>
+              <ul className="space-y-3 text-sm text-surface/80">
+                <li><Link href="/kontak" className="hover:text-ristek-teal transition-colors">Kontak Medpart</Link></li>
+                <li><Link href="/donasi" className="hover:text-ristek-teal transition-colors">Donasi QRIS</Link></li>
+                <li><Link href="/kontak" className="hover:text-ristek-teal transition-colors">Ristek Open Rental</Link></li>
               </ul>
             </div>
-          </div>
 
-          {/* Kolom 3: Pintasan Ristek Peduli, Open Rental & Medpart (3 Kolom) */}
-          <div className="lg:col-span-3 py-14 lg:pl-8 border-t lg:border-t-0 border-ristek-teal/50 flex flex-col justify-between space-y-4">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold">
-              03 / Layanan Umat & Ekraf
-            </h2>
-
-            <Link
-              href="/kontak"
-              className="block p-3.5 bg-ristek-deep/80 hover:bg-ristek-teal/80 border border-ristek-gold/30 rounded-xs transition-colors duration-200"
-            >
-              <div className="flex items-center justify-between text-ristek-gold mb-1">
-                <span className="text-xs font-mono font-bold uppercase">
-                  QRIS Peduli & RI-CYCLE
-                </span>
-                <QrCode aria-hidden="true" className="w-4 h-4" />
+            {/* Sosial Media (Full lebar di mobile, 1 kolom di desktop) */}
+            <div className="col-span-2 sm:col-span-1">
+              <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold mb-6">
+                Sosial Media
+              </h4>
+              <div className="flex flex-col gap-3">
+                <a
+                  href={SITE_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-surface/80 hover:text-ristek-teal transition-colors group"
+                >
+                  <svg className="w-4 h-4 text-ristek-teal group-hover:text-ristek-gold transition-colors" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  <span>Instagram</span>
+                  <ArrowUpRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                </a>
+                <a
+                  href="https://youtube.com/@ristekftunnes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-surface/80 hover:text-ristek-teal transition-colors group"
+                >
+                  <svg className="w-4 h-4 text-ristek-teal group-hover:text-ristek-gold transition-colors" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                  </svg>
+                  <span>YouTube</span>
+                  <ArrowUpRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                </a>
+                <a
+                  href="https://tiktok.com/@ristekftunnes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-surface/80 hover:text-ristek-teal transition-colors group"
+                >
+                  <svg className="w-4 h-4 text-ristek-teal group-hover:text-ristek-gold transition-colors" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                  </svg>
+                  <span>TikTok</span>
+                  <ArrowUpRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
+                </a>
               </div>
-              <p className="text-xs text-surface-muted leading-relaxed">
-                Donasi Karhutla Indonesia (CP: Ilham) & barang layak pakai.
-              </p>
-            </Link>
-
-            <Link
-              href="/kontak"
-              className="block p-3.5 bg-ristek-deep/80 hover:bg-ristek-teal/80 border border-ristek-teal rounded-xs transition-colors duration-200"
-            >
-              <div className="flex items-center justify-between text-ristek-gold mb-1">
-                <span className="text-xs font-mono font-bold uppercase">
-                  Ristek Open Rental
-                </span>
-                <Package aria-hidden="true" className="w-4 h-4" />
-              </div>
-              <p className="text-xs text-surface-muted leading-relaxed">
-                Sewa proyektor, layar, sound portable, mic, kamera & HT.
-              </p>
-            </Link>
-
-            <Link
-              href="/kontak"
-              className="block p-3.5 bg-ristek-deep/80 hover:bg-ristek-teal/80 border border-ristek-teal rounded-xs transition-colors duration-200"
-            >
-              <div className="flex items-center justify-between text-ristek-gold mb-1">
-                <span className="text-xs font-mono font-bold uppercase">
-                  Media Partner
-                </span>
-                <Handshake aria-hidden="true" className="w-4 h-4" />
-              </div>
-              <p className="text-xs text-surface-muted leading-relaxed">
-                Sinergi publikasi event kampus, Munas MEF & volunteer.
-              </p>
-            </Link>
+            </div>
           </div>
         </div>
 
-        {/* Baris Bawah: Tipografi Monumental & Copyright */}
-        <div className="py-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
-          <div>
-            <p className="text-xs font-mono uppercase tracking-widest text-ristek-gold">
-              {SITE_CONFIG.cabinetName} • {SITE_CONFIG.anniversary}
-            </p>
-            <p className="text-3xl sm:text-5xl font-extrabold tracking-tighter text-surface/90 mt-1">
-              RISTEK FT UNNES.
-            </p>
-          </div>
-          <div className="text-xs font-mono text-divider space-y-1 md:text-right">
-            <p>© {currentYear} {SITE_CONFIG.name}. Masjid Baitul Al-Fikri FT UNNES, Semarang.</p>
-            <p className="text-ristek-gold">
-              Ruang Tumbuh — Ilmu, Iman, Ukhuwah.
-            </p>
-          </div>
+        {/* Baris Bawah: Copyright */}
+        <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-divider">
+          <p>© {currentYear} {SITE_CONFIG.name}. Hak Cipta Dilindungi.</p>
+          <p className="text-ristek-teal/80 text-center md:text-right">
+            Dikelola oleh Departemen Pelumat, Ekraf & Komdigi
+          </p>
         </div>
       </div>
     </footer>

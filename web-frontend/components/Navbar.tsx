@@ -3,16 +3,14 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
-import { SITE_CONFIG } from "@/data/ristek-data";
+import { Menu, X, ArrowUpRight, Heart, Phone } from "lucide-react";
 
+// Menu navigasi yang disederhanakan ala Rispol
 const NAV_LINKS = [
   { href: "/", label: "Beranda" },
-  { href: "/tentang", label: "Tentang" },
-  { href: "/program-kerja", label: "Program" },
-  { href: "/berita", label: "Publikasi" },
-  { href: "/agenda", label: "Reminder" },
-  { href: "/galeri", label: "Jurnal" },
+  { href: "/tentang", label: "Tentang Kami" },
+  { href: "/program", label: "Program & Agenda" },
+  { href: "/galeri", label: "Galeri & Arsip" },
 ];
 
 export default function Navbar() {
@@ -42,7 +40,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="min-w-11 min-h-11 inline-flex items-center justify-center group"
+          className="min-w-11 min-h-11 inline-flex items-center gap-3 group"
           aria-label="Beranda Ristek FT UNNES"
         >
           <div
@@ -55,6 +53,12 @@ export default function Navbar() {
           >
             R
           </div>
+          {/* Teks logo opsional, disembunyikan di HP */}
+          <span className={`hidden sm:block font-bold text-sm tracking-widest transition-colors duration-300 ${
+              isScrolled ? "text-ink" : "text-surface"
+          }`}>
+            RISTEK FT
+          </span>
         </Link>
 
         {/* Navigasi Desktop dengan Animasi Garis Bawah */}
@@ -96,39 +100,38 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Tombol Aksi Kanan (Desktop) - Premium Hover Styles */}
-        <div className="hidden lg:flex items-center gap-3">
-          {/* Ghost Button: Inversi warna saat di-hover */}
+        {/* Tombol Aksi Kanan (Desktop) */}
+        <div className="hidden lg:flex items-center gap-4">
+          {/* Ghost Button: Kontak */}
           <Link
             href="/kontak"
-            className={`min-h-11 inline-flex items-center px-4 text-xs font-mono font-bold uppercase tracking-wider rounded-xs border transition-all duration-300 ${
+            className={`flex items-center gap-1.5 min-h-11 px-3 text-xs font-mono font-bold uppercase tracking-wider rounded-xs transition-colors duration-300 ${
               isScrolled
-                ? "border-ristek-deep text-ristek-deep hover:bg-ristek-deep hover:text-surface"
-                : "border-ristek-teal text-surface hover:bg-surface hover:text-ristek-deep"
+                ? "text-ink-muted hover:text-ristek-deep"
+                : "text-surface/80 hover:text-surface"
             }`}
           >
-            QRIS & Rental
+            <Phone className="w-4 h-4" />
+            <span>Kontak</span>
           </Link>
           
-          {/* Solid Button: Ikon panah meluncur diagonal (group-hover) */}
-          <a
-            href={SITE_CONFIG.recruitmentFormUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* Solid Button: Donasi */}
+          <Link
+            href="/donasi"
             className={`group min-h-11 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider px-5 rounded-xs transition-all duration-300 shadow-sm hover:shadow-md ${
               isScrolled
                 ? "bg-ristek-deep text-surface hover:bg-ristek-teal"
                 : "bg-ristek-gold text-ristek-void hover:bg-surface"
             }`}
           >
-            <span>Oprec 2026</span>
-            <ArrowUpRight
-              aria-hidden="true"
-              className={`w-4 h-4 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 ${
+            <Heart 
+              aria-hidden="true" 
+              className={`w-4 h-4 transition-transform duration-300 group-hover:scale-110 ${
                 isScrolled ? "text-ristek-gold group-hover:text-surface" : "text-ristek-void group-hover:text-ristek-deep"
               }`}
             />
-          </a>
+            <span>Donasi</span>
+          </Link>
         </div>
 
         {/* Tombol Hamburger Mobile */}
@@ -183,22 +186,19 @@ export default function Navbar() {
             <Link
               href="/kontak"
               onClick={() => setMobileOpen(false)}
-              className="min-h-11 inline-flex items-center justify-center border border-ristek-deep text-ristek-deep hover:bg-ristek-deep hover:text-surface text-xs font-mono font-bold uppercase tracking-wider px-4 rounded-xs transition-colors duration-300"
+              className="min-h-11 inline-flex items-center justify-center gap-2 border border-ristek-deep text-ristek-deep hover:bg-ristek-deep hover:text-surface text-xs font-mono font-bold uppercase tracking-wider px-4 rounded-xs transition-colors duration-300"
             >
-              QRIS & Open Rental
+              <Phone className="w-4 h-4" />
+              <span>Kontak</span>
             </Link>
-            <a
-              href={SITE_CONFIG.recruitmentFormUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/donasi"
+              onClick={() => setMobileOpen(false)}
               className="group min-h-11 inline-flex items-center justify-center gap-2 bg-ristek-deep hover:bg-ristek-teal text-surface text-xs font-extrabold uppercase tracking-wider px-5 rounded-xs transition-colors duration-300"
             >
-              <span>Oprec 2026</span>
-              <ArrowUpRight 
-                aria-hidden="true" 
-                className="w-4 h-4 text-ristek-gold transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1" 
-              />
-            </a>
+              <Heart className="w-4 h-4 text-ristek-gold" />
+              <span>Donasi</span>
+            </Link>
           </div>
         </div>
       )}
