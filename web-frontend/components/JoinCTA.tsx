@@ -8,11 +8,6 @@ export default function JoinCTA() {
       <div className="absolute inset-0 bg-gradient-to-br from-ristek-deep to-ristek-void pointer-events-none z-0" />
       <div className="film-grain absolute inset-0 pointer-events-none opacity-40 z-0" />
 
-      {/* Tipografi Raksasa Dekoratif di Background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[12vw] font-extrabold text-surface font-mono opacity-5 whitespace-nowrap pointer-events-none select-none z-0">
-        RUANG TUMBUH
-      </div>
-
       <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center space-y-8">
         {/* Label Atas */}
         

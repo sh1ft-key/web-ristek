@@ -409,3 +409,117 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     imagePlaceholderLabel: "Foto Studi Banding RISTEK x KIFS (/public/images/stuban-kifs.jpg)",
   },
 ];
+
+export interface GalleryPhoto {
+  code: string;
+  title: string;
+  category: string;
+  date: string;
+  caption: string;
+  image?: string;
+  previewAspect: string;
+}
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    code: "DOC-01",
+    title: "Sahur on the Road Ristek x BEM FT",
+    category: "Kolaborasi",
+    date: "Ramadhan 1447H",
+    caption:
+      "Aksi berbagi santap sahur dan perajut ukhuwah lintas lembaga kemahasiswaan Fakultas Teknik UNNES.",
+    previewAspect: "aspect-[16/10]",
+  },
+  {
+    code: "DOC-02",
+    title: "Kajian PECIS: Sentuh Iman",
+    category: "Syiar",
+    date: "Maret 2026",
+    caption:
+      "Lingkar kajian rutin Pembuka Cakrawala Islam bersama mahasiswa muslim lintas jurusan di Masjid Baitul Al-Fikri.",
+    previewAspect: "aspect-[4/5]",
+  },
+  {
+    code: "DOC-03",
+    title: "Penyaluran Ristek Peduli & RI-CYCLE",
+    category: "Pelumat",
+    date: "Februari 2026",
+    caption:
+      "Penggalangan donasi kemanusiaan dan pengumpulan barang layak pakai dari sivitas akademika Teknik.",
+    previewAspect: "aspect-[4/3]",
+  },
+  {
+    code: "DOC-04",
+    title: "Barakallahu Fiikum PKMIT 3",
+    category: "Kaderisasi",
+    date: "Januari 2026",
+    caption:
+      "Pelatihan Kepemimpinan Mahasiswa Islam Teknik tingkat lanjut sebagai kawah candradimuka kader Ristek.",
+    previewAspect: "aspect-[3/4]",
+  },
+  {
+    code: "DOC-05",
+    title: "Grand Opening Mentoring FT",
+    category: "Pembinaan",
+    date: "Februari 2026",
+    caption:
+      "Pembukaan kelompok mentoring keislaman mahasiswa baru Fakultas Teknik UNNES.",
+    previewAspect: "aspect-[16/9]",
+  },
+  {
+    code: "DOC-06",
+    title: "Muslimah Academy: Ruang Perempuan",
+    category: "Kemuslimahan",
+    date: "Maret 2026",
+    caption:
+      "Diskusi kemuslimahan dan peningkatan kapasitas mahasiswi muslimah teknik.",
+    previewAspect: "aspect-square",
+  },
+];
+
+// ============================================================================
+// 6. ARSIP DRIVE / DATABASE KABINET
+// ============================================================================
+export const DRIVE_ARCHIVES = [
+  {
+    id: "arsip-2026",
+    year: "2026",
+    cabinetName: "Lentera Ukhuwah",
+    type: "Kabinet Berjalan",
+    description:
+      "Arsip aktif surat-menyurat, proposal kegiatan, dokumentasi agenda bulanan, dan press release periode berjalan.",
+    link: "https://drive.google.com",
+  },
+  {
+    id: "arsip-2025",
+    year: "2025",
+    cabinetName: "Sinergi Karya",
+    type: "Arsip Demisioner",
+    description: "Kumpulan LPJ, Surat Menyurat, Proposal, dan Dokumentasi Mentah kegiatan selama periode 2025.",
+    link: "https://drive.google.com/drive/u/0/folders/contoh-link-2025",
+  },
+  {
+    id: "arsip-2024",
+    year: "2024",
+    cabinetName: "Inspirasi Madani",
+    type: "Arsip Demisioner",
+    description: "Database terpadu Kabinet Inspirasi Madani, mencakup administrasi MIO dan media publikasi Komdigi.",
+    link: "https://drive.google.com/drive/u/0/folders/contoh-link-2024",
+  },
+  {
+    id: "arsip-2023",
+    year: "2023",
+    cabinetName: "Titik Kumpul",
+    type: "Arsip Demisioner",
+    description: "Dokumentasi program kerja unggulan, notulensi syuro, dan laporan keuangan bendahara.",
+    link: "https://drive.google.com/drive/u/0/folders/contoh-link-2023",
+  },
+  {
+    id: "arsip-2022",
+    year: "2022",
+    cabinetName: "Langkah Harmoni",
+    type: "Arsip Demisioner",
+    description: "Arsip transisi pasca-pandemi, meliputi SOP organisasi dan cetak biru kaderisasi Ristek FT.",
+    link: "https://drive.google.com/drive/u/0/folders/contoh-link-2022",
+  },
+];

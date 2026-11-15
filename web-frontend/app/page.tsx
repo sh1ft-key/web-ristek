@@ -5,11 +5,13 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  Calendar,
   Image as ImageIcon,
+  MapPin,
 } from "lucide-react";
 import {
+  AGENDAS,
   PROGRAMS,
-  ARTICLES,
 } from "@/data/ristek-data";
 import JoinCTA from "@/components/JoinCTA";
 
@@ -103,9 +105,6 @@ export default function HomePage() {
     const y = ((e.clientY - rect.top) / rect.height - 0.5) * -8;
     setMouseTilt({ x, y });
   };
-
-  const featuredArticle = ARTICLES.find((a) => a.featured) || ARTICLES[0];
-  const otherArticles = ARTICLES.filter((a) => a.slug !== featuredArticle.slug);
 
   return (
     <main className="overflow-x-hidden">
@@ -321,170 +320,81 @@ export default function HomePage() {
       </section>
 
       {/* =================================================================
-          2. SOROTAN PROGRAM & AGENDA (STAGGERED EDITORIAL CARDS)
+          2. SOROTAN PROGRAM & AGENDA TERBARU (HORIZONTAL SLIDER)
           ================================================================= */}
-      <section className="bg-surface-muted py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-divider/50 relative overflow-hidden">
-        <div className="absolute -top-10 -right-20 text-[12rem] font-extrabold text-surface font-mono opacity-40 pointer-events-none select-none">
-          02
-        </div>
-
+      <section className="bg-surface-muted py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-t border-divider/50 relative overflow-hidden">
+        
         <div className="max-w-7xl mx-auto relative z-10">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-              <div className="max-w-xl">
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight tracking-tight">
-                  Program & Agenda.
-                </h2>
-              </div>
-              <Link
-                href="/program"
-                className="group min-h-12 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-ink hover:text-ristek-teal border-b-2 border-ink hover:border-ristek-teal pb-2 transition-all duration-300"
-              >
-                <span>Lihat Semua Program</span>
-                <ArrowRight aria-hidden="true" className="w-4 h-4 transform group-hover:translate-x-2 transition-transform duration-300" />
-              </Link>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-            {PROGRAMS.slice(0, 3).map((prog, index) => (
-              <Reveal key={prog.id} delay={index * 150} className="h-full">
-                <div className="group h-full relative bg-surface border border-divider hover:border-ristek-teal/60 rounded-xs flex flex-col overflow-hidden transition-all duration-500 ease-out hover:shadow-2xl hover:-translate-y-2">
-                  {/* Nomor Urut Elegan di Kiri Atas */}
-                  <div className="absolute top-4 left-4 z-20 text-xs font-mono font-extrabold text-surface bg-ristek-void/80 px-2.5 py-1 backdrop-blur-md transition-colors duration-300 group-hover:bg-ristek-gold group-hover:text-ristek-void">
-                    0{index + 1}
-                  </div>
-
-                  {/* Gambar Program dengan Efek Zoom */}
-                  <div className="h-56 bg-ristek-deep relative overflow-hidden">
-                    <div className="absolute inset-0 bg-ristek-void/60 group-hover:bg-ristek-void/20 transition-colors duration-500 z-10" />
-                    <div className="absolute inset-0 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-700 ease-out z-0">
-                      <ImageIcon className="w-16 h-16 text-surface opacity-20" />
-                    </div>
-
-                    {/* Badge Highlight di Kanan Bawah Gambar */}
-                    <div className="absolute bottom-4 right-4 z-20">
-                      <span className="bg-ristek-gold text-ristek-void text-[10px] font-extrabold uppercase px-3 py-1 rounded-sm shadow-md">
-                        {prog.highlightTag}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-8 flex-1 flex flex-col bg-surface z-20 relative">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-ristek-teal mb-3">
-                      DEPT. {prog.department}
-                    </span>
-                    <h3 className="text-2xl font-extrabold text-ink mb-4 group-hover:text-ristek-deep transition-colors leading-snug">
-                      {prog.title}
-                    </h3>
-                    <p className="text-sm text-ink-muted leading-relaxed flex-1">
-                      {prog.summary}
-                    </p>
-
-                    {/* Footer Kartu Interaktif */}
-                    <div className="mt-6 pt-4 border-t border-divider/60 flex items-center justify-between text-xs font-mono font-bold text-ink-muted group-hover:text-ristek-deep transition-colors">
-                      <span>DETAIL PROGRAM</span>
-                      <ArrowUpRight className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-ristek-teal" />
-                    </div>
-
-                    {/* Garis pemisah aksen saat hover */}
-                    <div className="absolute bottom-0 left-0 w-0 h-1 bg-ristek-teal group-hover:w-full transition-all duration-500 ease-out" />
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =================================================================
-          3. INFORMASI & ARSIP TERKINI (MAGAZINE LAYOUT)
-          ================================================================= */}
-      <section className="py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-t border-divider">
-        <div className="max-w-7xl mx-auto">
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
               <div>
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight tracking-tight">
-                  Berita Terkini.
+                <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">
+                  Program Terkini
                 </h2>
               </div>
-              <Link
-                href="/galeri"
-                className="group min-h-12 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-ink hover:text-ristek-teal border-b-2 border-ink hover:border-ristek-teal pb-2 transition-all duration-300"
-              >
-                <span>Baca Berita Lainnya</span>
-                <ArrowRight aria-hidden="true" className="w-4 h-4 transform group-hover:translate-x-2 transition-transform duration-300" />
-              </Link>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            
-            {/* Berita Utama (Featured - Kolom Kiri, 7 Span) */}
-            <Reveal direction="left" delay={100} className="lg:col-span-7">
-              <article className="group cursor-pointer flex flex-col">
-                <div className="relative w-full aspect-video bg-ristek-void overflow-hidden rounded-xs mb-6 shadow-md">
-                  <div className="absolute inset-0 bg-surface/10 group-hover:bg-transparent transition-colors duration-500 z-10" />
-                  <div className="absolute inset-0 flex items-center justify-center transform group-hover:scale-105 transition-transform duration-700 ease-out z-0">
-                    <ImageIcon className="w-20 h-20 text-surface opacity-30" />
-                  </div>
-                  <div className="absolute top-6 left-6 z-20 flex items-center gap-3">
-                    <span className="bg-ristek-gold text-ristek-void text-xs font-mono font-extrabold uppercase px-3 py-1 shadow-md">
-                      {featuredArticle.badge}
-                    </span>
-                  </div>
-                </div>
+          {/* =============================================================
+              SLIDER PROGRAM TERBARU (HORIZONTAL SCROLL)
+              ============================================================= */}
+          <div className="mb-24 relative">
 
-                <div className="space-y-4 pr-0 lg:pr-8">
-                  <span className="text-xs font-mono text-ink-muted block">
-                    DITERBITKAN — {featuredArticle.dateLabel}
+            {/* Track Horizontal (Bisa digeser pakai mouse/touch) */}
+            <div className="flex gap-6 overflow-x-auto pb-8 pt-4 snap-x snap-mandatory scrollbar-none" style={{ scrollbarWidth: "none" }}>
+              {PROGRAMS.slice(0, 5).map((prog, index) => (
+                <Reveal
+                  key={prog.id}
+                  delay={index * 100}
+                  direction="right"
+                  className="snap-center shrink-0 w-[280px] sm:w-[340px]"
+                >
+                    {/* Cover Kartu */}
+                    <div className="relative h-48 bg-ristek-deep overflow-hidden">
+                      <div className="absolute inset-0 bg-gradient-to-t from-ristek-void via-ristek-void/40 to-transparent z-10" />
+                      <div className="absolute inset-0 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <ImageIcon className="w-12 h-12 text-surface/20" />
+                      </div>
+                      <div className="absolute top-4 right-4 z-20">
+                        <span className="bg-ristek-gold text-ristek-void text-[10px] font-mono font-extrabold uppercase px-2.5 py-1 rounded-sm shadow-md">
+                          {prog.highlightTag}
+                        </span>
+                      </div>
+                      {/* Nomor Urut */}
+                      <div className="absolute bottom-4 left-5 z-20 text-3xl font-extrabold font-mono text-surface/20 group-hover:text-surface/40 transition-colors">
+                        0{index + 1}
+                      </div>
+                    </div>
+
+                    {/* Deskripsi Kartu */}
+                    <div className="p-6 relative">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-ristek-gold mb-2 block">
+                        {prog.department}
+                      </span>
+                      <h4 className="text-xl font-extrabold text-ink group-hover:text-ristek-deep leading-snug mb-3 transition-colors">
+                        {prog.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-ink-muted line-clamp-2 leading-relaxed">
+                        {prog.summary}
+                      </p>
+                    </div>
+                </Reveal>
+              ))}
+              
+              {/* Kartu View All di ujung kanan */}
+              <Reveal delay={600} direction="right" className="snap-center shrink-0 w-[200px] flex items-center justify-center">
+                <Link href="/program" className="group flex flex-col items-center justify-center gap-3 text-ink-muted hover:text-ristek-teal transition-colors p-6">
+                  <div className="w-14 h-14 rounded-full border-2 border-dashed border-current flex items-center justify-center group-hover:scale-110 group-hover:bg-ristek-teal/10 transition-all duration-300">
+                    <ArrowRight className="w-6 h-6" />
+                  </div>
+                  <span className="text-xs font-mono font-bold uppercase tracking-widest text-center">
+                    Lihat<br/>Program Lainnya
                   </span>
-                  <h3 className="text-3xl sm:text-4xl font-extrabold text-ink leading-[1.15] group-hover:text-ristek-deep transition-colors">
-                    <Link href={`/berita/${featuredArticle.slug}`}>
-                      {featuredArticle.title}
-                    </Link>
-                  </h3>
-                  <p className="font-editorial text-lg text-ink-muted leading-relaxed">
-                    {featuredArticle.excerpt}
-                  </p>
-                </div>
-              </article>
-            </Reveal>
-
-            {/* List Berita Lainnya (Kolom Kanan, 5 Span) */}
-            <div className="lg:col-span-5 flex flex-col justify-between">
-              <div className="divide-y divide-divider border-t-2 border-b border-ink/10">
-                {otherArticles.slice(0, 4).map((art, idx) => (
-                  <Reveal key={art.slug} direction="right" delay={150 + idx * 120}>
-                    <article className="py-6 group cursor-pointer">
-                      <Link
-                        href={`/berita/${art.slug}`}
-                        className="flex items-center justify-between gap-4 transition-transform duration-300 ease-out group-hover:translate-x-2"
-                      >
-                        <div>
-                          <div className="flex items-center gap-3 mb-2.5">
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-ristek-teal">
-                              {art.badge}
-                            </span>
-                            <div className="w-1 h-1 rounded-full bg-divider" />
-                            <span className="text-[10px] font-mono text-ink-muted uppercase">
-                              {art.dateLabel}
-                            </span>
-                          </div>
-                          <h4 className="text-xl font-extrabold text-ink group-hover:text-ristek-deep transition-colors leading-snug">
-                            {art.title}
-                          </h4>
-                        </div>
-                        <ArrowUpRight className="w-5 h-5 shrink-0 text-ristek-teal opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                      </Link>
-                    </article>
-                  </Reveal>
-                ))}
-              </div>
+                </Link>
+              </Reveal>
             </div>
-
           </div>
+          
         </div>
       </section>
 
