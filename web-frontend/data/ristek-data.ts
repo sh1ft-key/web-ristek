@@ -28,13 +28,12 @@ export const CABINET_INFO = {
   philosophy: "Lentera melambangkan cahaya petunjuk dan harapan di tengah zaman yang dinamis, sementara Ukhuwah adalah energi persaudaraan yang memastikan tidak ada satu pun kader yang tertinggal dalam perjalanan dakwah ini.",
   logoUrl: "/images/logo-kabinet.png",
   // Tambahkan Visi Misi Kabinet di sini:
-  vision: "Menjadi wadah pembinaan dan pergerakan mahasiswa muslim Fakultas Teknik UNNES yang profesional, berkarakter Islami, dan unggul dalam menebar kebermanfaatan.",
+  vision: "Menjadi wadah pergerakan mahasiswa muslim Fakultas Teknik UNNES yang mengakar pada keilmuan, kokoh dalam keimanan, dan terdepan menebar kebermanfaatan.",
   missions: [
-    "Menyelenggarakan sistem pembinaan karakter (kaderisasi) yang berjenjang, komprehensif, dan berkelanjutan.",
-    "Mengoptimalkan peran masjid kampus sebagai pusat ibadah, diskusi intelektual, dan perajut ukhuwah mahasiswa.",
-    "Membangun pelayanan sosial dan kemanusiaan yang responsif terhadap dinamika kampus dan masyarakat.",
-    "Menjalin sinergi dan kolaborasi strategis dengan birokrasi, lembaga kemahasiswaan, dan alumni Fakultas Teknik.",
-    "Mewujudkan kemandirian finansial organisasi melalui unit usaha dan pengelolaan ekonomi kreatif yang profesional."
+    "Menyelenggarakan kaderisasi berjenjang dan berkelanjutan yang mencetak pemimpin muslim berintegritas di Fakultas Teknik.",
+    "Menghadirkan syiar Islam kampus yang inklusif, kreatif, dan relevan melalui kajian rutin serta media digital.",
+    "Mengoptimalkan pembinaan ruhiyah dan pemberdayaan kemuslimahan yang suportif bagi mahasiswi teknik.",
+    "Memperluas dampak sosial lewat aksi kemanusiaan responsif serta penguatan kemandirian finansial berbasis ekonomi kreatif."
   ]
 };
 
@@ -90,9 +89,37 @@ export const LEADERSHIP_CORE = [
 ];
 
 // ============================================================================
+export interface DepartmentStaffMember {
+  role: string;
+  name: string;
+}
+
+export interface RistekDepartment {
+  id: string;
+  name: string;
+  alias: string;
+  focus: string;
+  headName: string;
+  description: string;
+  code?: string;
+  staff?: DepartmentStaffMember[];
+}
+
+export const DEFAULT_DEPARTMENT_STAFF: {
+  role: string;
+  nameTemplate: string;
+}[] = [
+  { role: "Kepala Departemen", nameTemplate: "Kadep {department}" },
+  { role: "Sekretaris Dept.", nameTemplate: "Sekdep {department}" },
+  { role: "Staff Ahli", nameTemplate: "Anggota Staff 01" },
+  { role: "Staff Ahli", nameTemplate: "Anggota Staff 02" },
+  { role: "Staff Muda", nameTemplate: "Anggota Staff 03" },
+  { role: "Staff Muda", nameTemplate: "Anggota Staff 04" },
+];
+
 // 3. ETALASE 8 DEPARTEMEN
 // ============================================================================
-export const DEPARTMENTS = [
+export const DEPARTMENTS: RistekDepartment[] = [
   {
     id: "mio",
     name: "Manajemen Internal Organisasi",
@@ -242,73 +269,6 @@ export const PROGRAMS: ProgramItem[] = [
     details:
       "Menghubungkan syiar kolaboratif lintas lembaga di Fakultas Teknik dengan kemandirian finansial organisasi.",
     highlightTag: "Kolaborasi & Ekraf",
-  },
-];
-
-export interface ArticleItem {
-  slug: string;
-  title: string;
-  category: string;
-  dateLabel: string;
-  excerpt: string;
-  content: string[];
-  featured?: boolean;
-  badge?: string;
-}
-
-export const ARTICLES: ArticleItem[] = [
-  {
-    slug: "zulfa-khusniyah-inspiring-staff-pkm-pm-2026",
-    title: "The Most Inspiring Staff: Zulfa Khusniyah Lolos Pendanaan PKM-PM 2026",
-    category: "Departemen Kaderisasi",
-    dateLabel: "Penghargaan 2026",
-    badge: "The Most Inspiring Staff",
-    featured: true,
-    excerpt:
-      "Apresiasi tertinggi bagi Zulfa Khusniyah (Staff Departemen Kaderisasi Kabinet Lentera Ukhuwah) atas keberhasilannya meraih pendanaan PKM-PM 2026.",
-    content: [
-      "Melalui rubrik The Most Inspiring Staff, Ristek FT UNNES Kabinet Lentera Ukhuwah memberikan apresiasi kepada Zulfa Khusniyah dari Departemen Kaderisasi yang berhasil lolos pendanaan Program Kreativitas Mahasiswa Pengabdian kepada Masyarakat (PKM-PM) 2026.",
-      "Capaian ini membuktikan bahwa keaktifan mengurus dakwah dan kaderisasi di Fakultas Teknik dapat berjalan beriringan dengan prestasi akademik dan pengabdian masyarakat tingkat nasional.",
-    ],
-  },
-  {
-    slug: "press-release-pecis-sentuh-iman-ustadz-zaidan",
-    title: "Press Release PECIS: 'Sentuh Iman' Bersama Ustadz Zaidan Al-Hafidz di Masjid Baitul Al-Fikri",
-    category: "Departemen Syiar",
-    dateLabel: "22 Oktober 2026",
-    badge: "Press Release PECIS",
-    excerpt:
-      "Pelaksanaan kajian Pembuka Cakrawala Islam (PECIS) pada Kamis sore hingga Maghrib di Masjid Baitul Al-Fikri FT UNNES untuk menumbuhkan kembali semangat beribadah.",
-    content: [
-      "Kamis, 22 Oktober 2026, Departemen Syiar Ristek FT UNNES kembali menggelar kajian Pembuka Cakrawala Islam (PECIS) bertajuk 'Sentuh Iman: Menyentuh Kembali Iman dan Menumbuhkan Kembali Semangat Beribadah'.",
-      "Bertempat di Masjid Baitul Al-Fikri FT UNNES mulai pukul 15.45 WIB hingga waktu Maghrib, kegiatan ini menghadirkan Ustadz Zaidan Al-Hafidz dan diikuti dengan antusias oleh mahasiswa Fakultas Teknik.",
-    ],
-  },
-  {
-    slug: "barakallahu-fiikum-peserta-pkmit-3-2026",
-    title: "Barakallahu Fiikum: Tuntasnya Rangkaian Kaderisasi PKMIT 3 Ristek FT UNNES",
-    category: "Departemen Kaderisasi",
-    dateLabel: "23–25 Oktober 2026",
-    badge: "PKMIT 3",
-    excerpt:
-      "Selamat kepada seluruh peserta Pelatihan Kepemimpinan Mahasiswa Islam Teknik (PKMIT) 3 yang telah mengikuti rangkaian pembinaan selama tiga hari penuh.",
-    content: [
-      "Setelah sukses menyelenggarakan PKMIT 1, PKMIT 2 Gelombang 1 (9–10 Mei 2026), PKMIT 2 Gelombang 2 (23–24 Mei 2026), dan Training for Trainer 2.0 (27–28 Juni 2026), Ristek FT UNNES menuntaskan pelaksanaan PKMIT 3 pada 23–25 Oktober 2026.",
-      "Semoga ilmu dan ukhuwah yang terbangun menjadi bekal kepemimpinan yang amanah bagi keberlanjutan dakwah di Fakultas Teknik.",
-    ],
-  },
-  {
-    slug: "sidang-lpj-tengah-periode-lentera-ukhuwah",
-    title: "Press Release LPJ Tengah Periode (LPJ TP) & SOTM (Staff of Three Months) Lentera Ukhuwah",
-    category: "Manajemen Internal Organisasi",
-    dateLabel: "Oktober 2026",
-    badge: "LPJ TP & SOTM",
-    excerpt:
-      "Evaluasi paruh periode kepengurusan Ristek 1447H/1448H sekaligus pemberian apresiasi Staff of Three Months (SOTM) kepada fungsionaris terbaik.",
-    content: [
-      "Kabinet Lentera Ukhuwah menyelenggarakan forum Laporan Pertanggungjawaban Tengah Periode (LPJ TP) sebagai wujud transparansi dan evaluasi capaian seluruh departemen.",
-      "Bersamaan dengan evaluasi berkala ini, diumumkan pula penerima penghargaan SOTM (Staff of Three Months) bagi para pengurus yang konsisten menjaga amanah selama tiga bulan berjalan.",
-    ],
   },
 ];
 
