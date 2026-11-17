@@ -1,3 +1,5 @@
+import { Briefcase, Camera, Users } from "lucide-react";
+
 export const SITE_CONFIG = {
   name: "Ristek FT UNNES",
   shortName: "RISTEK FT",
@@ -5,14 +7,53 @@ export const SITE_CONFIG = {
   hijriYear: "1447H / 1448H",
   anniversary: "24 Tahun (Milad 12 Maret 2026)",
   faculty: "Fakultas Teknik — Universitas Negeri Semarang",
-  mosqueBase: "Masjid Baitul Al-Fikri FT UNNES, Kampus Sekaran",
+  mosqueBase: "Masjid Salman Al-Farisi FT UNNES, Kampus Sekaran",
   tagline: "Ruang Tumbuh Mahasiswa Muslim Fakultas Teknik",
   instagramUrl: "https://www.instagram.com/ristekftunnes/",
   instagramHandle: "@ristekftunnes",
+  youtubeUrl: "https://youtube.com/@ristekftunnes",
+  email: "ristekftunnes@gmail.com",
+  mapsUrl: "https://maps.app.goo.gl/QtQHuBMwFCTPkiQ66",
   recruitmentFormUrl:
     "https://docs.google.com/forms/u/0/?placeholder=open-recruitment-ristek-2026",
   mediaPartnerContactUrl: "https://www.instagram.com/ristekftunnes/",
 };
+
+export const CONTACT_SERVICES = [
+  {
+    id: "humas",
+    title: "Media Partner & Humas",
+    department: "Dept. Komdigi",
+    description:
+      "Untuk pengajuan kerja sama media partner, studi banding, atau undangan kelembagaan.",
+    icon: Users,
+    waNumber: "6281234567890",
+    waMessage:
+      "Halo Admin Ristek FT UNNES, saya ingin berdiskusi terkait kerja sama / media partner...",
+  },
+  {
+    id: "rental",
+    title: "Ristek Open Rental",
+    department: "Dept. Ekonomi Kreatif",
+    description:
+      "Penyewaan proyektor, kamera, HT, tripod, dan sound system untuk wilayah UNNES sekitarnya.",
+    icon: Camera,
+    waNumber: "6281234567891",
+    waMessage:
+      "Halo Admin Ekraf Ristek, saya ingin bertanya tentang penyewaan barang (Open Rental)...",
+  },
+  {
+    id: "umum",
+    title: "Layanan Umum & Mentoring",
+    department: "Sekretariat & Pembinaan",
+    description:
+      "Informasi pendaftaran anggota, jadwal kajian, atau pertanyaan seputar kelompok mentoring.",
+    icon: Briefcase,
+    waNumber: "6281234567892",
+    waMessage:
+      "Assalamu'alaikum, saya ingin bertanya terkait kegiatan dan mentoring di Ristek FT UNNES...",
+  },
+];
 
 // ============================================================================
 // IDENTITAS KABINET
@@ -482,4 +523,43 @@ export const DRIVE_ARCHIVES = [
     description: "Arsip transisi pasca-pandemi, meliputi SOP organisasi dan cetak biru kaderisasi Ristek FT.",
     link: "https://drive.google.com/drive/u/0/folders/contoh-link-2022",
   },
+];
+
+// ============================================================================
+// 7. KAMPANYE DONASI / RISTEK PEDULI
+// ============================================================================
+export const DONATION_CAMPAIGNS = [
+  {
+    id: "karhutla-2026",
+    title: "Ristek Peduli Bencana Karhutla",
+    category: "Kemanusiaan",
+    target: "Rp 10.000.000",
+    collected: "Rp 7.500.000",
+    progress: 75,
+    deadline: "Berakhir dalam 5 Hari",
+    image: "", // Placeholder foto kampanye
+    description: "Penyaluran bantuan masker, obat-obatan, dan logistik untuk korban terdampak kabut asap akibat kebakaran hutan dan lahan.",
+  },
+  {
+    id: "ramadhan-1447",
+    title: "Tebar Buka & Sahur Ramadhan 1447H",
+    category: "Syiar & Sosial",
+    target: "Rp 15.000.000",
+    collected: "Rp 4.500.000",
+    progress: 30,
+    deadline: "Berakhir dalam 20 Hari",
+    image: "",
+    description: "Program berbagi paket berbuka puasa dan sahur gratis untuk mahasiswa perantauan dan masyarakat sekitar area kampus.",
+  },
+  {
+    id: "infaq-masjid",
+    title: "Pemeliharaan Inventaris Masjid",
+    category: "Fasilitas Ummat",
+    target: "Rp 5.000.000",
+    collected: "Rp 4.900.000",
+    progress: 98,
+    deadline: "Hampir Terpenuhi",
+    image: "",
+    description: "Pengadaan Al-Qur'an baru, mukena layak pakai, dan perbaikan sound system untuk kenyamanan ibadah di Masjid Salman Al-Farisi.",
+  }
 ];
