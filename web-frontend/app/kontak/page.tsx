@@ -2,33 +2,18 @@
 
 import { useState, useEffect, useRef, ReactNode } from "react";
 import {
-  MapPin,
-  MessageCircle,
   Mail,
   ArrowUpRight,
   Navigation,
-  Sparkles,
 } from "lucide-react";
-import { CONTACT_SERVICES, SITE_CONFIG } from "@/data/ristek-data";
+import {
+  CONTACT_SERVICES,
+  PAGE_CONTENT,
+  SOCIAL_LINKS,
+  SITE_CONFIG,
+} from "@/data/ristek-data";
 import JoinCTA from "@/components/JoinCTA";
-
-// ============================================================================
-// KOMPONEN IKON KUSTOM (Pengganti Lucide yang tidak memiliki brand icons)
-// ============================================================================
-const InstagramIcon = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-  </svg>
-);
-
-const YoutubeIcon = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M2.5 7.1C2.5 7.1 2.1 5.4 3 4.6c.8-.8 1.7-.8 2.1-.9 3.2-.2 6.9-.2 6.9-.2s3.7 0 6.9.2c.4.1 1.3.1 2.1.9.9.8 1.1 2.5 1.1 2.5s.2 2 .2 4.1v1.5c0 2.1-.2 4.1-.2 4.1s-.2 1.7-1.1 2.5c-.8.8-1.7.8-2.1.9-3.2.2-6.9.2-6.9.2s-3.7 0-6.9-.2c-.4-.1-1.3-.1-2.1-.9C2.1 18.2 1.9 16.5 1.9 16.5s-.2-2-.2-4.1v-1.5c0-2.1.2-4.1.2-4.1z" />
-    <path d="M9.8 14.8l6.3-3.6-6.3-3.6v7.2z" />
-  </svg>
-);
+import SocialIcon from "@/components/SocialIcon";
 
 // ============================================================================
 // KOMPONEN ANIMASI SCROLL-REVEAL
@@ -123,17 +108,13 @@ export default function KontakPage() {
             <div className="lg:col-span-7 space-y-6">
               <Reveal delay={120}>
                 <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight text-surface leading-[1.04]">
-                  MARI{" "}
-                  <span className="text-ristek-gold font-editorial italic font-normal">
-                    BERKOLABORASI
-                  </span>{" "}
-                  & BERSINERGI.
+                  {PAGE_CONTENT.kontak.hero.title}
                 </h1>
               </Reveal>
 
               <Reveal delay={240}>
                 <p className="text-base sm:text-xl text-surface/80 leading-relaxed max-w-2xl font-editorial">
-                  Kami selalu terbuka untuk inisiatif baru, kerja sama media partner, hingga penyewaan alat kreatif. Temukan saluran komunikasi yang tepat atau kunjungi pusat kegiatan kami.
+                  {PAGE_CONTENT.kontak.hero.description}
                 </p>
               </Reveal>
             </div>
@@ -145,10 +126,10 @@ export default function KontakPage() {
                 {/* Frame Google Maps Preview (Titik Akurat & Zoom Lebih Dekat) */}
                 <div className="relative w-full h-48 sm:h-64 rounded-xl overflow-hidden mb-5 border border-ristek-void/50 bg-ristek-void touch-auto">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1500.0!2d110.3994108086687!3d-7.048391428352963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708bddee3cc54d%3A0x274db94b915bb436!2sMasjid%20Salman%20Al-Farisi%20FT%20UNNES!5e0!3m2!1sid!2sid!4v1794910571823!5m2!1sid!2sid"
+                    src={SITE_CONFIG.mapsEmbedUrl}
                     className="w-full h-full lg:grayscale lg:opacity-80 lg:group-hover:grayscale-0 lg:group-hover:opacity-100 transition-all duration-700 ease-out"
                     loading="lazy"
-                    title="Peta Lokasi Basecamp Ristek FT UNNES"
+                    title={PAGE_CONTENT.kontak.location.mapTitle}
                     style={{ border: 0 }}
                     allowFullScreen
                     referrerPolicy="no-referrer-when-downgrade"
@@ -160,7 +141,7 @@ export default function KontakPage() {
                 {/* Teks & Tombol */}
                 <div className="px-4 pb-4 sm:px-6 sm:pb-6">
                   <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-ristek-teal block mb-2">
-                    PUSAT KEGIATAN & SEKRETARIAT
+                    {PAGE_CONTENT.kontak.location.label}
                   </span>
                   <h3 className="text-xl font-extrabold text-surface leading-snug mb-2">
                     {SITE_CONFIG.mosqueBase}
@@ -173,7 +154,7 @@ export default function KontakPage() {
                   >
                     <span className="flex items-center gap-10">
                       <Navigation className="w-4 h-4" />
-                      Google Maps
+                      {PAGE_CONTENT.kontak.location.mapButton}
                     </span>
                     <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                   </a>
@@ -194,7 +175,7 @@ export default function KontakPage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
               <div>
                 <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-                  Layanan
+                  {PAGE_CONTENT.kontak.services.sectionTitle}
                 </h2>
               </div>
             </div>
@@ -249,54 +230,55 @@ export default function KontakPage() {
         <div className="max-w-4xl mx-auto text-center space-y-12">
           <Reveal>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mb-4">
-              Sosial Media Kami
+              {PAGE_CONTENT.kontak.social.sectionTitle}
             </h2>
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Reveal delay={100}>
-              <a
-                href={SITE_CONFIG.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col items-center justify-center gap-3 p-8 bg-surface border border-divider hover:border-ristek-teal rounded-xl hover:shadow-lg transition-all duration-300"
-              >
-                <div className="w-12 h-12 rounded-full bg-surface-muted group-hover:bg-ristek-deep text-ink group-hover:text-ristek-gold flex items-center justify-center transition-colors">
-                  <InstagramIcon className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="block text-sm font-extrabold text-ink group-hover:text-ristek-teal">
-                    Instagram
-                  </span>
-                  <span className="text-[10px] font-mono text-ink-muted">
-                    {SITE_CONFIG.instagramHandle}
-                  </span>
-                </div>
-              </a>
-            </Reveal>
+            {SOCIAL_LINKS.map((social, index) => {
+              const isYouTube = social.variant === "youtube";
+              const hoverBorderClass = isYouTube
+                ? "hover:border-[#FF0000]"
+                : "hover:border-ristek-teal";
+              const iconHoverClass = isYouTube
+                ? "group-hover:bg-[#FF0000]/10 text-ink group-hover:text-[#FF0000]"
+                : "group-hover:bg-ristek-deep text-ink group-hover:text-ristek-gold";
+              const labelHoverClass = isYouTube
+                ? "group-hover:text-[#FF0000]"
+                : "group-hover:text-ristek-teal";
 
-            <Reveal delay={200}>
-              <a
-                href={SITE_CONFIG.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col items-center justify-center gap-3 p-8 bg-surface border border-divider hover:border-[#FF0000] rounded-xl hover:shadow-lg transition-all duration-300"
-              >
-                <div className="w-12 h-12 rounded-full bg-surface-muted group-hover:bg-[#FF0000]/10 text-ink group-hover:text-[#FF0000] flex items-center justify-center transition-colors">
-                  <YoutubeIcon className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="block text-sm font-extrabold text-ink group-hover:text-[#FF0000]">
-                    YouTube Official
-                  </span>
-                  <span className="text-[10px] font-mono text-ink-muted">
-                    Video Profile & Dokumenter
-                  </span>
-                </div>
-              </a>
-            </Reveal>
+              return (
+                <Reveal key={social.id} delay={(index + 1) * 100}>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group flex flex-col items-center justify-center gap-3 p-8 bg-surface border border-divider ${hoverBorderClass} rounded-xl hover:shadow-lg transition-all duration-300`}
+                  >
+                    <div
+                      className={`w-12 h-12 rounded-full bg-surface-muted ${iconHoverClass} flex items-center justify-center transition-colors`}
+                    >
+                      <SocialIcon
+                        name={social.icon ?? "link"}
+                        className="w-5 h-5"
+                      />
+                    </div>
+                    <div>
+                      <span
+                        className={`block text-sm font-extrabold text-ink ${labelHoverClass}`}
+                      >
+                        {social.label}
+                      </span>
+                      <span className="text-[10px] font-mono text-ink-muted">
+                        {social.description ?? social.url}
+                      </span>
+                    </div>
+                  </a>
+                </Reveal>
+              );
+            })}
 
-            <Reveal delay={300}>
+            <Reveal delay={(SOCIAL_LINKS.length + 1) * 100}>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
                 className="group flex flex-col items-center justify-center gap-3 p-8 bg-surface border border-divider hover:border-ristek-teal rounded-xl hover:shadow-lg transition-all duration-300"
@@ -306,7 +288,7 @@ export default function KontakPage() {
                 </div>
                 <div>
                   <span className="block text-sm font-extrabold text-ink group-hover:text-ristek-teal">
-                    Email Kelembagaan
+                    {PAGE_CONTENT.kontak.social.emailLabel}
                   </span>
                   <span className="text-[10px] font-mono text-ink-muted">
                     {SITE_CONFIG.email}

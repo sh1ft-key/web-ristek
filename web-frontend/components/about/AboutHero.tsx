@@ -2,7 +2,7 @@
 
 import { useState, type MouseEvent } from "react";
 import Reveal from "@/components/Reveal";
-import { SITE_CONFIG } from "@/data/ristek-data";
+import { PAGE_CONTENT } from "@/data/ristek-data";
 
 export default function AboutHero() {
   const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
@@ -32,34 +32,17 @@ export default function AboutHero() {
         <div className="mx-auto max-w-5xl space-y-6 text-center">
           <Reveal delay={120}>
             <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight text-surface leading-[1.04]">
-              Lebih dari sekadar organisasi.{" "}
-              <span className="text-ristek-gold font-editorial italic font-normal">
-                Rumah pergerakan
-              </span>{" "}
-              mahasiswa muslim Teknik.
+              {PAGE_CONTENT.tentang.hero.title}
             </h1>
           </Reveal>
 
           <Reveal delay={240}>
             <div className="mx-auto max-w-4xl space-y-4 text-base sm:text-xl text-surface/80 leading-relaxed font-editorial">
               <p>
-                <strong className="text-surface font-bold">
-                  Rohani Islam Teknik (Ristek) FT UNNES
-                </strong>{" "}
-                lahir dari kesadaran mahasiswa muslim Fakultas Teknik akan
-                pentingnya ruang penjagaan iman dan intelektualitas di tengah
-                padatnya aktivitas laboratorium, bengkel, dan perkuliahan
-                keteknikan.
+                {PAGE_CONTENT.tentang.hero.organizationDescription}
               </p>
               <p>
-                Berbasis kegiatan di{" "}
-                <strong className="text-ristek-gold font-bold">
-                  {SITE_CONFIG.mosqueBase}
-                </strong>
-                , Ristek FT terus beregenerasi dari masa ke masa menjadi pusat
-                pembinaan karakter, lingkar kajian keislaman, pemberdayaan
-                kemuslimahan, hingga gerakan sosial kemanusiaan di lingkungan
-                kampus.
+                {PAGE_CONTENT.tentang.hero.locationDescription}
               </p>
             </div>
           </Reveal>

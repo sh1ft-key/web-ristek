@@ -1,7 +1,10 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Image as ImageIcon, X } from "lucide-react";
-import type { GalleryPhoto } from "@/data/ristek-data";
+import {
+  PAGE_CONTENT,
+  type GalleryPhoto,
+} from "@/data/ristek-data";
 
 interface GalleryLightboxProps {
   photo: GalleryPhoto;
@@ -28,7 +31,7 @@ export default function GalleryLightbox({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Tutup pratinjau foto"
+          aria-label={PAGE_CONTENT.galeri.lightbox.closeLabel}
           className="w-11 h-11 rounded-full bg-surface/10 hover:bg-ristek-gold text-surface hover:text-ristek-void flex items-center justify-center transition-colors border border-surface/20"
         >
           <X className="w-5 h-5" />
@@ -41,7 +44,7 @@ export default function GalleryLightbox({
           event.stopPropagation();
           onPrevious();
         }}
-        aria-label="Foto sebelumnya"
+        aria-label={PAGE_CONTENT.galeri.lightbox.previousLabel}
         className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-surface/10 hover:bg-ristek-gold text-surface hover:text-ristek-void flex items-center justify-center transition-colors border border-surface/20"
       >
         <ChevronLeft className="w-6 h-6" />
@@ -53,7 +56,7 @@ export default function GalleryLightbox({
           event.stopPropagation();
           onNext();
         }}
-        aria-label="Foto selanjutnya"
+        aria-label={PAGE_CONTENT.galeri.lightbox.nextLabel}
         className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-surface/10 hover:bg-ristek-gold text-surface hover:text-ristek-void flex items-center justify-center transition-colors border border-surface/20"
       >
         <ChevronRight className="w-6 h-6" />
@@ -75,7 +78,7 @@ export default function GalleryLightbox({
           >
             <ImageIcon className="w-20 h-20 text-surface/25 mb-3" />
             <span className="text-xs font-mono text-ristek-gold uppercase tracking-widest">
-              PRATINJAU RASIO ASLI ({photo.code})
+              {PAGE_CONTENT.galeri.lightbox.originalRatioLabel} ({photo.code})
             </span>
           </div>
         )}

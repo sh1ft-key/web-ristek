@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import { CABINET_INFO, SITE_CONFIG } from "@/data/ristek-data";
+import { CABINET_INFO, PAGE_CONTENT, SITE_CONFIG } from "@/data/ristek-data";
 
 export default function CabinetVisionMission() {
   return (
@@ -10,14 +10,14 @@ export default function CabinetVisionMission() {
             {SITE_CONFIG.hijriYear}
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-            {SITE_CONFIG.cabinetName || "Kabinet Lentera Ukhuwah"}
+            {SITE_CONFIG.cabinetName}
           </h2>
         </Reveal>
 
         <Reveal delay={120}>
           <div className="bg-ristek-deep text-surface p-8 sm:p-12 rounded-xl shadow-xl text-center space-y-5 relative overflow-hidden">
             <span className="inline-block bg-ristek-gold text-ristek-void text-xs font-mono font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-xs">
-              VISI
+              {PAGE_CONTENT.tentang.cabinet.visionLabel}
             </span>
             <p className="font-editorial text-2xl sm:text-3xl lg:text-4xl text-surface leading-snug max-w-3xl mx-auto">
               “{CABINET_INFO.vision}”
@@ -29,7 +29,7 @@ export default function CabinetVisionMission() {
           <Reveal delay={200}>
             <div className="flex items-center justify-between border-b-2 border-ink pb-4">
               <h3 className="text-sm font-mono font-extrabold uppercase tracking-widest text-ink">
-                MISI
+                {PAGE_CONTENT.tentang.cabinet.missionLabel}
               </h3>
             </div>
           </Reveal>

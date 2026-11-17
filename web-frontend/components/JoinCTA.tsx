@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { SITE_CONFIG } from "@/data/ristek-data";
+import { PAGE_CONTENT, SITE_CONFIG } from "@/data/ristek-data";
 
 export default function JoinCTA() {
   return (
@@ -14,7 +14,7 @@ export default function JoinCTA() {
         
         {/* Deskripsi */}
         <p className="max-w-sm text-center text-base sm:text-lg text-surface-muted leading-relaxed font-editorial">
-          Mari bergabung bersama keluarga besar Mahasiswa Muslim Fakultas Teknik UNNES
+          {PAGE_CONTENT.shared.joinCTA.description}
         </p>
 
         {/* Tombol Aksi Tunggal (Super Besar) */}
@@ -28,7 +28,9 @@ export default function JoinCTA() {
             {/* Background Hover (Animasi geser dari bawah) */}
             <div className="absolute inset-0 bg-surface transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0" />
             
-            <span className="relative z-10">Daftar</span>
+            <span className="relative z-10">
+              {PAGE_CONTENT.shared.joinCTA.buttonText}
+            </span>
             <ArrowUpRight aria-hidden="true" className="relative z-10 w-5 h-5 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
           </a>
         </div>

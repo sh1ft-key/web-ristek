@@ -3,7 +3,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Image as ImageIcon } from "lucide-react";
-import { GALLERY_PHOTOS } from "@/data/ristek-data";
+import { GALLERY_PHOTOS, PAGE_CONTENT } from "@/data/ristek-data";
 import Reveal from "@/components/Reveal";
 
 const HERO_CARDS = GALLERY_PHOTOS.slice(0, 5).map((photo, index) => ({
@@ -53,18 +53,13 @@ export default function HomeHero() {
           <div className="lg:col-span-5 space-y-4">
             <Reveal delay={200}>
               <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight text-surface leading-[1.05]">
-                BERTUMBUH DALAM ILMU.{" "}
-                <span className="text-ristek-gold font-editorial italic font-normal block sm:inline">
-                  BERGERAK
-                </span>{" "}
-                DALAM UKHUWAH.
+                {PAGE_CONTENT.beranda.hero.title}
               </h1>
             </Reveal>
 
             <Reveal delay={350}>
               <p className="text-base sm:text-lg text-surface/80 leading-relaxed max-w-lg">
-                Ruang tumbuh Mahasiswa Muslim Fakultas Teknik UNNES. Mengakar
-                pada ilmu, teguh dalam iman, dan hangat dalam persaudaraan.
+                {PAGE_CONTENT.beranda.hero.description}
               </p>
             </Reveal>
 
@@ -75,7 +70,9 @@ export default function HomeHero() {
                   className="group relative min-h-12 inline-flex items-center gap-2.5 bg-ristek-gold text-ristek-void font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xs overflow-hidden transition-all duration-300 shadow-lg hover:shadow-ristek-gold/25 hover:-translate-y-0.5"
                 >
                   <span className="absolute inset-0 bg-surface translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
-                  <span className="relative z-10">Jelajahi Program</span>
+                  <span className="relative z-10">
+                    {PAGE_CONTENT.beranda.hero.programButtonText}
+                  </span>
                   <ArrowRight
                     aria-hidden="true"
                     className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"

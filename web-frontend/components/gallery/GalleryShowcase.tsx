@@ -4,25 +4,39 @@ import { useEffect, useMemo, useState } from "react";
 import { Image as ImageIcon, Maximize2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import GalleryLightbox from "@/components/gallery/GalleryLightbox";
-import { GALLERY_PHOTOS } from "@/data/ristek-data";
+import { GALLERY_PHOTOS, PAGE_CONTENT } from "@/data/ristek-data";
+
+const ITEMS_PER_PAGE = 12;
 
 export default function GalleryShowcase() {
-  const [activeCategory, setActiveCategory] = useState("SEMUA");
+  const [activeCategory, setActiveCategory] = useState(
+    PAGE_CONTENT.galeri.showcase.allCategory
+  );
   const [selectedPhotoIdx, setSelectedPhotoIdx] = useState<number | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
 
   const categories = useMemo(() => {
     const uniqueCategories = Array.from(
       new Set(GALLERY_PHOTOS.map((photo) => photo.category))
     );
-    return ["SEMUA", ...uniqueCategories];
+    return [PAGE_CONTENT.galeri.showcase.allCategory, ...uniqueCategories];
   }, []);
 
   const filteredPhotos = useMemo(() => {
-    if (activeCategory === "SEMUA") return GALLERY_PHOTOS;
+    if (activeCategory === PAGE_CONTENT.galeri.showcase.allCategory) {
+      return GALLERY_PHOTOS;
+    }
     return GALLERY_PHOTOS.filter(
       (photo) => photo.category === activeCategory
     );
   }, [activeCategory]);
+
+  const totalPages = Math.ceil(filteredPhotos.length / ITEMS_PER_PAGE);
+  const pageStartIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const paginatedPhotos = filteredPhotos.slice(
+    pageStartIndex,
+    currentPage * ITEMS_PER_PAGE
+  );
 
   const currentPhoto =
     selectedPhotoIdx !== null
@@ -67,7 +81,7 @@ export default function GalleryShowcase() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
               <div>
                 <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-                  Galeri & Dokumentasi
+                  {PAGE_CONTENT.galeri.showcase.sectionTitle}
                 </h2>
               </div>
 
@@ -81,6 +95,7 @@ export default function GalleryShowcase() {
                       onClick={() => {
                         setActiveCategory(category);
                         setSelectedPhotoIdx(null);
+                        setCurrentPage(1);
                       }}
                       className={`px-4 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                         isActive
@@ -97,14 +112,14 @@ export default function GalleryShowcase() {
           </Reveal>
 
           <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-            {filteredPhotos.map((photo, index) => (
+            {paginatedPhotos.map((photo, index) => (
               <Reveal
                 key={photo.code}
                 delay={index * 80}
                 className="break-inside-avoid"
               >
                 <article
-                  onClick={() => setSelectedPhotoIdx(index)}
+                  onClick={() => setSelectedPhotoIdx(pageStartIndex + index)}
                   className="group bg-surface-muted border border-divider hover:border-ristek-teal rounded-xl overflow-hidden cursor-pointer transition-all duration-500 hover:shadow-2xl hover:-translate-y-1"
                 >
                   <div className="relative w-full bg-ristek-deep overflow-hidden">
@@ -120,7 +135,8 @@ export default function GalleryShowcase() {
                       >
                         <ImageIcon className="w-12 h-12 text-surface/20 mb-2 transform group-hover:scale-110 transition-transform duration-500" />
                         <span className="text-[10px] font-mono uppercase tracking-widest text-surface/40">
-                          RASIO OTOMATIS • {photo.code}
+                          {PAGE_CONTENT.galeri.showcase.automaticRatioLabel}
+                          {photo.code}
                         </span>
                       </div>
                     )}
@@ -153,6 +169,33 @@ export default function GalleryShowcase() {
               </Reveal>
             ))}
           </div>
+          {totalPages > 1 && (
+            <nav
+              aria-label={PAGE_CONTENT.shared.pagination.navigationLabel}
+              className="mt-10 flex items-center justify-center gap-4"
+            >
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => page - 1)}
+                disabled={currentPage === 1}
+                className="rounded-xs border border-divider px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-ink transition-colors hover:border-ristek-teal hover:text-ristek-teal disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {PAGE_CONTENT.shared.pagination.previousButton}
+              </button>
+              <span className="text-xs font-mono text-ink-muted">
+                {PAGE_CONTENT.shared.pagination.pageLabel} {currentPage}{" "}
+                {PAGE_CONTENT.shared.pagination.pageSeparator} {totalPages}
+              </span>
+              <button
+                type="button"
+                onClick={() => setCurrentPage((page) => page + 1)}
+                disabled={currentPage === totalPages}
+                className="rounded-xs border border-divider px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-ink transition-colors hover:border-ristek-teal hover:text-ristek-teal disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {PAGE_CONTENT.shared.pagination.nextButton}
+              </button>
+            </nav>
+          )}
         </div>
       </section>
 

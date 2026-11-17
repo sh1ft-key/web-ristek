@@ -2,7 +2,10 @@
 
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
-import type { DepartmentStaffMember } from "@/data/ristek-data";
+import {
+  PAGE_CONTENT,
+  type DepartmentStaffMember,
+} from "@/data/ristek-data";
 
 interface DepartmentStaffSliderProps {
   deptName: string;
@@ -25,13 +28,14 @@ export default function DepartmentStaffSlider({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <span className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold">
-          Pengurus & Staff {deptName}
+          {PAGE_CONTENT.tentang.staff.headingPrefix}
+          {deptName}
         </span>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => slide("left")}
-            aria-label="Geser foto ke kiri"
+            aria-label={PAGE_CONTENT.tentang.staff.previousButtonLabel}
             className="w-9 h-9 rounded-full border border-ristek-gold/40 bg-ristek-void/60 text-surface hover:bg-ristek-gold hover:text-ristek-void flex items-center justify-center transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -39,7 +43,7 @@ export default function DepartmentStaffSlider({
           <button
             type="button"
             onClick={() => slide("right")}
-            aria-label="Geser foto ke kanan"
+            aria-label={PAGE_CONTENT.tentang.staff.nextButtonLabel}
             className="w-9 h-9 rounded-full border border-ristek-gold/40 bg-ristek-void/60 text-surface hover:bg-ristek-gold hover:text-ristek-void flex items-center justify-center transition-colors"
           >
             <ChevronRight className="w-4 h-4" />
@@ -61,7 +65,7 @@ export default function DepartmentStaffSlider({
             <div className="absolute inset-0 flex flex-col items-center justify-center text-surface/20 group-hover/staff:scale-105 transition-transform duration-500">
               <ImageIcon className="w-10 h-10 mb-1" />
               <span className="text-[10px] font-mono uppercase tracking-widest">
-                FOTO STAFF 0{index + 1}
+                {PAGE_CONTENT.tentang.staff.photoLabelPrefix}0{index + 1}
               </span>
             </div>
 

@@ -13,7 +13,11 @@ import {
   CheckCircle2,
   Image as ImageIcon,
 } from "lucide-react";
-import { SITE_CONFIG, DONATION_CAMPAIGNS } from "@/data/ristek-data";
+import {
+  DONATION_CAMPAIGNS,
+  PAGE_CONTENT,
+  SITE_CONFIG,
+} from "@/data/ristek-data";
 import JoinCTA from "@/components/JoinCTA";
 
 // ============================================================================
@@ -103,13 +107,13 @@ export default function DonasiPage() {
         <div className="max-w-6xl mx-auto relative z-10">
           <Reveal className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-teal block mb-3">
-              INFAQ & KAS ORGANISASI
+              {PAGE_CONTENT.donasi.routine.eyebrow}
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-              Infaq Operasional Dakwah.
+              {PAGE_CONTENT.donasi.routine.title}
             </h2>
             <p className="text-sm text-ink-muted mt-4">
-              Dukung kelancaran program kerja rutin, kajian, dan pemeliharaan fasilitas pergerakan melalui rekening resmi atau pindai QRIS di bawah ini.
+              {PAGE_CONTENT.donasi.routine.description}
             </p>
           </Reveal>
 
@@ -122,22 +126,24 @@ export default function DonasiPage() {
                 
                 <span className="bg-ristek-gold text-ristek-void text-[10px] font-mono font-extrabold uppercase px-3 py-1.5 rounded-sm mb-6 flex items-center gap-2">
                   <QrCode className="w-3.5 h-3.5" />
-                  SCAN QRIS
+                  {PAGE_CONTENT.donasi.routine.qrisBadge}
                 </span>
 
                 {/* Placeholder Kotak QRIS */}
                 <div className="w-48 h-48 sm:w-56 sm:h-56 bg-surface rounded-xl p-4 flex items-center justify-center relative shadow-lg">
                   <div className="absolute inset-2 border-2 border-dashed border-divider rounded-lg flex flex-col items-center justify-center text-ink-muted/50">
                     <QrCode className="w-12 h-12 mb-2" />
-                    <span className="text-[10px] font-mono font-bold">GAMBAR QRIS</span>
+                    <span className="text-[10px] font-mono font-bold">
+                      {PAGE_CONTENT.donasi.routine.qrisPlaceholder}
+                    </span>
                   </div>
                 </div>
 
                 <h3 className="text-xl font-extrabold text-surface mt-6 mb-1">
-                  Ristek Peduli UNNES
+                  {PAGE_CONTENT.donasi.routine.organizationName}
                 </h3>
                 <p className="text-xs font-mono text-surface-muted uppercase tracking-widest">
-                  Menerima dari semua E-Wallet & Bank
+                  {PAGE_CONTENT.donasi.routine.acceptedPayments}
                 </p>
               </div>
             </Reveal>
@@ -151,7 +157,7 @@ export default function DonasiPage() {
                       <CreditCard className="w-5 h-5" />
                     </div>
                     <h3 className="text-xl font-extrabold text-ink">
-                      Transfer Bank Resmi
+                      {PAGE_CONTENT.donasi.routine.bankTransferTitle}
                     </h3>
                   </div>
 
@@ -159,23 +165,34 @@ export default function DonasiPage() {
                   <div className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 bg-surface border border-divider rounded-xl hover:border-ristek-teal transition-colors">
                     <div>
                       <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-ristek-teal block mb-1">
-                        BANK SYARIAH INDONESIA (BSI)
+                        {PAGE_CONTENT.donasi.routine.bsiName}
                       </span>
                       <div className="text-xl sm:text-2xl font-extrabold text-ink tracking-widest">
-                        7123 4567 89
+                        {PAGE_CONTENT.donasi.routine.bsiAccount}
                       </div>
                       <span className="text-xs text-ink-muted">
-                        a.n. Ristek Peduli / Bendahara
+                        {PAGE_CONTENT.donasi.routine.bsiOwner}
                       </span>
                     </div>
                     <button
-                      onClick={() => copyToClipboard("7123456789", "bsi")}
+                      onClick={() =>
+                        copyToClipboard(
+                          PAGE_CONTENT.donasi.routine.bsiCopyValue,
+                          "bsi"
+                        )
+                      }
                       className="shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-muted text-xs font-mono font-bold uppercase tracking-wider text-ink hover:bg-ristek-deep hover:text-ristek-gold transition-colors border border-divider"
                     >
                       {copiedRekening === "bsi" ? (
-                        <><CheckCircle2 className="w-4 h-4 text-green-500" /> Disalin</>
+                        <>
+                          <CheckCircle2 className="w-4 h-4 text-green-500" />
+                          {PAGE_CONTENT.donasi.routine.copiedButton}
+                        </>
                       ) : (
-                        <><Copy className="w-4 h-4" /> Salin</>
+                        <>
+                          <Copy className="w-4 h-4" />
+                          {PAGE_CONTENT.donasi.routine.copyButton}
+                        </>
                       )}
                     </button>
                   </div>
@@ -184,23 +201,34 @@ export default function DonasiPage() {
                   <div className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 bg-surface border border-divider rounded-xl hover:border-ristek-teal transition-colors">
                     <div>
                       <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-ristek-teal block mb-1">
-                        BANK MANDIRI
+                        {PAGE_CONTENT.donasi.routine.mandiriName}
                       </span>
                       <div className="text-xl sm:text-2xl font-extrabold text-ink tracking-widest">
-                        136 00 1234567 8
+                        {PAGE_CONTENT.donasi.routine.mandiriAccount}
                       </div>
                       <span className="text-xs text-ink-muted">
-                        a.n. Ristek FT UNNES
+                        {PAGE_CONTENT.donasi.routine.mandiriOwner}
                       </span>
                     </div>
                     <button
-                      onClick={() => copyToClipboard("1360012345678", "mandiri")}
+                      onClick={() =>
+                        copyToClipboard(
+                          PAGE_CONTENT.donasi.routine.mandiriCopyValue,
+                          "mandiri"
+                        )
+                      }
                       className="shrink-0 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-muted text-xs font-mono font-bold uppercase tracking-wider text-ink hover:bg-ristek-deep hover:text-ristek-gold transition-colors border border-divider"
                     >
                       {copiedRekening === "mandiri" ? (
-                        <><CheckCircle2 className="w-4 h-4 text-green-500" /> Disalin</>
+                        <>
+                          <CheckCircle2 className="w-4 h-4 text-green-500" />
+                          {PAGE_CONTENT.donasi.routine.copiedButton}
+                        </>
                       ) : (
-                        <><Copy className="w-4 h-4" /> Salin</>
+                        <>
+                          <Copy className="w-4 h-4" />
+                          {PAGE_CONTENT.donasi.routine.copyButton}
+                        </>
                       )}
                     </button>
                   </div>
@@ -208,12 +236,12 @@ export default function DonasiPage() {
 
                 <div className="mt-8 pt-6 border-t border-divider">
                   <a
-                    href="https://wa.me/6281234567890?text=Assalamu'alaikum,%20saya%20ingin%20mengonfirmasi%20donasi/infaq..."
+                    href={PAGE_CONTENT.donasi.routine.confirmationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ristek-deep text-surface text-xs font-mono font-extrabold uppercase tracking-widest px-6 py-4 rounded-xs hover:bg-ristek-teal transition-colors"
                   >
-                    <span>Konfirmasi Donasi via WA</span>
+                    <span>{PAGE_CONTENT.donasi.routine.confirmationButton}</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -228,7 +256,7 @@ export default function DonasiPage() {
           ================================================================= */}
       <section className="bg-surface-muted py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-b border-divider relative overflow-hidden">
         <div className="absolute -top-10 -right-20 text-[12rem] font-extrabold text-surface font-mono opacity-50 pointer-events-none select-none">
-          CROWD
+          {PAGE_CONTENT.donasi.campaigns.watermark}
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -237,14 +265,14 @@ export default function DonasiPage() {
               <div>
                 <span className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-ristek-teal block mb-3">
                   <Sparkles className="w-4 h-4" />
-                  <span>KAMPANYE DONASI KHUSUS</span>
+                  <span>{PAGE_CONTENT.donasi.campaigns.eyebrow}</span>
                 </span>
                 <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-                  Penggalangan Dana.
+                  {PAGE_CONTENT.donasi.campaigns.title}
                 </h2>
               </div>
               <p className="text-sm text-ink-muted max-w-sm">
-                Salurkan bantuan terbaik Anda untuk program-program sosial, kemanusiaan, dan syiar insidental berikut ini.
+                {PAGE_CONTENT.donasi.campaigns.description}
               </p>
             </div>
           </Reveal>
@@ -293,8 +321,16 @@ export default function DonasiPage() {
                       {/* Progres Bar */}
                       <div>
                         <div className="flex items-center justify-between text-xs font-mono font-bold text-ink mb-2">
-                          <span>Terkumpul: <span className="text-ristek-teal">{campaign.collected}</span></span>
-                          <span className="text-ink-muted">dari {campaign.target}</span>
+                          <span>
+                            {PAGE_CONTENT.donasi.campaigns.collectedLabel}
+                            <span className="text-ristek-teal">
+                              {campaign.collected}
+                            </span>
+                          </span>
+                          <span className="text-ink-muted">
+                            {PAGE_CONTENT.donasi.campaigns.targetPrefix}
+                            {campaign.target}
+                          </span>
                         </div>
                         <div className="w-full h-2 bg-divider rounded-full overflow-hidden">
                           <div
@@ -309,18 +345,18 @@ export default function DonasiPage() {
                       {/* Aksi */}
                       <div className="pt-4 flex gap-3">
                         <a
-                          href={`https://wa.me/6281234567890?text=Assalamu'alaikum,%20saya%20ingin%20berdonasi%20untuk%20kampanye:%20${encodeURIComponent(campaign.title)}`}
+                          href={`${PAGE_CONTENT.donasi.campaigns.whatsappUrlPrefix}${encodeURIComponent(campaign.title)}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1 bg-ristek-deep hover:bg-ristek-gold text-surface hover:text-ristek-void text-xs font-extrabold uppercase tracking-widest px-4 py-3.5 rounded-lg flex items-center justify-center gap-2 transition-colors duration-300"
                         >
                           <HeartHandshake className="w-4 h-4" />
-                          Donasi
+                          {PAGE_CONTENT.donasi.campaigns.donateButton}
                         </a>
                         <button
                           type="button"
                           className="w-12 h-12 rounded-lg bg-surface-muted text-ink hover:text-ristek-teal border border-divider flex items-center justify-center transition-colors"
-                          aria-label="Bagikan kampanye"
+                          aria-label={PAGE_CONTENT.donasi.campaigns.shareButtonLabel}
                         >
                           <Share2 className="w-4 h-4" />
                         </button>

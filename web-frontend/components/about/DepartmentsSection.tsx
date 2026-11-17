@@ -7,6 +7,7 @@ import DepartmentStaffSlider from "@/components/about/DepartmentStaffSlider";
 import {
   DEFAULT_DEPARTMENT_STAFF,
   DEPARTMENTS,
+  PAGE_CONTENT,
   type DepartmentStaffMember,
 } from "@/data/ristek-data";
 
@@ -24,7 +25,7 @@ export default function DepartmentsSection() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
             <div className="w-full text-center">
               <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-                Departemen Ristek FT UNNES
+                {PAGE_CONTENT.tentang.departments.sectionTitle}
               </h2>
             </div>
           </div>
@@ -33,7 +34,9 @@ export default function DepartmentsSection() {
         <div className="space-y-4">
           {DEPARTMENTS.map((department, index) => {
             const isOpen = openDeptIdx === index;
-            const deptCode = department.code || `0${index + 1} / DEPT`;
+            const deptCode =
+              department.code ||
+              `0${index + 1}${PAGE_CONTENT.tentang.departments.codeSuffix}`;
             const deptDesc = department.description || department.focus;
             const staffMembers: DepartmentStaffMember[] =
               department.staff ||
@@ -108,7 +111,7 @@ export default function DepartmentsSection() {
                       <div className="px-6 sm:px-8 pb-8 pt-2 border-t border-ristek-teal/30 space-y-8">
                         <div className="max-w-3xl space-y-2">
                           <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-ristek-gold">
-                            Tugas
+                            {PAGE_CONTENT.tentang.departments.taskLabel}
                           </span>
                           <p className="text-sm sm:text-base text-surface/90 leading-relaxed">
                             {deptDesc}

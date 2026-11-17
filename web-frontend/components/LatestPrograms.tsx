@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Image as ImageIcon } from "lucide-react";
-import { PROGRAMS } from "@/data/ristek-data";
+import { PAGE_CONTENT, PROGRAMS } from "@/data/ristek-data";
 import Reveal from "@/components/Reveal";
 
 export default function LatestPrograms() {
@@ -11,7 +11,7 @@ export default function LatestPrograms() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
               <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">
-                Program Terkini
+                {PAGE_CONTENT.beranda.latestPrograms.title}
               </h2>
             </div>
           </div>
@@ -38,9 +38,6 @@ export default function LatestPrograms() {
                     <span className="bg-ristek-gold text-ristek-void text-[10px] font-mono font-extrabold uppercase px-2.5 py-1 rounded-sm shadow-md">
                       {program.highlightTag}
                     </span>
-                  </div>
-                  <div className="absolute bottom-4 left-5 z-20 text-3xl font-extrabold font-mono text-surface/20 group-hover:text-surface/40 transition-colors">
-                    0{index + 1}
                   </div>
                 </div>
 
@@ -71,9 +68,9 @@ export default function LatestPrograms() {
                   <ArrowRight className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-mono font-bold uppercase tracking-widest text-center">
-                  Lihat
+                  {PAGE_CONTENT.beranda.latestPrograms.viewMoreLine1}
                   <br />
-                  Program Lainnya
+                  {PAGE_CONTENT.beranda.latestPrograms.viewMoreLine2}
                 </span>
               </Link>
             </Reveal>

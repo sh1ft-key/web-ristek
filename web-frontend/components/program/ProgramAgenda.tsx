@@ -1,6 +1,6 @@
 import { Calendar, CheckCircle2, Clock, MapPin } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { AGENDAS, SITE_CONFIG } from "@/data/ristek-data";
+import { AGENDAS, PAGE_CONTENT, SITE_CONFIG } from "@/data/ristek-data";
 
 export default function ProgramAgenda() {
   return (
@@ -10,7 +10,7 @@ export default function ProgramAgenda() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">
-                Kalender Agenda
+                {PAGE_CONTENT.program.agenda.sectionTitle}
               </h2>
             </div>
           </div>
@@ -30,7 +30,7 @@ export default function ProgramAgenda() {
                     </span>
                     <div className="flex items-center gap-1.5 text-sm font-mono font-bold text-ink mt-0.5">
                       <Calendar className="w-3.5 h-3.5 text-ristek-teal" />
-                      <span>Jadwal Terdekat</span>
+                      <span>{PAGE_CONTENT.program.agenda.nearestSchedule}</span>
                     </div>
                   </div>
                 </div>
@@ -45,7 +45,7 @@ export default function ProgramAgenda() {
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5 text-ristek-teal shrink-0" />
-                      <span>15.30 WIB — Selesai</span>
+                      <span>{PAGE_CONTENT.program.agenda.time}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <MapPin className="w-3.5 h-3.5 text-ristek-teal shrink-0" />
@@ -57,7 +57,7 @@ export default function ProgramAgenda() {
 
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-extrabold uppercase tracking-wider text-ristek-deep bg-ristek-gold/30 px-3 py-1.5 rounded-xs w-fit">
                     <CheckCircle2 className="w-3.5 h-3.5 text-ristek-deep" />
-                    Terbuka Umum
+                    {PAGE_CONTENT.program.agenda.openStatus}
                   </span>
                 </div>
               </article>

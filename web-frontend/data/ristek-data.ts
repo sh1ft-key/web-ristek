@@ -14,9 +14,254 @@ export const SITE_CONFIG = {
   youtubeUrl: "https://youtube.com/@ristekftunnes",
   email: "ristekftunnes@gmail.com",
   mapsUrl: "https://maps.app.goo.gl/QtQHuBMwFCTPkiQ66",
+  mapsEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1500.0!2d110.3994108086687!3d-7.048391428352963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708bddee3cc54d%3A0x274db94b915bb436!2sMasjid%20Salman%20Al-Farisi%20FT%20UNNES!5e0!3m2!1sid!2sid!4v1794910571823!5m2!1sid!2sid",
   recruitmentFormUrl:
     "https://docs.google.com/forms/u/0/?placeholder=open-recruitment-ristek-2026",
   mediaPartnerContactUrl: "https://www.instagram.com/ristekftunnes/",
+};
+
+export type SocialIconName = "instagram" | "youtube" | "tiktok" | "link";
+
+export interface SocialLink {
+  id: string;
+  label: string;
+  footerLabel?: string;
+  url: string;
+  icon?: SocialIconName;
+  variant?: "instagram" | "youtube";
+  description?: string;
+}
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    id: "instagram",
+    label: "Instagram",
+    url: SITE_CONFIG.instagramUrl,
+    icon: "instagram",
+    variant: "instagram",
+    description: SITE_CONFIG.instagramHandle,
+  },
+  {
+    id: "youtube",
+    label: "YouTube Official",
+    footerLabel: "YouTube",
+    url: SITE_CONFIG.youtubeUrl,
+    icon: "youtube",
+    variant: "youtube",
+    description: "Video Profile & Dokumenter",
+  },
+  {
+    id: "tiktok",
+    label: "TikTok",
+    url: "https://tiktok.com/@ristekftunnes",
+    icon: "tiktok",
+    description: "@ristekftunnes",
+  },
+];
+
+export const PAGE_CONTENT = {
+  beranda: {
+    hero: {
+      title: "BERTUMBUH DALAM ILMU. BERGERAK DALAM UKHUWAH.",
+      description:
+        "Ruang tumbuh Mahasiswa Muslim Fakultas Teknik UNNES. Mengakar pada ilmu, teguh dalam iman, dan hangat dalam persaudaraan.",
+      programButtonText: "Jelajahi Program",
+    },
+    videoProfile: {
+      thumbnailUrl: "https://img.youtube.com/vi/orjlcto_I98/maxresdefault.jpg",
+      thumbnailAlt: "Thumbnail Panggilan Short Movie",
+      eyebrow: "OFFICIAL SHORT MOVIE",
+      title: "Panggilan (2026)",
+      embedUrl: "https://www.youtube.com/embed/orjlcto_I98?autoplay=1",
+      embedTitle: "Video Profile Ristek FT UNNES",
+      sectionTitle:
+        "Satu-satunya wadah pergerakan Islam di Fakultas Teknik UNNES.",
+      sectionDescription:
+        "Lebih dari sekadar kajian. Kami hadir sebagai ruang tumbuh mahasiswa muslim teknik untuk mengakar pada keilmuan, teguh dalam keimanan, dan hangat dalam persaudaraan.",
+      aboutLinkText: "Kenali Struktur & Departemen Kami",
+    },
+    latestPrograms: {
+      title: "Program Terkini",
+      viewMoreLine1: "Lihat",
+      viewMoreLine2: "Program Lainnya",
+    },
+  },
+  tentang: {
+    hero: {
+      title: "Lebih dari sekadar organisasi. Rumah pergerakan mahasiswa muslim Teknik.",
+      organizationDescription:
+        "Rohani Islam Teknik (Ristek) FT UNNES lahir dari kesadaran mahasiswa muslim Fakultas Teknik akan pentingnya ruang penjagaan iman dan intelektualitas di tengah padatnya aktivitas laboratorium, bengkel, dan perkuliahan keteknikan.",
+      locationDescription:
+        "Berbasis kegiatan di Masjid Salman Al-Farisi FT UNNES, Kampus Sekaran, Ristek FT terus beregenerasi dari masa ke masa menjadi pusat pembinaan karakter, lingkar kajian keislaman, pemberdayaan kemuslimahan, hingga gerakan sosial kemanusiaan di lingkungan kampus.",
+    },
+    cabinet: {
+      visionLabel: "VISI",
+      missionLabel: "MISI",
+    },
+    leadership: {
+      sectionTitle: "Struktur Pengurus",
+    },
+    departments: {
+      sectionTitle: "Departemen Ristek FT UNNES",
+      codeSuffix: " / DEPT",
+      taskLabel: "Tugas",
+    },
+    staff: {
+      headingPrefix: "Pengurus & Staff ",
+      previousButtonLabel: "Geser foto ke kiri",
+      nextButtonLabel: "Geser foto ke kanan",
+      photoLabelPrefix: "FOTO STAFF ",
+    },
+  },
+  program: {
+    hero: {
+      title: "JEJAK AKSI & KEBERMANFAATAN NYATA.",
+      description:
+        "Dari lingkar kajian keislaman, pembinaan kader berjenjang, pemberdayaan muslimah, hingga aksi sosial kemanusiaan dan kemandirian ekonomi kreatif di Fakultas Teknik UNNES.",
+    },
+    catalog: {
+      filterLabel: "Filter",
+      allCategory: "SEMUA",
+      searchPlaceholder: "Cari",
+      clearSearchLabel: "Hapus pencarian",
+      emptyTitle: "Program tidak ditemukan",
+      emptyDescription:
+        "Tidak ada program kerja yang cocok dengan kata kunci atau filter yang dipilih.",
+      resetButton: "Reset Filter",
+      detailsLabel: "LIHAT DETAIL PROGRAM",
+    },
+    agenda: {
+      sectionTitle: "Kalender Agenda",
+      nearestSchedule: "Jadwal Terdekat",
+      time: "15.30 WIB — Selesai",
+      openStatus: "Terbuka Umum",
+    },
+    detailModal: {
+      closeLabel: "Tutup detail program",
+      fullNameLabel: "NAMA LENGKAP PROGRAM",
+      descriptionLabel: "DESKRIPSI & TUJUAN KEGIATAN",
+      basePrefix: "Basis Pelaksanaan: ",
+      closeButton: "Tutup Detail",
+    },
+  },
+  galeri: {
+    hero: {
+      title: "REKAM JEJAK & MEMORI GERAK.",
+      description:
+        "Setiap momen didokumentasikan utuh tanpa terpotong. Jelajahi pameran foto kegiatan kami serta akses pusat arsip Google Drive lintas kepengurusan.",
+    },
+    archives: {
+      sectionTitle: "Arsip Publik",
+      openDriveLabel: "BUKA GOOGLE DRIVE",
+    },
+    showcase: {
+      sectionTitle: "Galeri & Dokumentasi",
+      allCategory: "SEMUA",
+      automaticRatioLabel: "RASIO OTOMATIS • ",
+    },
+    lightbox: {
+      closeLabel: "Tutup pratinjau foto",
+      previousLabel: "Foto sebelumnya",
+      nextLabel: "Foto selanjutnya",
+      originalRatioLabel: "PRATINJAU RASIO ASLI",
+    },
+  },
+  kontak: {
+    hero: {
+      title: "MARI BERKOLABORASI & BERSINERGI.",
+      description:
+        "Kami selalu terbuka untuk inisiatif baru, kerja sama media partner, hingga penyewaan alat kreatif. Temukan saluran komunikasi yang tepat atau kunjungi pusat kegiatan kami.",
+    },
+    location: {
+      label: "PUSAT KEGIATAN & SEKRETARIAT",
+      mapButton: "Google Maps",
+      mapTitle: "Peta Lokasi Basecamp Ristek FT UNNES",
+    },
+    services: {
+      sectionTitle: "Layanan",
+    },
+    social: {
+      sectionTitle: "Terhubung dengan Kami",
+      emailLabel: "Email Kelembagaan",
+    },
+  },
+  donasi: {
+    routine: {
+      eyebrow: "INFAQ & KAS ORGANISASI",
+      title: "Infaq Operasional Dakwah.",
+      description:
+        "Dukung kelancaran program kerja rutin, kajian, dan pemeliharaan fasilitas pergerakan melalui rekening resmi atau pindai QRIS di bawah ini.",
+      qrisBadge: "SCAN QRIS",
+      qrisPlaceholder: "GAMBAR QRIS",
+      organizationName: "Ristek Peduli UNNES",
+      acceptedPayments: "Menerima dari semua E-Wallet & Bank",
+      bankTransferTitle: "Transfer Bank Resmi",
+      bsiName: "BANK SYARIAH INDONESIA (BSI)",
+      bsiAccount: "7123 4567 89",
+      bsiCopyValue: "7123456789",
+      bsiOwner: "a.n. Ristek Peduli / Bendahara",
+      mandiriName: "BANK MANDIRI",
+      mandiriAccount: "136 00 1234567 8",
+      mandiriCopyValue: "1360012345678",
+      mandiriOwner: "a.n. Ristek FT UNNES",
+      copyButton: "Salin",
+      copiedButton: "Disalin",
+      confirmationButton: "Konfirmasi Donasi via WA",
+      confirmationUrl:
+        "https://wa.me/6281234567890?text=Assalamu'alaikum,%20saya%20ingin%20mengonfirmasi%20donasi/infaq...",
+    },
+    campaigns: {
+      watermark: "CROWD",
+      eyebrow: "KAMPANYE DONASI KHUSUS",
+      title: "Penggalangan Dana.",
+      description:
+        "Salurkan bantuan terbaik Anda untuk program-program sosial, kemanusiaan, dan syiar insidental berikut ini.",
+      collectedLabel: "Terkumpul: ",
+      targetPrefix: "dari ",
+      donateButton: "Donasi",
+      shareButtonLabel: "Bagikan kampanye",
+      whatsappUrlPrefix:
+        "https://wa.me/6281234567890?text=Assalamu'alaikum,%20saya%20ingin%20berdonasi%20untuk%20kampanye:%20",
+    },
+  },
+  shared: {
+    joinCTA: {
+      description:
+        "Mari bergabung bersama keluarga besar Mahasiswa Muslim Fakultas Teknik UNNES",
+      buttonText: "Daftar",
+    },
+    pagination: {
+      navigationLabel: "Navigasi halaman",
+      previousButton: "Sebelumnya",
+      nextButton: "Selanjutnya",
+      pageLabel: "Halaman",
+      pageSeparator: "dari",
+    },
+    footer: {
+      facultyLabel: "FAKULTAS TEKNIK UNNES",
+      tagline:
+        "“Mengakar pada keilmuan, teguh dalam keimanan, dan hangat dalam persaudaraan.”",
+      officeLabel: "Sekretariat Ristek FT",
+      campusAddress: "Kampus Timur UNNES, Sekaran, Gunungpati",
+      email: "ristekft@gmail.com",
+      exploreTitle: "Jelajahi",
+      exploreLinks: [
+        { href: "/", label: "Beranda" },
+        { href: "/tentang", label: "Tentang Kami" },
+        { href: "/program", label: "Program & Agenda" },
+        { href: "/galeri", label: "Galeri & Arsip" },
+      ],
+      servicesTitle: "Layanan",
+      serviceLinks: [
+        { href: "/kontak", label: "Kontak Medpart" },
+        { href: "/donasi", label: "Donasi QRIS" },
+      ],
+      socialTitle: "Sosial Media",
+      copyright: "Hak Cipta Dilindungi.",
+      managedBy: "Dikelola oleh Departemen Pelumat, Ekraf & Komdigi",
+    },
+  },
 };
 
 export const CONTACT_SERVICES = [

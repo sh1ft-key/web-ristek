@@ -2,6 +2,7 @@
 
 import { useState, type MouseEvent } from "react";
 import Reveal from "@/components/Reveal";
+import { PAGE_CONTENT } from "@/data/ristek-data";
 
 export default function ProgramHero() {
   const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
@@ -31,19 +32,13 @@ export default function ProgramHero() {
         <div className="mx-auto max-w-4xl space-y-6 text-center">
           <Reveal delay={120}>
             <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight text-surface leading-[1.04]">
-              JEJAK AKSI &{" "}
-              <span className="text-ristek-gold font-editorial italic font-normal">
-                KEBERMANFAATAN
-              </span>{" "}
-              NYATA.
+              {PAGE_CONTENT.program.hero.title}
             </h1>
           </Reveal>
 
           <Reveal delay={240}>
             <p className="mx-auto max-w-2xl text-base sm:text-xl text-surface/80 leading-relaxed font-editorial">
-              Dari lingkar kajian keislaman, pembinaan kader berjenjang,
-              pemberdayaan muslimah, hingga aksi sosial kemanusiaan dan
-              kemandirian ekonomi kreatif di Fakultas Teknik UNNES.
+              {PAGE_CONTENT.program.hero.description}
             </p>
           </Reveal>
         </div>

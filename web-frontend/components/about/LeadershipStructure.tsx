@@ -1,6 +1,6 @@
 import Reveal from "@/components/Reveal";
 import LeaderPortraitCard from "@/components/about/LeaderPortraitCard";
-import { LEADERSHIP_CORE } from "@/data/ristek-data";
+import { LEADERSHIP_CORE, PAGE_CONTENT } from "@/data/ristek-data";
 
 export default function LeadershipStructure() {
   const [masul, wamasul, korwat, sekum, bendum] = LEADERSHIP_CORE;
@@ -10,7 +10,7 @@ export default function LeadershipStructure() {
       <div className="max-w-6xl mx-auto">
         <Reveal className="text-center max-w-2xl mx-auto mb-20">
           <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-            Struktur Pengurus
+            {PAGE_CONTENT.tentang.leadership.sectionTitle}
           </h2>
         </Reveal>
 
