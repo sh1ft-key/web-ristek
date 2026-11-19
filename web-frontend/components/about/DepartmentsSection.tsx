@@ -7,11 +7,11 @@ import DepartmentStaffSlider from "@/components/about/DepartmentStaffSlider";
 import {
   DEFAULT_DEPARTMENT_STAFF,
   DEPARTMENTS,
-  PAGE_CONTENT,
   type DepartmentStaffMember,
 } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
-export default function DepartmentsSection() {
+export default function DepartmentsSection({ content }: { content: PageContent }) {
   const [openDeptIdx, setOpenDeptIdx] = useState<number | null>(0);
 
   const toggleDept = (index: number) => {
@@ -25,7 +25,7 @@ export default function DepartmentsSection() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
             <div className="w-full text-center">
               <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-                {PAGE_CONTENT.tentang.departments.sectionTitle}
+                {content.departments_section_title || "Departemen Ristek FT UNNES"}
               </h2>
             </div>
           </div>
@@ -36,7 +36,7 @@ export default function DepartmentsSection() {
             const isOpen = openDeptIdx === index;
             const deptCode =
               department.code ||
-              `0${index + 1}${PAGE_CONTENT.tentang.departments.codeSuffix}`;
+              `0${index + 1}${content.departments_code_suffix || " / DEPT"}`;
             const deptDesc = department.description || department.focus;
             const staffMembers: DepartmentStaffMember[] =
               department.staff ||
@@ -111,7 +111,7 @@ export default function DepartmentsSection() {
                       <div className="px-6 sm:px-8 pb-8 pt-2 border-t border-ristek-teal/30 space-y-8">
                         <div className="max-w-3xl space-y-2">
                           <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-ristek-gold">
-                            {PAGE_CONTENT.tentang.departments.taskLabel}
+                            {content.departments_task_label || "Tugas"}
                           </span>
                           <p className="text-sm sm:text-base text-surface/90 leading-relaxed">
                             {deptDesc}
@@ -121,6 +121,7 @@ export default function DepartmentsSection() {
                         <DepartmentStaffSlider
                           deptName={department.name}
                           staffList={staffMembers}
+                          content={content}
                         />
                       </div>
                     </div>

@@ -2,19 +2,19 @@
 
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
-import {
-  PAGE_CONTENT,
-  type DepartmentStaffMember,
-} from "@/data/ristek-data";
+import type { DepartmentStaffMember } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
 interface DepartmentStaffSliderProps {
   deptName: string;
   staffList: DepartmentStaffMember[];
+  content: PageContent;
 }
 
 export default function DepartmentStaffSlider({
   deptName,
   staffList,
+  content,
 }: DepartmentStaffSliderProps) {
   const sliderRef = useRef<HTMLDivElement>(null);
 
@@ -28,14 +28,14 @@ export default function DepartmentStaffSlider({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <span className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold">
-          {PAGE_CONTENT.tentang.staff.headingPrefix}
+          {content.staff_heading_prefix || "Pengurus & Staff "}
           {deptName}
         </span>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => slide("left")}
-            aria-label={PAGE_CONTENT.tentang.staff.previousButtonLabel}
+            aria-label={content.staff_previous_button_label || "Geser foto ke kiri"}
             className="w-9 h-9 rounded-full border border-ristek-gold/40 bg-ristek-void/60 text-surface hover:bg-ristek-gold hover:text-ristek-void flex items-center justify-center transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -43,7 +43,7 @@ export default function DepartmentStaffSlider({
           <button
             type="button"
             onClick={() => slide("right")}
-            aria-label={PAGE_CONTENT.tentang.staff.nextButtonLabel}
+            aria-label={content.staff_next_button_label || "Geser foto ke kanan"}
             className="w-9 h-9 rounded-full border border-ristek-gold/40 bg-ristek-void/60 text-surface hover:bg-ristek-gold hover:text-ristek-void flex items-center justify-center transition-colors"
           >
             <ChevronRight className="w-4 h-4" />
@@ -65,7 +65,7 @@ export default function DepartmentStaffSlider({
             <div className="absolute inset-0 flex flex-col items-center justify-center text-surface/20 group-hover/staff:scale-105 transition-transform duration-500">
               <ImageIcon className="w-10 h-10 mb-1" />
               <span className="text-[10px] font-mono uppercase tracking-widest">
-                {PAGE_CONTENT.tentang.staff.photoLabelPrefix}0{index + 1}
+                {content.staff_photo_label_prefix || "FOTO STAFF "}0{index + 1}
               </span>
             </div>
 

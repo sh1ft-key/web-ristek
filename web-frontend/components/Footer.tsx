@@ -4,9 +4,22 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Mail } from "lucide-react";
 import SocialIcon from "@/components/SocialIcon";
-import { PAGE_CONTENT, SITE_CONFIG, SOCIAL_LINKS } from "@/data/ristek-data";
+import { SITE_CONFIG, SOCIAL_LINKS } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
-export default function Footer() {
+const EXPLORE_LINKS = [
+  { href: "/", key: "footer_home_link", fallback: "Beranda" },
+  { href: "/tentang", key: "footer_about_link", fallback: "Tentang Kami" },
+  { href: "/program", key: "footer_program_link", fallback: "Program & Agenda" },
+  { href: "/galeri", key: "footer_gallery_link", fallback: "Galeri & Arsip" },
+];
+
+const SERVICE_LINKS = [
+  { href: "/kontak", key: "footer_contact_link", fallback: "Kontak Medpart" },
+  { href: "/donasi", key: "footer_donation_link", fallback: "Donasi QRIS" },
+];
+
+export default function Footer({ content }: { content: PageContent }) {
   const currentYear = new Date().getFullYear();
   const pathname = usePathname();
   if (pathname.startsWith("/admin") || pathname.startsWith("/login")) {
@@ -35,13 +48,13 @@ export default function Footer() {
                   {SITE_CONFIG.name}
                 </span>
                 <span className="block text-xs font-mono uppercase tracking-widest text-ristek-teal">
-                  {PAGE_CONTENT.shared.footer.facultyLabel}
+                  {content.faculty || "FAKULTAS TEKNIK UNNES"}
                 </span>
               </div>
             </div>
 
             <h3 className="font-editorial text-2xl sm:text-3xl text-surface-muted leading-relaxed max-w-lg">
-              {PAGE_CONTENT.shared.footer.tagline}
+              {content.tagline || "“Mengakar pada keilmuan, teguh dalam keimanan, dan hangat dalam persaudaraan.”"}
             </h3>
 
             {/* Kontak & Lokasi */}
@@ -49,15 +62,15 @@ export default function Footer() {
               <div className="flex items-start gap-3 text-sm text-divider font-mono">
                 <MapPin className="w-5 h-5 text-ristek-teal shrink-0" />
                 <p>
-                  {PAGE_CONTENT.shared.footer.officeLabel}<br />
+                  {content.footer_office_label || "Sekretariat Ristek FT"}<br />
                   {SITE_CONFIG.mosqueBase}<br />
-                  {PAGE_CONTENT.shared.footer.campusAddress}
+                  {content.footer_campus_address || "Kampus Timur UNNES, Sekaran, Gunungpati"}
                 </p>
               </div>
               <div className="flex items-center gap-3 text-sm text-divider font-mono">
                 <Mail className="w-5 h-5 text-ristek-teal shrink-0" />
-                <a href={`mailto:${PAGE_CONTENT.shared.footer.email}`} className="hover:text-ristek-gold transition-colors">
-                  {PAGE_CONTENT.shared.footer.email}
+                <a href={`mailto:${content.email || "ristekft@gmail.com"}`} className="hover:text-ristek-gold transition-colors">
+                  {content.email || "ristekft@gmail.com"}
                 </a>
               </div>
             </div>
@@ -68,16 +81,16 @@ export default function Footer() {
             {/* Jelajahi */}
             <div>
               <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold mb-6">
-                {PAGE_CONTENT.shared.footer.exploreTitle}
+                {content.footer_explore_title || "Jelajahi"}
               </h4>
               <ul className="space-y-3 text-sm text-surface/80">
-                {PAGE_CONTENT.shared.footer.exploreLinks.map((link) => (
+                {EXPLORE_LINKS.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
                       className="hover:text-ristek-teal transition-colors"
                     >
-                      {link.label}
+                      {content[link.key] || link.fallback}
                     </Link>
                   </li>
                 ))}
@@ -87,16 +100,16 @@ export default function Footer() {
             {/* Aksi & Layanan */}
             <div>
               <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold mb-6">
-                {PAGE_CONTENT.shared.footer.servicesTitle}
+                {content.footer_services_title || "Layanan"}
               </h4>
               <ul className="space-y-3 text-sm text-surface/80">
-                {PAGE_CONTENT.shared.footer.serviceLinks.map((link) => (
+                {SERVICE_LINKS.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
                       className="hover:text-ristek-teal transition-colors"
                     >
-                      {link.label}
+                      {content[link.key] || link.fallback}
                     </Link>
                   </li>
                 ))}
@@ -106,7 +119,7 @@ export default function Footer() {
             {/* Sosial Media (Full lebar di mobile, 1 kolom di desktop) */}
             <div className="col-span-2 sm:col-span-1">
               <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold mb-6">
-                {PAGE_CONTENT.shared.footer.socialTitle}
+                {content.footer_social_title || "Sosial Media"}
               </h4>
               <div className="flex flex-col gap-3">
                 {SOCIAL_LINKS.map((social) => (
@@ -134,10 +147,10 @@ export default function Footer() {
         <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-divider">
           <p>
             © {currentYear} {SITE_CONFIG.name}.{" "}
-            {PAGE_CONTENT.shared.footer.copyright}
+            {content.footer_copyright || "Hak Cipta Dilindungi."}
           </p>
           <p className="text-ristek-teal/80 text-center md:text-right">
-            {PAGE_CONTENT.shared.footer.managedBy}
+            {content.footer_managed_by || "Dikelola oleh Departemen Pelumat, Ekraf & Komdigi"}
           </p>
         </div>
       </div>

@@ -10,18 +10,14 @@ import {
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import ProgramDetailModal from "@/components/program/ProgramDetailModal";
-import {
-  PAGE_CONTENT,
-  PROGRAMS,
-  type ProgramItem,
-} from "@/data/ristek-data";
+import { PROGRAMS, type ProgramItem } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
 const ITEMS_PER_PAGE = 12;
 
-export default function ProgramCatalog() {
-  const [activeCategory, setActiveCategory] = useState(
-    PAGE_CONTENT.program.catalog.allCategory
-  );
+export default function ProgramCatalog({ content }: { content: PageContent }) {
+  const allCategory = content.catalog_all_category || "SEMUA";
+  const [activeCategory, setActiveCategory] = useState(allCategory);
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedProgram, setSelectedProgram] = useState<ProgramItem | null>(
@@ -33,15 +29,15 @@ export default function ProgramCatalog() {
       new Set(PROGRAMS.map((program) => program.department.trim()))
     );
     return [
-      PAGE_CONTENT.program.catalog.allCategory,
+      allCategory,
       ...uniqueDepartments,
     ];
-  }, []);
+  }, [allCategory]);
 
   const filteredPrograms = useMemo(() => {
     return PROGRAMS.filter((program) => {
       const matchesCategory =
-        activeCategory === PAGE_CONTENT.program.catalog.allCategory ||
+        activeCategory === allCategory ||
         program.department.trim() === activeCategory;
       const query = searchQuery.toLowerCase().trim();
       const matchesSearch =
@@ -54,7 +50,7 @@ export default function ProgramCatalog() {
 
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, allCategory, searchQuery]);
 
   const totalPages = Math.ceil(filteredPrograms.length / ITEMS_PER_PAGE);
   const paginatedPrograms = filteredPrograms.slice(
@@ -71,7 +67,7 @@ export default function ProgramCatalog() {
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex items-center gap-2 text-xs font-mono font-extrabold uppercase tracking-widest text-ristek-deep">
                   <Layers className="w-4 h-4 text-ristek-teal" />
-                  <span>{PAGE_CONTENT.program.catalog.filterLabel}</span>
+                  <span>{content.catalog_filter_label || "Filter"}</span>
                 </div>
 
                 <div className="relative w-full lg:w-50">
@@ -83,7 +79,7 @@ export default function ProgramCatalog() {
                       setSearchQuery(event.target.value);
                       setCurrentPage(1);
                     }}
-                    placeholder={PAGE_CONTENT.program.catalog.searchPlaceholder}
+                    placeholder={content.catalog_search_placeholder || "Cari"}
                     className="w-full pl-10 pr-9 py-2.5 text-xs font-mono bg-surface-muted border border-divider rounded-lg text-ink placeholder:text-ink-muted focus:outline-none focus:border-ristek-teal transition-colors"
                   />
                   {searchQuery && (
@@ -93,7 +89,7 @@ export default function ProgramCatalog() {
                         setSearchQuery("");
                         setCurrentPage(1);
                       }}
-                      aria-label={PAGE_CONTENT.program.catalog.clearSearchLabel}
+                      aria-label={content.catalog_clear_search_label || "Hapus pencarian"}
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink"
                     >
                       <X className="w-4 h-4" />
@@ -130,21 +126,21 @@ export default function ProgramCatalog() {
           {filteredPrograms.length === 0 ? (
             <div className="bg-surface border border-divider rounded-xl p-12 text-center space-y-4">
               <p className="text-lg font-extrabold text-ink">
-                {PAGE_CONTENT.program.catalog.emptyTitle}
+                {content.catalog_empty_title || "Program tidak ditemukan"}
               </p>
               <p className="text-sm text-ink-muted max-w-md mx-auto">
-                {PAGE_CONTENT.program.catalog.emptyDescription}
+                {content.catalog_empty_description || "Tidak ada program kerja yang cocok dengan kata kunci atau filter yang dipilih."}
               </p>
               <button
                 type="button"
                 onClick={() => {
-                  setActiveCategory(PAGE_CONTENT.program.catalog.allCategory);
+                  setActiveCategory(allCategory);
                   setSearchQuery("");
                   setCurrentPage(1);
                 }}
                 className="inline-flex items-center gap-2 bg-ristek-deep text-ristek-gold text-xs font-mono font-bold uppercase tracking-wider px-5 py-2.5 rounded-xs"
               >
-                {PAGE_CONTENT.program.catalog.resetButton}
+                {content.catalog_reset_button || "Reset Filter"}
               </button>
             </div>
           ) : (
@@ -193,7 +189,7 @@ export default function ProgramCatalog() {
                         </div>
                         <div className="mt-6 pt-4 border-t border-divider/70 flex items-center justify-between text-xs font-mono font-bold text-ink group-hover:text-ristek-teal transition-colors">
                           <span>
-                            {PAGE_CONTENT.program.catalog.detailsLabel}
+                            {content.catalog_details_label || "LIHAT DETAIL PROGRAM"}
                           </span>
                           <span className="w-8 h-8 rounded-full bg-surface-muted group-hover:bg-ristek-deep group-hover:text-ristek-gold flex items-center justify-center transition-colors">
                             <ArrowUpRight className="w-4 h-4" />
@@ -207,7 +203,7 @@ export default function ProgramCatalog() {
               </div>
               {totalPages > 1 && (
                 <nav
-                  aria-label={PAGE_CONTENT.shared.pagination.navigationLabel}
+                  aria-label={content.pagination_navigation_label || "Navigasi halaman"}
                   className="mt-10 flex items-center justify-center gap-4"
                 >
                   <button
@@ -216,11 +212,11 @@ export default function ProgramCatalog() {
                     disabled={currentPage === 1}
                     className="rounded-xs border border-divider px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-ink transition-colors hover:border-ristek-teal hover:text-ristek-teal disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    {PAGE_CONTENT.shared.pagination.previousButton}
+                    {content.pagination_previous_button || "Sebelumnya"}
                   </button>
                   <span className="text-xs font-mono text-ink-muted">
-                    {PAGE_CONTENT.shared.pagination.pageLabel} {currentPage}{" "}
-                    {PAGE_CONTENT.shared.pagination.pageSeparator} {totalPages}
+                    {content.pagination_page_label || "Halaman"} {currentPage}{" "}
+                    {content.pagination_page_separator || "dari"} {totalPages}
                   </span>
                   <button
                     type="button"
@@ -228,7 +224,7 @@ export default function ProgramCatalog() {
                     disabled={currentPage === totalPages}
                     className="rounded-xs border border-divider px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-ink transition-colors hover:border-ristek-teal hover:text-ristek-teal disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    {PAGE_CONTENT.shared.pagination.nextButton}
+                    {content.pagination_next_button || "Selanjutnya"}
                   </button>
                 </nav>
               )}
@@ -241,6 +237,7 @@ export default function ProgramCatalog() {
         <ProgramDetailModal
           program={selectedProgram}
           onClose={() => setSelectedProgram(null)}
+          content={content}
         />
       )}
     </>

@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/Navbar";
 import SiteFooter from "@/components/Footer";
+import { getPageContent } from "@/lib/page-content";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -35,17 +36,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const content = await getPageContent("Global");
+
   return (
     <html lang="id" className={`${plusJakarta.variable} ${sourceSerif.variable}`}>
       <body className="min-h-screen flex flex-col selection:bg-[#F2C037] selection:text-[#0B4649]">
         <SiteHeader />
         <div className="flex-grow">{children}</div>
-        <SiteFooter />
+        <SiteFooter content={content} />
       </body>
     </html>
   );

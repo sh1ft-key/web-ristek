@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PAGE_CONTENT } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 import Reveal from "@/components/Reveal";
 
-export default function HomeVideoProfile() {
+export default function HomeVideoProfile({ content }: { content: PageContent }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
@@ -25,8 +25,8 @@ export default function HomeVideoProfile() {
               onClick={() => setIsPlaying(true)}
             >
               <img
-                src={PAGE_CONTENT.beranda.videoProfile.thumbnailUrl}
-                alt={PAGE_CONTENT.beranda.videoProfile.thumbnailAlt}
+                src={content.video_thumbnail_url || "https://img.youtube.com/vi/orjlcto_I98/maxresdefault.jpg"}
+                alt={content.video_thumbnail_alt || "Thumbnail Panggilan Short Movie"}
                 className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ristek-void via-ristek-void/40 to-transparent opacity-90" />
@@ -44,17 +44,17 @@ export default function HomeVideoProfile() {
                   </div>
                 </div>
                 <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold mb-1 sm:mb-2 drop-shadow-md">
-                  {PAGE_CONTENT.beranda.videoProfile.eyebrow}
+                  {content.video_eyebrow || "OFFICIAL SHORT MOVIE"}
                 </span>
                 <h2 className="text-xl sm:text-4xl font-extrabold text-surface drop-shadow-md leading-tight transition-transform duration-500 group-hover:-translate-y-0.5">
-                  {PAGE_CONTENT.beranda.videoProfile.title}
+                  {content.video_title || "Panggilan (2026)"}
                 </h2>
               </div>
             </div>
           ) : (
             <iframe
-              src={PAGE_CONTENT.beranda.videoProfile.embedUrl}
-              title={PAGE_CONTENT.beranda.videoProfile.embedTitle}
+              src={content.video_embed_url || "https://www.youtube.com/embed/orjlcto_I98?autoplay=1"}
+              title={content.video_embed_title || "Video Profile Ristek FT UNNES"}
               className="w-full h-full animate-fadeIn"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
@@ -66,12 +66,12 @@ export default function HomeVideoProfile() {
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-4 sm:mt-8">
         <Reveal delay={100}>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-tight tracking-tight mb-6 drop-shadow-sm">
-            {PAGE_CONTENT.beranda.videoProfile.sectionTitle}
+            {content.video_section_title || "Satu-satunya wadah pergerakan Islam di Fakultas Teknik UNNES."}
           </h2>
         </Reveal>
         <Reveal delay={250}>
           <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto mb-10">
-            {PAGE_CONTENT.beranda.videoProfile.sectionDescription}
+            {content.video_section_desc || "Lebih dari sekadar kajian. Kami hadir sebagai ruang tumbuh mahasiswa muslim teknik untuk mengakar pada keilmuan, teguh dalam keimanan, dan hangat dalam persaudaraan."}
           </p>
         </Reveal>
         <Reveal delay={400}>
@@ -79,7 +79,7 @@ export default function HomeVideoProfile() {
             href="/tentang"
             className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-ristek-deep hover:text-ristek-teal border-b-2 border-ristek-deep hover:border-ristek-teal pb-1 transition-all duration-300"
           >
-            <span>{PAGE_CONTENT.beranda.videoProfile.aboutLinkText}</span>
+            <span>{content.video_about_link_text || "Kenali Struktur & Departemen Kami"}</span>
             <ArrowRight
               aria-hidden="true"
               className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"

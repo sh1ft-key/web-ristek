@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Image as ImageIcon } from "lucide-react";
-import { PAGE_CONTENT, PROGRAMS } from "@/data/ristek-data";
+import { PROGRAMS } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 import Reveal from "@/components/Reveal";
 
-export default function LatestPrograms() {
+export default function LatestPrograms({ content }: { content: PageContent }) {
   return (
     <section className="bg-surface-muted py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-t border-divider/50 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
@@ -11,7 +12,7 @@ export default function LatestPrograms() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
               <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">
-                {PAGE_CONTENT.beranda.latestPrograms.title}
+                {content.latest_programs_title || "Program Terkini"}
               </h2>
             </div>
           </div>
@@ -68,9 +69,9 @@ export default function LatestPrograms() {
                   <ArrowRight className="w-6 h-6" />
                 </div>
                 <span className="text-xs font-mono font-bold uppercase tracking-widest text-center">
-                  {PAGE_CONTENT.beranda.latestPrograms.viewMoreLine1}
+                  {content.latest_programs_view_more_line1 || "Lihat"}
                   <br />
-                  {PAGE_CONTENT.beranda.latestPrograms.viewMoreLine2}
+                  {content.latest_programs_view_more_line2 || "Program Lainnya"}
                 </span>
               </Link>
             </Reveal>

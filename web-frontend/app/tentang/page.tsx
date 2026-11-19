@@ -4,16 +4,19 @@ import AboutHero from "@/components/about/AboutHero";
 import CabinetVisionMission from "@/components/about/CabinetVisionMission";
 import DepartmentsSection from "@/components/about/DepartmentsSection";
 import LeadershipStructure from "@/components/about/LeadershipStructure";
+import { getPageContent } from "@/lib/page-content";
 
-export default function TentangPage() {
+export default async function TentangPage() {
+  const content = await getPageContent("Tentang");
+
   return (
     <main className="overflow-x-hidden">
-      <AboutHero />
-      <CabinetVisionMission />
-      <LeadershipStructure />
-      <DepartmentsSection />
+      <AboutHero content={content} />
+      <CabinetVisionMission content={content} />
+      <LeadershipStructure content={content} />
+      <DepartmentsSection content={content} />
       <Reveal>
-        <JoinCTA />
+        <JoinCTA content={content} />
       </Reveal>
     </main>
   );

@@ -2,9 +2,9 @@
 
 import { useState, type MouseEvent } from "react";
 import Reveal from "@/components/Reveal";
-import { PAGE_CONTENT } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
-export default function ProgramHero() {
+export default function ProgramHero({ content }: { content: PageContent }) {
   const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
@@ -32,13 +32,13 @@ export default function ProgramHero() {
         <div className="mx-auto max-w-4xl space-y-6 text-center">
           <Reveal delay={120}>
             <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight text-surface leading-[1.04]">
-              {PAGE_CONTENT.program.hero.title}
+              {content.hero_title || "JEJAK AKSI & KEBERMANFAATAN NYATA."}
             </h1>
           </Reveal>
 
           <Reveal delay={240}>
             <p className="mx-auto max-w-2xl text-base sm:text-xl text-surface/80 leading-relaxed font-editorial">
-              {PAGE_CONTENT.program.hero.description}
+              {content.hero_desc || "Dari lingkar kajian keislaman, pembinaan kader berjenjang, pemberdayaan muslimah, hingga aksi sosial kemanusiaan dan kemandirian ekonomi kreatif di Fakultas Teknik UNNES."}
             </p>
           </Reveal>
         </div>

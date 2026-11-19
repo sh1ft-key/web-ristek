@@ -1,8 +1,9 @@
 import { ArrowUpRight, FolderOpen } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { DRIVE_ARCHIVES, PAGE_CONTENT } from "@/data/ristek-data";
+import { DRIVE_ARCHIVES } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
-export default function GalleryArchives() {
+export default function GalleryArchives({ content }: { content: PageContent }) {
   return (
     <section className="bg-surface-muted py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-b border-divider relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
@@ -10,7 +11,7 @@ export default function GalleryArchives() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-                {PAGE_CONTENT.galeri.archives.sectionTitle}
+                {content.archives_section_title || "Arsip Publik"}
               </h2>
             </div>
           </div>
@@ -49,7 +50,7 @@ export default function GalleryArchives() {
                 </div>
 
                 <div className="mt-8 pt-4 border-t border-divider flex items-center justify-between text-xs font-mono font-bold text-ink group-hover:text-ristek-teal transition-colors">
-                  <span>{PAGE_CONTENT.galeri.archives.openDriveLabel}</span>
+                  <span>{content.archives_open_drive_label || "BUKA GOOGLE DRIVE"}</span>
                   <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </div>
               </a>

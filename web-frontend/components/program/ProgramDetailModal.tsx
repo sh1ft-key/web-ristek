@@ -2,20 +2,19 @@
 
 import { useEffect } from "react";
 import { X } from "lucide-react";
-import {
-  PAGE_CONTENT,
-  SITE_CONFIG,
-  type ProgramItem,
-} from "@/data/ristek-data";
+import { SITE_CONFIG, type ProgramItem } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
 interface ProgramDetailModalProps {
   program: ProgramItem;
   onClose: () => void;
+  content: PageContent;
 }
 
 export default function ProgramDetailModal({
   program,
   onClose,
+  content,
 }: ProgramDetailModalProps) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -44,7 +43,7 @@ export default function ProgramDetailModal({
             <button
               type="button"
               onClick={onClose}
-              aria-label={PAGE_CONTENT.program.detailModal.closeLabel}
+              aria-label={content.detail_modal_close_label || "Tutup detail program"}
               className="w-9 h-9 rounded-full bg-ristek-void/80 text-surface hover:bg-ristek-gold hover:text-ristek-void flex items-center justify-center transition-colors"
             >
               <X className="w-5 h-5" />
@@ -65,7 +64,7 @@ export default function ProgramDetailModal({
           {program.fullName && (
             <div>
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-ristek-teal block mb-1">
-                {PAGE_CONTENT.program.detailModal.fullNameLabel}
+                {content.detail_modal_full_name_label || "NAMA LENGKAP PROGRAM"}
               </span>
               <p className="font-editorial italic text-lg text-ink">
                 “{program.fullName}”
@@ -75,7 +74,7 @@ export default function ProgramDetailModal({
 
           <div>
             <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-ristek-teal block mb-2">
-              {PAGE_CONTENT.program.detailModal.descriptionLabel}
+              {content.detail_modal_description_label || "DESKRIPSI & TUJUAN KEGIATAN"}
             </span>
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               {program.summary}
@@ -84,7 +83,7 @@ export default function ProgramDetailModal({
 
           <div className="pt-4 border-t border-divider flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="text-xs font-mono text-ink-muted">
-              {PAGE_CONTENT.program.detailModal.basePrefix}
+              {content.detail_modal_base_prefix || "Basis Pelaksanaan: "}
               <strong className="text-ink">{SITE_CONFIG.mosqueBase}</strong>
             </div>
             <button
@@ -92,7 +91,7 @@ export default function ProgramDetailModal({
               onClick={onClose}
               className="inline-flex items-center justify-center gap-2 bg-ristek-deep hover:bg-ristek-teal text-surface text-xs font-mono font-extrabold uppercase tracking-wider px-6 py-3 rounded-xs transition-colors"
             >
-              {PAGE_CONTENT.program.detailModal.closeButton}
+              {content.detail_modal_close_button || "Tutup Detail"}
             </button>
           </div>
         </div>

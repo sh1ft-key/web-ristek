@@ -1,8 +1,9 @@
 import { Calendar, CheckCircle2, Clock, MapPin } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { AGENDAS, PAGE_CONTENT, SITE_CONFIG } from "@/data/ristek-data";
+import { AGENDAS, SITE_CONFIG } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
-export default function ProgramAgenda() {
+export default function ProgramAgenda({ content }: { content: PageContent }) {
   return (
     <section className="bg-surface py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-b border-divider">
       <div className="max-w-7xl mx-auto">
@@ -10,7 +11,7 @@ export default function ProgramAgenda() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div>
               <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">
-                {PAGE_CONTENT.program.agenda.sectionTitle}
+                {content.agenda_section_title || "Kalender Agenda"}
               </h2>
             </div>
           </div>
@@ -30,7 +31,7 @@ export default function ProgramAgenda() {
                     </span>
                     <div className="flex items-center gap-1.5 text-sm font-mono font-bold text-ink mt-0.5">
                       <Calendar className="w-3.5 h-3.5 text-ristek-teal" />
-                      <span>{PAGE_CONTENT.program.agenda.nearestSchedule}</span>
+                      <span>{content.agenda_nearest_schedule || "Jadwal Terdekat"}</span>
                     </div>
                   </div>
                 </div>
@@ -45,7 +46,7 @@ export default function ProgramAgenda() {
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5 text-ristek-teal shrink-0" />
-                      <span>{PAGE_CONTENT.program.agenda.time}</span>
+                      <span>{content.agenda_time || "15.30 WIB — Selesai"}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <MapPin className="w-3.5 h-3.5 text-ristek-teal shrink-0" />
@@ -57,7 +58,7 @@ export default function ProgramAgenda() {
 
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-extrabold uppercase tracking-wider text-ristek-deep bg-ristek-gold/30 px-3 py-1.5 rounded-xs w-fit">
                     <CheckCircle2 className="w-3.5 h-3.5 text-ristek-deep" />
-                    {PAGE_CONTENT.program.agenda.openStatus}
+                    {content.agenda_open_status || "Terbuka Umum"}
                   </span>
                 </div>
               </article>

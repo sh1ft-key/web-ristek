@@ -1,7 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import { PAGE_CONTENT, SITE_CONFIG } from "@/data/ristek-data";
+import { SITE_CONFIG } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
-export default function JoinCTA() {
+export default function JoinCTA({ content }: { content: PageContent }) {
   return (
     <section className="relative bg-ristek-deep text-surface py-8 lg:py-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Background Elements (Gradien & Film Grain) */}
@@ -14,7 +15,7 @@ export default function JoinCTA() {
         
         {/* Deskripsi */}
         <p className="max-w-sm text-center text-base sm:text-lg text-surface-muted leading-relaxed font-editorial">
-          {PAGE_CONTENT.shared.joinCTA.description}
+          {content.join_cta_description || "Mari bergabung bersama keluarga besar Mahasiswa Muslim Fakultas Teknik UNNES"}
         </p>
 
         {/* Tombol Aksi Tunggal (Super Besar) */}
@@ -29,7 +30,7 @@ export default function JoinCTA() {
             <div className="absolute inset-0 bg-surface transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0" />
             
             <span className="relative z-10">
-              {PAGE_CONTENT.shared.joinCTA.buttonText}
+              {content.join_cta_button_text || "Daftar"}
             </span>
             <ArrowUpRight aria-hidden="true" className="relative z-10 w-5 h-5 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
           </a>

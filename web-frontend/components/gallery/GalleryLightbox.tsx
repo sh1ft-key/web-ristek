@@ -1,16 +1,15 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Image as ImageIcon, X } from "lucide-react";
-import {
-  PAGE_CONTENT,
-  type GalleryPhoto,
-} from "@/data/ristek-data";
+import type { GalleryPhoto } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
 interface GalleryLightboxProps {
   photo: GalleryPhoto;
   onClose: () => void;
   onPrevious: () => void;
   onNext: () => void;
+  content: PageContent;
 }
 
 export default function GalleryLightbox({
@@ -18,6 +17,7 @@ export default function GalleryLightbox({
   onClose,
   onPrevious,
   onNext,
+  content,
 }: GalleryLightboxProps) {
   return (
     <div
@@ -31,7 +31,7 @@ export default function GalleryLightbox({
         <button
           type="button"
           onClick={onClose}
-          aria-label={PAGE_CONTENT.galeri.lightbox.closeLabel}
+          aria-label={content.lightbox_close_label || "Tutup pratinjau foto"}
           className="w-11 h-11 rounded-full bg-surface/10 hover:bg-ristek-gold text-surface hover:text-ristek-void flex items-center justify-center transition-colors border border-surface/20"
         >
           <X className="w-5 h-5" />
@@ -44,7 +44,7 @@ export default function GalleryLightbox({
           event.stopPropagation();
           onPrevious();
         }}
-        aria-label={PAGE_CONTENT.galeri.lightbox.previousLabel}
+        aria-label={content.lightbox_previous_label || "Foto sebelumnya"}
         className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-surface/10 hover:bg-ristek-gold text-surface hover:text-ristek-void flex items-center justify-center transition-colors border border-surface/20"
       >
         <ChevronLeft className="w-6 h-6" />
@@ -56,7 +56,7 @@ export default function GalleryLightbox({
           event.stopPropagation();
           onNext();
         }}
-        aria-label={PAGE_CONTENT.galeri.lightbox.nextLabel}
+        aria-label={content.lightbox_next_label || "Foto selanjutnya"}
         className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-surface/10 hover:bg-ristek-gold text-surface hover:text-ristek-void flex items-center justify-center transition-colors border border-surface/20"
       >
         <ChevronRight className="w-6 h-6" />
@@ -78,7 +78,7 @@ export default function GalleryLightbox({
           >
             <ImageIcon className="w-20 h-20 text-surface/25 mb-3" />
             <span className="text-xs font-mono text-ristek-gold uppercase tracking-widest">
-              {PAGE_CONTENT.galeri.lightbox.originalRatioLabel} ({photo.code})
+              {content.lightbox_original_ratio_label || "PRATINJAU RASIO ASLI"} ({photo.code})
             </span>
           </div>
         )}

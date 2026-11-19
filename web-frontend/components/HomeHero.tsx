@@ -3,7 +3,8 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Image as ImageIcon } from "lucide-react";
-import { GALLERY_PHOTOS, PAGE_CONTENT } from "@/data/ristek-data";
+import { GALLERY_PHOTOS } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 import Reveal from "@/components/Reveal";
 
 const HERO_CARDS = GALLERY_PHOTOS.slice(0, 5).map((photo, index) => ({
@@ -14,7 +15,7 @@ const HERO_CARDS = GALLERY_PHOTOS.slice(0, 5).map((photo, index) => ({
   imageBg: ["bg-ristek-void", "bg-ristek-teal", "bg-ristek-deep"][index % 3],
 }));
 
-export default function HomeHero() {
+export default function HomeHero({ content }: { content: PageContent }) {
   const [activeCard, setActiveCard] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
@@ -53,13 +54,13 @@ export default function HomeHero() {
           <div className="lg:col-span-5 space-y-4">
             <Reveal delay={200}>
               <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-extrabold tracking-tight text-surface leading-[1.05]">
-                {PAGE_CONTENT.beranda.hero.title}
+                {content.hero_title || "BERTUMBUH DALAM ILMU. BERGERAK DALAM UKHUWAH."}
               </h1>
             </Reveal>
 
             <Reveal delay={350}>
               <p className="text-base sm:text-lg text-surface/80 leading-relaxed max-w-lg">
-                {PAGE_CONTENT.beranda.hero.description}
+                {content.hero_description || "Ruang tumbuh Mahasiswa Muslim Fakultas Teknik UNNES. Mengakar pada ilmu, teguh dalam iman, dan hangat dalam persaudaraan."}
               </p>
             </Reveal>
 
@@ -71,7 +72,7 @@ export default function HomeHero() {
                 >
                   <span className="absolute inset-0 bg-surface translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
                   <span className="relative z-10">
-                    {PAGE_CONTENT.beranda.hero.programButtonText}
+                    {content.program_button_text || "Jelajahi Program"}
                   </span>
                   <ArrowRight
                     aria-hidden="true"

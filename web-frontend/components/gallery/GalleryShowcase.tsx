@@ -4,14 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import { Image as ImageIcon, Maximize2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import GalleryLightbox from "@/components/gallery/GalleryLightbox";
-import { GALLERY_PHOTOS, PAGE_CONTENT } from "@/data/ristek-data";
+import { GALLERY_PHOTOS } from "@/data/ristek-data";
+import type { PageContent } from "@/lib/page-content";
 
 const ITEMS_PER_PAGE = 12;
 
-export default function GalleryShowcase() {
-  const [activeCategory, setActiveCategory] = useState(
-    PAGE_CONTENT.galeri.showcase.allCategory
-  );
+export default function GalleryShowcase({ content }: { content: PageContent }) {
+  const allCategory = content.showcase_all_category || "SEMUA";
+  const [activeCategory, setActiveCategory] = useState(allCategory);
   const [selectedPhotoIdx, setSelectedPhotoIdx] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -19,17 +19,17 @@ export default function GalleryShowcase() {
     const uniqueCategories = Array.from(
       new Set(GALLERY_PHOTOS.map((photo) => photo.category))
     );
-    return [PAGE_CONTENT.galeri.showcase.allCategory, ...uniqueCategories];
-  }, []);
+    return [allCategory, ...uniqueCategories];
+  }, [allCategory]);
 
   const filteredPhotos = useMemo(() => {
-    if (activeCategory === PAGE_CONTENT.galeri.showcase.allCategory) {
+    if (activeCategory === allCategory) {
       return GALLERY_PHOTOS;
     }
     return GALLERY_PHOTOS.filter(
       (photo) => photo.category === activeCategory
     );
-  }, [activeCategory]);
+  }, [activeCategory, allCategory]);
 
   const totalPages = Math.ceil(filteredPhotos.length / ITEMS_PER_PAGE);
   const pageStartIndex = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -81,7 +81,7 @@ export default function GalleryShowcase() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
               <div>
                 <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-                  {PAGE_CONTENT.galeri.showcase.sectionTitle}
+                  {content.showcase_section_title || "Galeri & Dokumentasi"}
                 </h2>
               </div>
 
@@ -135,7 +135,7 @@ export default function GalleryShowcase() {
                       >
                         <ImageIcon className="w-12 h-12 text-surface/20 mb-2 transform group-hover:scale-110 transition-transform duration-500" />
                         <span className="text-[10px] font-mono uppercase tracking-widest text-surface/40">
-                          {PAGE_CONTENT.galeri.showcase.automaticRatioLabel}
+                          {content.showcase_automatic_ratio_label || "RASIO OTOMATIS • "}
                           {photo.code}
                         </span>
                       </div>
@@ -171,7 +171,7 @@ export default function GalleryShowcase() {
           </div>
           {totalPages > 1 && (
             <nav
-              aria-label={PAGE_CONTENT.shared.pagination.navigationLabel}
+              aria-label={content.pagination_navigation_label || "Navigasi halaman"}
               className="mt-10 flex items-center justify-center gap-4"
             >
               <button
@@ -180,11 +180,11 @@ export default function GalleryShowcase() {
                 disabled={currentPage === 1}
                 className="rounded-xs border border-divider px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-ink transition-colors hover:border-ristek-teal hover:text-ristek-teal disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {PAGE_CONTENT.shared.pagination.previousButton}
+                {content.pagination_previous_button || "Sebelumnya"}
               </button>
               <span className="text-xs font-mono text-ink-muted">
-                {PAGE_CONTENT.shared.pagination.pageLabel} {currentPage}{" "}
-                {PAGE_CONTENT.shared.pagination.pageSeparator} {totalPages}
+                {content.pagination_page_label || "Halaman"} {currentPage}{" "}
+                {content.pagination_page_separator || "dari"} {totalPages}
               </span>
               <button
                 type="button"
@@ -192,7 +192,7 @@ export default function GalleryShowcase() {
                 disabled={currentPage === totalPages}
                 className="rounded-xs border border-divider px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-ink transition-colors hover:border-ristek-teal hover:text-ristek-teal disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {PAGE_CONTENT.shared.pagination.nextButton}
+                {content.pagination_next_button || "Selanjutnya"}
               </button>
             </nav>
           )}
@@ -205,6 +205,7 @@ export default function GalleryShowcase() {
           onClose={() => setSelectedPhotoIdx(null)}
           onPrevious={() => changePhoto(-1)}
           onNext={() => changePhoto(1)}
+          content={content}
         />
       )}
     </>
