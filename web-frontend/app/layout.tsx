@@ -1,24 +1,38 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
+import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+import SiteHeader from "@/components/Navbar";
+import SiteFooter from "@/components/Footer";
 
-const jakarta = Plus_Jakarta_Sans({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-sans",
+  display: "swap",
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const playfair = Playfair_Display({
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-serif",
+  display: "swap",
+  weight: ["400", "600", "700"],
   style: ["normal", "italic"],
-  weight: ["600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Ristek FT UNNES | Kabinet Lentera Ukhuwah",
+  title: {
+    default: "Ristek FT UNNES — Ruang Tumbuh Mahasiswa Muslim Fakultas Teknik",
+    template: "%s | Ristek FT UNNES",
+  },
   description:
-    "Website Resmi Rohani Islam Teknik (RISTEK) Fakultas Teknik Universitas Negeri Semarang - Kabinet Lentera Ukhuwah.",
+    "Website resmi Unit Kegiatan Mahasiswa Kerohanian Islam (Ristek) Fakultas Teknik Universitas Negeri Semarang. Bertumbuh dalam ilmu, iman, dan ukhuwah.",
+  openGraph: {
+    title: "Ristek FT UNNES — Ruang Tumbuh Mahasiswa Muslim",
+    description:
+      "Ruang bagi mahasiswa muslim Fakultas Teknik UNNES untuk belajar, berdakwah, dan berkolaborasi dalam kebaikan.",
+    type: "website",
+    locale: "id_ID",
+  },
 };
 
 export default function RootLayout({
@@ -27,9 +41,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${jakarta.variable} ${playfair.variable}`}>
-      <body className="font-sans antialiased bg-slate-50 text-slate-900 selection:bg-ristek-gold selection:text-ristek-dark">
-        {children}
+    <html lang="id" className={`${plusJakarta.variable} ${sourceSerif.variable}`}>
+      <body className="min-h-screen flex flex-col selection:bg-[#F2C037] selection:text-[#0B4649]">
+        <SiteHeader />
+        <div className="flex-grow">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

@@ -1,44 +1,157 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ristek-dark: #063733;
-  --color-ristek-primary: #0D5C56;
-  --color-ristek-tosca: #14968B;
-  --color-ristek-mint: #E6F4F1;
-  --color-ristek-gold: #FBBF24;
-  --color-ristek-amber: #F59E0B;
-  --color-ristek-cream: #FFFBEB;
+  --color-ristek-void: #061D1E;
+  --color-ristek-deep: #0B4649;
+  --color-ristek-teal: #146B70;
+  --color-ristek-mint: #218F94;
+  --color-surface: #F4F6F4;
+  --color-surface-muted: #E6EAE6;
+  --color-ink: #0F2426;
+  --color-ink-muted: #425B5E;
+  --color-ristek-gold: #F2C037;
+  --color-divider: #C9D6D5;
 
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-serif), Georgia, Cambria, serif;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
 }
 
-/* Tekstur kotak-kotak tipis (Blueprint/Grid Pattern khas Fakultas Teknik) */
-.bg-ristek-grid {
-  background-color: #0D5C56;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 32px 32px;
+/* Signature Visual: Motif Mihrab Terbuka */
+.mihrab-arch {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 2px;
+  border-bottom-right-radius: 2px;
 }
 
-.bg-ristek-grid-light {
-  background-color: #F8FAFC;
-  background-image: 
-    linear-gradient(to right, rgba(13, 92, 86, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(13, 92, 86, 0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
+/* ==========================================
+   CINEMATIC-SHOT ENGINE (OPTICS, STAGE & DOF)
+   ========================================== */
+
+/* Perspektif Kamera Fotografer (2x Frame Width untuk Stills & Hero) */
+.cinematic-stage-dark {
+  perspective: 2000px;
+  background-color: var(--color-ristek-void);
+  position: relative;
+  overflow: hidden;
 }
 
-/* Efek bayangan khas kartu Polaroid & Sticky Note */
-.polaroid-shadow {
-  box-shadow: 0 12px 28px -6px rgba(6, 55, 51, 0.25), 0 4px 10px -2px rgba(6, 55, 51, 0.12);
+/* Off-Axis Subject Light Pool di atas bidang miring */
+.cinematic-stage-dark::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+    ellipse 55% 42% at 58% 46%,
+    rgba(33, 143, 148, 0.34) 0%,
+    rgba(11, 70, 73, 0.18) 45%,
+    rgba(6, 29, 30, 0.96) 80%
+  );
+  transform: rotate(-8deg);
+  pointer-events: none;
+  z-index: 1;
 }
 
-.sticky-note-shadow {
-  box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.18);
+.cinematic-stage-light {
+  perspective: 2000px;
+  background-color: var(--color-surface-muted);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sudut Oblique Slab Utama (Pitch 32deg, Roll -7deg, Yaw -5deg) */
+.oblique-slab-primary {
+  transform: rotateX(32deg) rotateZ(-7deg) rotateY(-5deg) scale(1.04);
+  transform-style: preserve-3d;
+  box-shadow:
+    -24px 40px 65px -12px rgba(6, 29, 30, 0.85),
+    0 0 0 1px rgba(242, 192, 55, 0.28);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sudut Oblique Slab Sekunder — Diagonal Berlawanan (+7deg Roll) */
+.oblique-slab-reverse {
+  transform: rotateX(28deg) rotateZ(7deg) rotateY(4deg) scale(1.02);
+  transform-style: preserve-3d;
+  box-shadow:
+    20px 36px 50px -15px rgba(15, 36, 38, 0.22),
+    0 10px 20px -8px rgba(15, 36, 38, 0.12),
+    0 0 0 1px rgba(11, 70, 73, 0.18);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Slow Motivated Camera Drift (Hanya aktif jika reduced-motion tidak diaktifkan) */
+@keyframes camera-drift {
+  0% {
+    transform: rotateX(32deg) rotateZ(-7deg) rotateY(-5deg) translate3d(0px, 0px, 0px);
+  }
+  50% {
+    transform: rotateX(30deg) rotateZ(-6deg) rotateY(-3.5deg) translate3d(-8px, -6px, 12px);
+  }
+  100% {
+    transform: rotateX(32deg) rotateZ(-7deg) rotateY(-5deg) translate3d(0px, 0px, 0px);
+  }
+}
+
+.animate-camera-drift {
+  animation: camera-drift 14s ease-in-out infinite;
+}
+
+/* Razor-Thin Focal Plane (Near & Far Bokeh Blur) */
+.dof-far-blur {
+  filter: blur(2.6px);
+  opacity: 0.52;
+  transition: filter 0.5s ease, opacity 0.5s ease;
+}
+
+.dof-mid-soft {
+  filter: blur(1.1px);
+  opacity: 0.78;
+  transition: filter 0.5s ease, opacity 0.5s ease;
+}
+
+.dof-sharp-band {
+  filter: blur(0px);
+  opacity: 1;
+  position: relative;
+  z-index: 10;
+}
+
+.dof-near-blur {
+  filter: blur(3.2px);
+  opacity: 0.48;
+  transition: filter 0.5s ease, opacity 0.5s ease;
+}
+
+/* Fine Film Grain Overlay (Dithering Gradients) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Focus Ring Aksesibilitas */
+*:focus-visible {
+  outline: 2px solid var(--color-ristek-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
