@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// 1. PENGELOLA ADMIN (NextAuth)
+// ============================================================================
+model Admin {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String   // Harus disimpan dalam bentuk Hash
+  role      String   @default("STAFF") // BPH, KOMDIGI, STAFF
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================================================
+// 2. KONTEN HALAMAN (Untuk CMS - Menggantikan PAGE_CONTENT)
+// ============================================================================
+// Contoh data masuk: id="beranda.hero.title", value="BERTUMBUH DALAM ILMU..."
+model PageContent {
+  id        String   @id // Kombinasi halaman dan komponen (ex: "beranda-hero-title")
+  page      String   // Nama halaman (ex: "beranda", "tentang")
+  key       String   // Kunci spesifik (ex: "hero.title")
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================================================
+// 3. KONFIGURASI SITUS (Menggantikan SITE_CONFIG)
+// ============================================================================
+model SiteConfig {
+  id    String @id @default("default") // Hanya ada satu baris/row
+  key   String @unique // ex: "anniversary", "mosqueBase"
+  value String @db.Text
+}
+
+// ============================================================================
+// 4. DATA OPERASIONAL (Program, Agenda, Galeri, Donasi)
+// ============================================================================
+
+model Program {
+  id           String   @id @default(cuid())
+  number       String
+  title        String
+  fullName     String?
+  department   String
+  summary      String   @db.Text
+  details      String   @db.Text
+  highlightTag String
+  image        String?  // Akan diisi URL dari ImageKit.io
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Agenda {
+  id           String   @id @default(cuid())
+  dateNumber   String
+  monthLabel   String
+  title        String
+  category     String
+  locationNote String
+  edition      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model GalleryPhoto {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  title         String
+  category      String
+  date          String
+  caption       String   @db.Text
+  image         String?  // URL ImageKit
+  previewAspect String   @default("aspect-[4/3]")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Campaign {
+  id          String   @id @default(cuid())
+  title       String
+  category    String
+  target      Int      // Cukup simpan angkanya saja, misal 10000000
+  collected   Int      @default(0)
+  progress    Int      @default(0) // Persentase
+  deadline    String
+  image       String?  // URL ImageKit
+  description String   @db.Text
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model DriveArchive {
+  id          String   @id @default(cuid())
+  year        String
+  cabinetName String
+  type        String
+  description String   @db.Text
+  link        String   @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Mail } from "lucide-react";
 import SocialIcon from "@/components/SocialIcon";
@@ -5,6 +8,10 @@ import { PAGE_CONTENT, SITE_CONFIG, SOCIAL_LINKS } from "@/data/ristek-data";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin") || pathname.startsWith("/login")) {
+    return null;
+  }
 
   return (
     <footer className="bg-ristek-void text-surface border-t-4 border-ristek-gold relative overflow-hidden">
