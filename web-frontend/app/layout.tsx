@@ -6,6 +6,7 @@ import SiteHeader from "@/components/Navbar";
 import SiteFooter from "@/components/Footer";
 import { getPageContent, getSiteConfig } from "@/lib/page-content";
 import { prisma } from "@/lib/prisma";
+import NextTopLoader from 'nextjs-toploader';
 
 const getGlobalContent = cache(() => getPageContent("Global"));
 
@@ -66,6 +67,17 @@ export default async function RootLayout({
   return (
     <html lang="id" className={`${plusJakarta.variable} ${sourceSerif.variable}`}>
       <body className="min-h-screen flex flex-col selection:bg-[#F2C037] selection:text-[#0B4649]">
+        <NextTopLoader 
+          color="#14b8a6" // Ganti dengan kode warna ristek-teal atau ristek-gold milikmu
+          initialPosition={0.08}
+          crawlSpeed={200}
+          height={3}
+          crawl={true}
+          showSpinner={false} // Matikan spinner berputar agar terlihat lebih modern/bersih
+          easing="ease"
+          speed={200}
+          shadow="0 0 10px #14b8a6,0 0 5px #14b8a6"
+        />
         <SiteHeader logoUrl={content.site_logo_url} />
         <div className="flex-grow">{children}</div>
         <SiteFooter
