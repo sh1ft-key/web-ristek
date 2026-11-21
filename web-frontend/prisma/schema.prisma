@@ -109,3 +109,27 @@ model DriveArchive {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+
+model ContactService {
+  id          String   @id @default(cuid())
+  title       String
+  department  String
+  description String   @db.Text
+  icon        String   @default("briefcase")
+  waNumber    String
+  waMessage   String   @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SocialLink {
+  id          String   @id @default(cuid())
+  label       String
+  footerLabel String?
+  url         String   @db.Text
+  icon        String   @default("link")
+  variant     String?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

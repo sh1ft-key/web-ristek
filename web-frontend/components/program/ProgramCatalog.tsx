@@ -10,12 +10,18 @@ import {
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import ProgramDetailModal from "@/components/program/ProgramDetailModal";
-import { PROGRAMS, type ProgramItem } from "@/data/ristek-data";
+import type { ProgramItem } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 
 const ITEMS_PER_PAGE = 12;
 
-export default function ProgramCatalog({ content }: { content: PageContent }) {
+export default function ProgramCatalog({
+  content,
+  programs,
+}: {
+  content: PageContent;
+  programs: ProgramItem[];
+}) {
   const allCategory = content.catalog_all_category || "SEMUA";
   const [activeCategory, setActiveCategory] = useState(allCategory);
   const [searchQuery, setSearchQuery] = useState("");
@@ -26,16 +32,16 @@ export default function ProgramCatalog({ content }: { content: PageContent }) {
 
   const categories = useMemo(() => {
     const uniqueDepartments = Array.from(
-      new Set(PROGRAMS.map((program) => program.department.trim()))
+      new Set(programs.map((program) => program.department.trim()))
     );
     return [
       allCategory,
       ...uniqueDepartments,
     ];
-  }, [allCategory]);
+  }, [allCategory, programs]);
 
   const filteredPrograms = useMemo(() => {
-    return PROGRAMS.filter((program) => {
+    return programs.filter((program) => {
       const matchesCategory =
         activeCategory === allCategory ||
         program.department.trim() === activeCategory;
@@ -50,7 +56,7 @@ export default function ProgramCatalog({ content }: { content: PageContent }) {
 
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, allCategory, searchQuery]);
+  }, [activeCategory, allCategory, searchQuery, programs]);
 
   const totalPages = Math.ceil(filteredPrograms.length / ITEMS_PER_PAGE);
   const paginatedPrograms = filteredPrograms.slice(
@@ -158,9 +164,17 @@ export default function ProgramCatalog({ content }: { content: PageContent }) {
                     >
                       <div className="relative h-56 bg-ristek-deep overflow-hidden">
                         <div className="absolute inset-0 bg-gradient-to-t from-ristek-void via-ristek-void/40 to-transparent z-10" />
-                        <div className="absolute inset-0 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-700 ease-out">
-                          <ImageIcon className="w-16 h-16 text-surface/20" />
-                        </div>
+                        {program.image ? (
+                          <img
+                            src={program.image}
+                            alt={program.title}
+                            className="absolute inset-0 h-full w-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                          />
+                        ) : (
+                          <div className="absolute inset-0 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                            <ImageIcon className="w-16 h-16 text-surface/20" />
+                          </div>
+                        )}
                         <div className="absolute top-4 right-4 z-20">
                           <span className="bg-ristek-gold text-ristek-void text-[10px] font-mono font-extrabold uppercase px-3 py-1 rounded-xs shadow-md">
                             {program.highlightTag}

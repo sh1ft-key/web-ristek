@@ -26,7 +26,7 @@ export default function GalleryLightbox({
     >
       <div className="absolute top-5 left-6 right-6 flex items-center justify-between z-50">
         <span className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold">
-          {photo.code} • {photo.category}
+          {photo.category}
         </span>
         <button
           type="button"
@@ -78,7 +78,7 @@ export default function GalleryLightbox({
           >
             <ImageIcon className="w-20 h-20 text-surface/25 mb-3" />
             <span className="text-xs font-mono text-ristek-gold uppercase tracking-widest">
-              {content.lightbox_original_ratio_label || "PRATINJAU RASIO ASLI"} ({photo.code})
+              {content.lightbox_original_ratio_label || "PRATINJAU RASIO ASLI"}
             </span>
           </div>
         )}

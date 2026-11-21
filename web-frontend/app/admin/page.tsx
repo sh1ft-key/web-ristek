@@ -272,9 +272,6 @@ async function DashboardContent() {
                   key={program.id}
                   className="flex items-start gap-4 px-5 py-3.5 hover:bg-slate-50/70 transition-colors"
                 >
-                  <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700 border border-blue-100">
-                    {program.number}
-                  </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-slate-900 truncate">
                       {program.title}

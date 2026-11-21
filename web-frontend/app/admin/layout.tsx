@@ -10,7 +10,8 @@ import {
   Image as ImageIcon, 
   Users, 
   LogOut,
-  Megaphone
+  Megaphone,
+  PhoneCall
 } from "lucide-react";
 
 export default function AdminLayout({
@@ -26,6 +27,7 @@ export default function AdminLayout({
     { name: "Agenda", href: "/admin/agenda", icon: CalendarDays },
     { name: "Galeri", href: "/admin/galeri", icon: ImageIcon },
     { name: "Kampanye Donasi", href: "/admin/kampanye", icon: Megaphone },
+    { name: "Kontak & Sosial", href: "/admin/kontak", icon: PhoneCall },
     { name: "Konten Halaman", href: "/admin/konten", icon: Settings },
   ];
 

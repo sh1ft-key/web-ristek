@@ -88,7 +88,21 @@ export default function AdminProgramPage() {
   };
 
   useEffect(() => {
-    fetchPrograms();
+    async function loadInitialPrograms() {
+      setLoading(true);
+      setFetchError("");
+      try {
+        const res = await fetch("/api/programs");
+        if (!res.ok) throw new Error("Gagal memuat program");
+        const data = await res.json();
+        setPrograms(Array.isArray(data) ? data : []);
+      } catch {
+        setFetchError("Gagal mengambil data program dari server.");
+      } finally {
+        setLoading(false);
+      }
+    }
+    void loadInitialPrograms();
   }, []);
 
   const openCreateModal = () => {
@@ -287,7 +301,6 @@ export default function AdminProgramPage() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  <th className="px-5 py-3.5 w-16">No</th>
                   <th className="px-5 py-3.5">Program Kerja</th>
                   <th className="px-5 py-3.5">Departemen &amp; Tag</th>
                   <th className="px-5 py-3.5">Ringkasan</th>
@@ -300,12 +313,6 @@ export default function AdminProgramPage() {
                     key={item.id}
                     className="hover:bg-slate-50/70 transition-colors"
                   >
-                    <td className="px-5 py-4 align-top">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-xs font-bold text-emerald-700 border border-emerald-100">
-                        {item.number}
-                      </span>
-                    </td>
-
                     <td className="px-5 py-4 align-top">
                       <div className="flex items-start gap-3">
                         {item.image ? (
@@ -405,22 +412,7 @@ export default function AdminProgramPage() {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Nomor Urut *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={form.number}
-                    onChange={(e) => setForm({ ...form, number: e.target.value })}
-                    placeholder="01"
-                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
-                  />
-                </div>
-
-                <div className="sm:col-span-3">
+              <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Judul Program *
                   </label>
@@ -432,7 +424,6 @@ export default function AdminProgramPage() {
                     placeholder="Contoh: PECIS & DIRTEK"
                     className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
-                </div>
               </div>
 
               <div>

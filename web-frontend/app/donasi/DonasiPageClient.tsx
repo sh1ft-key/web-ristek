@@ -7,16 +7,11 @@ import {
   CreditCard,
   ArrowRight,
   Sparkles,
-  ShieldCheck,
   Share2,
   Copy,
   CheckCircle2,
   Image as ImageIcon,
 } from "lucide-react";
-import {
-  DONATION_CAMPAIGNS,
-  SITE_CONFIG,
-} from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 import JoinCTA from "@/components/JoinCTA";
 
@@ -80,16 +75,33 @@ function Reveal({
   );
 }
 
-export default function DonasiPage({ content }: { content: PageContent }) {
-  const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
-  const [copiedRekening, setCopiedRekening] = useState<string | null>(null);
+type DonationCampaign = {
+  id: string;
+  title: string;
+  category: string;
+  target: number;
+  collected: number;
+  progress: number;
+  deadline: string;
+  image: string;
+  description: string;
+};
 
-  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
-    setMouseTilt({ x, y });
-  };
+const formatRupiah = (amount: number) =>
+  new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(amount);
+
+export default function DonasiPage({
+  content,
+  campaigns,
+}: {
+  content: PageContent;
+  campaigns: DonationCampaign[];
+}) {
+  const [copiedRekening, setCopiedRekening] = useState<string | null>(null);
 
   const copyToClipboard = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
@@ -279,7 +291,7 @@ export default function DonasiPage({ content }: { content: PageContent }) {
 
           {/* GRID KAMPANYE */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {DONATION_CAMPAIGNS.map((campaign, idx) => (
+            {campaigns.map((campaign, idx) => (
               <Reveal key={campaign.id} delay={idx * 100} className="h-full">
                 <article className="group h-full bg-surface border border-divider hover:border-ristek-gold rounded-2xl overflow-hidden flex flex-col shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
                   
@@ -324,12 +336,12 @@ export default function DonasiPage({ content }: { content: PageContent }) {
                           <span>
                             {content.campaigns_collected_label || "Terkumpul: "}
                             <span className="text-ristek-teal">
-                              {campaign.collected}
+                              {formatRupiah(campaign.collected)}
                             </span>
                           </span>
                           <span className="text-ink-muted">
                             {content.campaigns_target_prefix || "dari "}
-                            {campaign.target}
+                            {formatRupiah(campaign.target)}
                           </span>
                         </div>
                         <div className="w-full h-2 bg-divider rounded-full overflow-hidden">

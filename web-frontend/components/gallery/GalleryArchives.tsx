@@ -1,9 +1,23 @@
 import { ArrowUpRight, FolderOpen } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { DRIVE_ARCHIVES } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 
-export default function GalleryArchives({ content }: { content: PageContent }) {
+type ArchiveItem = {
+  id: string;
+  year: string;
+  cabinetName: string;
+  type: string;
+  description: string;
+  link: string;
+};
+
+export default function GalleryArchives({
+  content,
+  archives,
+}: {
+  content: PageContent;
+  archives: ArchiveItem[];
+}) {
   return (
     <section className="bg-surface-muted py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-b border-divider relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
@@ -18,7 +32,7 @@ export default function GalleryArchives({ content }: { content: PageContent }) {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {DRIVE_ARCHIVES.map((archive, index) => (
+          {archives.map((archive, index) => (
             <Reveal key={archive.id} delay={index * 100} className="h-full">
               <a
                 href={archive.link}

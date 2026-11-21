@@ -1,9 +1,15 @@
 import { Calendar, CheckCircle2, Clock, MapPin } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import { AGENDAS, SITE_CONFIG } from "@/data/ristek-data";
+import type { AgendaItem } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 
-export default function ProgramAgenda({ content }: { content: PageContent }) {
+export default function ProgramAgenda({
+  content,
+  agendas,
+}: {
+  content: PageContent;
+  agendas: AgendaItem[];
+}) {
   return (
     <section className="bg-surface py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-b border-divider">
       <div className="max-w-7xl mx-auto">
@@ -18,12 +24,12 @@ export default function ProgramAgenda({ content }: { content: PageContent }) {
         </Reveal>
 
         <div className="divide-y divide-divider border-t-2 border-b-2 border-ink">
-          {AGENDAS.map((agenda, index) => (
+          {agendas.map((agenda, index) => (
             <Reveal key={agenda.id} delay={index * 100}>
               <article className="group py-7 px-4 -mx-4 hover:bg-surface-muted transition-colors duration-300 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 <div className="lg:col-span-3 flex items-center gap-4">
                   <span className="w-12 h-12 rounded-lg bg-ristek-deep text-ristek-gold font-mono font-extrabold text-sm flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    0{index + 1}
+                    {agenda.dateNumber}
                   </span>
                   <div>
                     <span className="inline-block text-[10px] font-mono font-extrabold uppercase tracking-widest text-ristek-teal">
@@ -31,7 +37,7 @@ export default function ProgramAgenda({ content }: { content: PageContent }) {
                     </span>
                     <div className="flex items-center gap-1.5 text-sm font-mono font-bold text-ink mt-0.5">
                       <Calendar className="w-3.5 h-3.5 text-ristek-teal" />
-                      <span>{content.agenda_nearest_schedule || "Jadwal Terdekat"}</span>
+                      <span>{agenda.monthLabel}</span>
                     </div>
                   </div>
                 </div>
@@ -51,7 +57,7 @@ export default function ProgramAgenda({ content }: { content: PageContent }) {
                     <div className="flex items-center gap-2">
                       <MapPin className="w-3.5 h-3.5 text-ristek-teal shrink-0" />
                       <span className="text-ink font-bold">
-                        {SITE_CONFIG.mosqueBase}
+                        {agenda.locationNote}
                       </span>
                     </div>
                   </div>

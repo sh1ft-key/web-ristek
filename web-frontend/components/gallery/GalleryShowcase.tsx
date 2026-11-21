@@ -4,12 +4,18 @@ import { useEffect, useMemo, useState } from "react";
 import { Image as ImageIcon, Maximize2 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import GalleryLightbox from "@/components/gallery/GalleryLightbox";
-import { GALLERY_PHOTOS } from "@/data/ristek-data";
+import type { GalleryPhoto } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 
 const ITEMS_PER_PAGE = 12;
 
-export default function GalleryShowcase({ content }: { content: PageContent }) {
+export default function GalleryShowcase({
+  content,
+  photos,
+}: {
+  content: PageContent;
+  photos: GalleryPhoto[];
+}) {
   const allCategory = content.showcase_all_category || "SEMUA";
   const [activeCategory, setActiveCategory] = useState(allCategory);
   const [selectedPhotoIdx, setSelectedPhotoIdx] = useState<number | null>(null);
@@ -17,19 +23,19 @@ export default function GalleryShowcase({ content }: { content: PageContent }) {
 
   const categories = useMemo(() => {
     const uniqueCategories = Array.from(
-      new Set(GALLERY_PHOTOS.map((photo) => photo.category))
+      new Set(photos.map((photo) => photo.category))
     );
     return [allCategory, ...uniqueCategories];
-  }, [allCategory]);
+  }, [allCategory, photos]);
 
   const filteredPhotos = useMemo(() => {
     if (activeCategory === allCategory) {
-      return GALLERY_PHOTOS;
+      return photos;
     }
-    return GALLERY_PHOTOS.filter(
+    return photos.filter(
       (photo) => photo.category === activeCategory
     );
-  }, [activeCategory, allCategory]);
+  }, [activeCategory, allCategory, photos]);
 
   const totalPages = Math.ceil(filteredPhotos.length / ITEMS_PER_PAGE);
   const pageStartIndex = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -136,7 +142,6 @@ export default function GalleryShowcase({ content }: { content: PageContent }) {
                         <ImageIcon className="w-12 h-12 text-surface/20 mb-2 transform group-hover:scale-110 transition-transform duration-500" />
                         <span className="text-[10px] font-mono uppercase tracking-widest text-surface/40">
                           {content.showcase_automatic_ratio_label || "RASIO OTOMATIS • "}
-                          {photo.code}
                         </span>
                       </div>
                     )}

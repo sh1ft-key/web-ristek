@@ -5,12 +5,10 @@ import {
   Mail,
   ArrowUpRight,
   Navigation,
+  Users,
+  Camera,
+  Briefcase,
 } from "lucide-react";
-import {
-  CONTACT_SERVICES,
-  SOCIAL_LINKS,
-  SITE_CONFIG,
-} from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 import JoinCTA from "@/components/JoinCTA";
 import SocialIcon from "@/components/SocialIcon";
@@ -75,7 +73,37 @@ function Reveal({
   );
 }
 
-export default function KontakPage({ content }: { content: PageContent }) {
+type ContactService = {
+  id: string;
+  title: string;
+  department: string;
+  description: string;
+  icon: string;
+  waNumber: string;
+  waMessage: string;
+};
+
+type SocialLink = {
+  id: string;
+  label: string;
+  footerLabel?: string;
+  url: string;
+  icon: "instagram" | "youtube" | "tiktok" | "link";
+  variant?: "instagram" | "youtube";
+  description?: string;
+};
+
+export default function KontakPage({
+  content,
+  siteConfig,
+  socialLinks,
+  contactServices,
+}: {
+  content: PageContent;
+  siteConfig: Record<string, string>;
+  socialLinks: SocialLink[];
+  contactServices: ContactService[];
+}) {
   const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -126,7 +154,7 @@ export default function KontakPage({ content }: { content: PageContent }) {
                 {/* Frame Google Maps Preview (Titik Akurat & Zoom Lebih Dekat) */}
                 <div className="relative w-full h-48 sm:h-64 rounded-xl overflow-hidden mb-5 border border-ristek-void/50 bg-ristek-void touch-auto">
                   <iframe
-                    src={SITE_CONFIG.mapsEmbedUrl}
+                    src={siteConfig.mapsEmbedUrl || ""}
                     className="w-full h-full lg:grayscale lg:opacity-80 lg:group-hover:grayscale-0 lg:group-hover:opacity-100 transition-all duration-700 ease-out"
                     loading="lazy"
                     title={content.location_map_title || "Peta Lokasi Basecamp Ristek FT UNNES"}
@@ -144,10 +172,10 @@ export default function KontakPage({ content }: { content: PageContent }) {
                     {content.location_label || "PUSAT KEGIATAN & SEKRETARIAT"}
                   </span>
                   <h3 className="text-xl font-extrabold text-surface leading-snug mb-2">
-                    {SITE_CONFIG.mosqueBase}
+                    {siteConfig.mosqueBase || "Masjid Salman Al-Farisi FT UNNES"}
                   </h3>
                   <a
-                    href={SITE_CONFIG.mapsUrl}
+                    href={siteConfig.mapsUrl || "#"}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-between gap-3 bg-surface hover:bg-ristek-gold text-ink hover:text-ristek-void font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xs transition-colors duration-300"
@@ -182,8 +210,13 @@ export default function KontakPage({ content }: { content: PageContent }) {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {CONTACT_SERVICES.map((service, idx) => {
-              const Icon = service.icon;
+            {contactServices.map((service, idx) => {
+              const Icon =
+                service.icon === "users"
+                  ? Users
+                  : service.icon === "camera"
+                    ? Camera
+                    : Briefcase;
               const waLink = `https://wa.me/${service.waNumber}?text=${encodeURIComponent(service.waMessage)}`;
 
               return (
@@ -235,7 +268,7 @@ export default function KontakPage({ content }: { content: PageContent }) {
           </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {SOCIAL_LINKS.map((social, index) => {
+            {socialLinks.map((social, index) => {
               const isYouTube = social.variant === "youtube";
               const hoverBorderClass = isYouTube
                 ? "hover:border-[#FF0000]"
@@ -278,9 +311,9 @@ export default function KontakPage({ content }: { content: PageContent }) {
               );
             })}
 
-            <Reveal delay={(SOCIAL_LINKS.length + 1) * 100}>
+            <Reveal delay={(socialLinks.length + 1) * 100}>
               <a
-                href={`mailto:${SITE_CONFIG.email}`}
+                href={`mailto:${siteConfig.email || ""}`}
                 className="group flex flex-col items-center justify-center gap-3 p-8 bg-surface border border-divider hover:border-ristek-teal rounded-xl hover:shadow-lg transition-all duration-300"
               >
                 <div className="w-12 h-12 rounded-full bg-surface-muted group-hover:bg-ristek-deep text-ink group-hover:text-surface flex items-center justify-center transition-colors">
@@ -291,7 +324,7 @@ export default function KontakPage({ content }: { content: PageContent }) {
                     {content.social_email_label || "Email Kelembagaan"}
                   </span>
                   <span className="text-[10px] font-mono text-ink-muted">
-                    {SITE_CONFIG.email}
+                    {siteConfig.email || ""}
                   </span>
                 </div>
               </a>

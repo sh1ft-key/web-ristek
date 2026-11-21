@@ -77,7 +77,7 @@ export default function ProgramDetailModal({
               {content.detail_modal_description_label || "DESKRIPSI & TUJUAN KEGIATAN"}
             </span>
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-              {program.summary}
+              {program.details || program.summary}
             </p>
           </div>
 

@@ -481,6 +481,7 @@ export interface ProgramItem {
   summary: string;
   details: string;
   highlightTag: string;
+  image?: string | null;
 }
 
 export const PROGRAMS: ProgramItem[] = [
