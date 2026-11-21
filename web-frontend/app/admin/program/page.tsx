@@ -12,6 +12,7 @@ import {
   X,
   Loader2,
 } from "lucide-react";
+import { uploadImage } from "@/lib/upload-image";
 
 type ProgramItem = {
   id: string;
@@ -71,6 +72,8 @@ export default function AdminProgramPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   const fetchPrograms = async () => {
     setLoading(true);
@@ -109,6 +112,7 @@ export default function AdminProgramPage() {
     const nextNumber = String(programs.length + 1).padStart(2, "0");
     setEditingId(null);
     setForm({ ...INITIAL_FORM, number: nextNumber });
+    setSelectedFile(null);
     setFormError("");
     setIsModalOpen(true);
   };
@@ -125,6 +129,7 @@ export default function AdminProgramPage() {
       highlightTag: item.highlightTag,
       image: item.image ?? "",
     });
+    setSelectedFile(null);
     setFormError("");
     setIsModalOpen(true);
   };
@@ -135,13 +140,22 @@ export default function AdminProgramPage() {
     setFormError("");
 
     try {
+      let image = form.image;
+      if (selectedFile) {
+        setUploadingImage(true);
+        image = await uploadImage(selectedFile);
+        setForm((current) => ({ ...current, image }));
+        setSelectedFile(null);
+        setUploadingImage(false);
+      }
+
       const url = editingId ? `/api/programs/${editingId}` : "/api/programs";
       const method = editingId ? "PUT" : "POST";
 
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, image }),
       });
 
       const data = await res.json();
@@ -153,6 +167,7 @@ export default function AdminProgramPage() {
       setFormError(err instanceof Error ? err.message : "Gagal menyimpan data");
     } finally {
       setSubmitting(false);
+      setUploadingImage(false);
     }
   };
 
@@ -510,16 +525,29 @@ export default function AdminProgramPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  URL Gambar ImageKit.io{" "}
+                  Unggah Gambar{" "}
                   <span className="font-normal text-slate-400">(Opsional)</span>
                 </label>
                 <input
-                  type="url"
-                  value={form.image}
-                  onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  placeholder="https://ik.imagekit.io/..."
+                  type="file"
+                  accept="image/*"
+                  disabled={submitting}
+                  onChange={(e) => {
+                    setSelectedFile(e.target.files?.[0] ?? null);
+                    e.target.value = "";
+                  }}
                   className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 />
+                {selectedFile && (
+                  <p className="mt-1 text-xs text-slate-500">
+                    File dipilih: {selectedFile.name}
+                  </p>
+                )}
+                {!selectedFile && form.image && (
+                  <p className="mt-1 text-xs text-slate-500">
+                    Gambar saat ini akan dipertahankan jika tidak memilih file baru.
+                  </p>
+                )}
                 {form.image && (
                   <img
                     src={form.image}
@@ -532,8 +560,9 @@ export default function AdminProgramPage() {
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
                 <button
                   type="button"
+                  disabled={submitting}
                   onClick={() => setIsModalOpen(false)}
-                  className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
                 >
                   Batal
                 </button>
@@ -543,7 +572,13 @@ export default function AdminProgramPage() {
                   className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 cursor-pointer"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {editingId ? "Simpan Perubahan" : "Simpan Program"}
+                  {uploadingImage
+                    ? "Mengunggah foto..."
+                    : submitting
+                      ? "Menyimpan..."
+                      : editingId
+                        ? "Simpan Perubahan"
+                        : "Simpan Program"}
                 </button>
               </div>
             </form>

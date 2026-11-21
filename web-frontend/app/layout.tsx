@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
+import { cache } from "react";
 import "./globals.css";
 import SiteHeader from "@/components/Navbar";
 import SiteFooter from "@/components/Footer";
 import { getPageContent } from "@/lib/page-content";
+
+const getGlobalContent = cache(() => getPageContent("Global"));
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -20,7 +23,7 @@ const sourceSerif = Source_Serif_4({
   style: ["normal", "italic"],
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: {
     default: "Ristek FT UNNES — Ruang Tumbuh Mahasiswa Muslim Fakultas Teknik",
     template: "%s | Ristek FT UNNES",
@@ -36,17 +39,27 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getGlobalContent();
+  const icon = content.site_icon_url;
+
+  return {
+    ...baseMetadata,
+    ...(icon ? { icons: { icon, shortcut: icon } } : {}),
+  };
+}
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const content = await getPageContent("Global");
+  const content = await getGlobalContent();
 
   return (
     <html lang="id" className={`${plusJakarta.variable} ${sourceSerif.variable}`}>
       <body className="min-h-screen flex flex-col selection:bg-[#F2C037] selection:text-[#0B4649]">
-        <SiteHeader />
+        <SiteHeader logoUrl={content.site_logo_url} />
         <div className="flex-grow">{children}</div>
         <SiteFooter content={content} />
       </body>

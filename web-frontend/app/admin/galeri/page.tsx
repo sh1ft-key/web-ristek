@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Search, X, Loader2, ImageIcon, FolderOpen, ExternalLink } from "lucide-react";
+import { uploadImage } from "@/lib/upload-image";
 
 type Photo = { id: string; code: string; title: string; category: string; date: string; caption: string; image?: string | null; previewAspect: string };
 type Archive = { id: string; year: string; cabinetName: string; type: string; description: string; link: string };
@@ -21,6 +22,8 @@ export default function AdminGaleriPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [photoForm, setPhotoForm] = useState(PHOTO_INITIAL);
   const [archiveForm, setArchiveForm] = useState(ARCHIVE_INITIAL);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [error, setError] = useState("");
 
   const load = async () => {
@@ -45,6 +48,7 @@ export default function AdminGaleriPage() {
   const openPhoto = (photo?: Photo) => {
     setEditingId(photo?.id ?? null);
     setPhotoForm(photo ? { code: photo.code, title: photo.title, category: photo.category, date: photo.date, caption: photo.caption, image: photo.image ?? "", previewAspect: photo.previewAspect } : { ...PHOTO_INITIAL, code: `DOC-${String(photos.length + 1).padStart(2, "0")}` });
+    setSelectedFile(null);
     setError("");
     setModal(true);
   };
@@ -52,6 +56,7 @@ export default function AdminGaleriPage() {
   const openArchive = (archive?: Archive) => {
     setEditingId(archive?.id ?? null);
     setArchiveForm(archive ? { year: archive.year, cabinetName: archive.cabinetName, type: archive.type, description: archive.description, link: archive.link } : ARCHIVE_INITIAL);
+    setSelectedFile(null);
     setError("");
     setModal(true);
   };
@@ -63,7 +68,17 @@ export default function AdminGaleriPage() {
     const isPhoto = tab === "foto";
     const url = isPhoto ? (editingId ? `/api/gallery/${editingId}` : "/api/gallery") : (editingId ? `/api/archives/${editingId}` : "/api/archives");
     try {
-      const res = await fetch(url, { method: editingId ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(isPhoto ? photoForm : archiveForm) });
+      let image = photoForm.image;
+      if (isPhoto && selectedFile) {
+        setUploadingImage(true);
+        image = await uploadImage(selectedFile);
+        setPhotoForm((current) => ({ ...current, image }));
+        setSelectedFile(null);
+        setUploadingImage(false);
+      }
+
+      const payload = isPhoto ? { ...photoForm, image } : archiveForm;
+      const res = await fetch(url, { method: editingId ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal menyimpan data");
       setModal(false);
@@ -72,6 +87,7 @@ export default function AdminGaleriPage() {
       setError(err instanceof Error ? err.message : "Gagal menyimpan data");
     } finally {
       setSubmitting(false);
+      setUploadingImage(false);
     }
   };
 
@@ -137,20 +153,20 @@ export default function AdminGaleriPage() {
         )}
       </div>
 
-      {modal && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"><div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"><div className="flex items-center justify-between border-b px-6 py-4"><h2 className="text-lg font-bold">{editingId ? "Edit" : "Tambah"} {tab === "foto" ? "Foto" : "Arsip"}</h2><button onClick={() => setModal(false)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"><X className="h-5 w-5" /></button></div><form onSubmit={submit} className="max-h-[82vh] space-y-4 overflow-y-auto p-6">
+      {modal && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"><div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"><div className="flex items-center justify-between border-b px-6 py-4"><h2 className="text-lg font-bold">{editingId ? "Edit" : "Tambah"} {tab === "foto" ? "Foto" : "Arsip"}</h2><button type="button" disabled={submitting} onClick={() => setModal(false)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 disabled:opacity-50"><X className="h-5 w-5" /></button></div><form onSubmit={submit} className="max-h-[82vh] space-y-4 overflow-y-auto p-6">
         {error && <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">{error}</div>}
         {tab === "foto" ? <>
           <div><label className="mb-1 block text-xs font-semibold">Judul *</label><input required value={photoForm.title} onChange={(e) => setPhotoForm({ ...photoForm, title: e.target.value })} className="w-full rounded-lg border px-3.5 py-2 text-sm" /></div>
           <div className="grid gap-4 sm:grid-cols-2"><div><label className="mb-1 block text-xs font-semibold">Kategori *</label><input required value={photoForm.category} onChange={(e) => setPhotoForm({ ...photoForm, category: e.target.value })} className="w-full rounded-lg border px-3.5 py-2 text-sm" /></div><div><label className="mb-1 block text-xs font-semibold">Tanggal *</label><input required value={photoForm.date} onChange={(e) => setPhotoForm({ ...photoForm, date: e.target.value })} className="w-full rounded-lg border px-3.5 py-2 text-sm" /></div></div>
           <div><label className="mb-1 block text-xs font-semibold">Caption *</label><textarea required rows={3} value={photoForm.caption} onChange={(e) => setPhotoForm({ ...photoForm, caption: e.target.value })} className="w-full rounded-lg border px-3.5 py-2 text-sm" /></div>
-          <div><label className="mb-1 block text-xs font-semibold">URL Gambar (Opsional)</label><input type="url" value={photoForm.image} onChange={(e) => setPhotoForm({ ...photoForm, image: e.target.value })} className="w-full rounded-lg border px-3.5 py-2 text-sm" /></div>
+          <div><label className="mb-1 block text-xs font-semibold">Unggah Foto (Opsional)</label><input type="file" accept="image/*" disabled={submitting} onChange={(e) => { setSelectedFile(e.target.files?.[0] ?? null); e.target.value = ""; }} className="w-full rounded-lg border px-3.5 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-emerald-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-emerald-700" />{selectedFile && <p className="mt-1 text-xs text-slate-500">Foto dipilih: {selectedFile.name}</p>}{!selectedFile && photoForm.image && <p className="mt-1 text-xs text-slate-500">Foto saat ini akan dipertahankan jika tidak memilih file baru.</p>}</div>
         </> : <>
           <div className="grid gap-4 sm:grid-cols-2"><div><label className="mb-1 block text-xs font-semibold">Tahun *</label><input required value={archiveForm.year} onChange={(e) => setArchiveForm({ ...archiveForm, year: e.target.value })} className="w-full rounded-lg border px-3.5 py-2 text-sm" /></div><div><label className="mb-1 block text-xs font-semibold">Nama Kabinet *</label><input required value={archiveForm.cabinetName} onChange={(e) => setArchiveForm({ ...archiveForm, cabinetName: e.target.value })} className="w-full rounded-lg border px-3.5 py-2 text-sm" /></div></div>
           <div><label className="mb-1 block text-xs font-semibold">Jenis Arsip *</label><input required value={archiveForm.type} onChange={(e) => setArchiveForm({ ...archiveForm, type: e.target.value })} className="w-full rounded-lg border px-3.5 py-2 text-sm" /></div>
           <div><label className="mb-1 block text-xs font-semibold">Deskripsi *</label><textarea required rows={3} value={archiveForm.description} onChange={(e) => setArchiveForm({ ...archiveForm, description: e.target.value })} className="w-full rounded-lg border px-3.5 py-2 text-sm" /></div>
           <div><label className="mb-1 block text-xs font-semibold">Link Google Drive *</label><input type="url" required value={archiveForm.link} onChange={(e) => setArchiveForm({ ...archiveForm, link: e.target.value })} className="w-full rounded-lg border px-3.5 py-2 text-sm" /></div>
         </>}
-        <div className="flex justify-end gap-3 border-t pt-4"><button type="button" onClick={() => setModal(false)} className="rounded-lg border px-4 py-2 text-sm">Batal</button><button type="submit" disabled={submitting} className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">{submitting && <Loader2 className="h-4 w-4 animate-spin" />}Simpan</button></div>
+        <div className="flex justify-end gap-3 border-t pt-4"><button type="button" disabled={submitting} onClick={() => setModal(false)} className="rounded-lg border px-4 py-2 text-sm disabled:opacity-50">Batal</button><button type="submit" disabled={submitting} className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{submitting && <Loader2 className="h-4 w-4 animate-spin" />}{uploadingImage ? "Mengunggah foto..." : submitting ? "Menyimpan..." : "Simpan"}</button></div>
       </form></div></div>}
     </div>
   );

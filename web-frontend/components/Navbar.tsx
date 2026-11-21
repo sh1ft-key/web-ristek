@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { href: "/galeri", label: "Galeri & Arsip" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ logoUrl }: { logoUrl?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
@@ -47,22 +47,31 @@ export default function Navbar() {
           className="min-w-11 min-h-11 inline-flex items-center gap-3 group"
           aria-label="Beranda Ristek FT UNNES"
         >
-          <div
-            aria-hidden="true"
-            className={`w-10 h-11 mihrab-arch flex items-center justify-center font-extrabold text-lg tracking-tighter border transition-all duration-300 group-hover:scale-105 ${
-              isScrolled
-                ? "bg-ristek-deep text-ristek-gold border-ristek-teal"
-                : "bg-ristek-deep/90 text-ristek-gold border-ristek-gold/60"
-            }`}
-          >
-            R
-          </div>
-          {/* Teks logo opsional, disembunyikan di HP */}
-          <span className={`hidden sm:block font-bold text-sm tracking-widest transition-colors duration-300 ${
-              isScrolled ? "text-ink" : "text-surface"
-          }`}>
-            RISTEK FT
-          </span>
+          {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt="Ristek FT UNNES"
+              className="h-10 w-auto max-w-[190px] object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <>
+              <div
+                aria-hidden="true"
+                className={`w-10 h-11 mihrab-arch flex items-center justify-center font-extrabold text-lg tracking-tighter border transition-all duration-300 group-hover:scale-105 ${
+                  isScrolled
+                    ? "bg-ristek-deep text-ristek-gold border-ristek-teal"
+                    : "bg-ristek-deep/90 text-ristek-gold border-ristek-gold/60"
+                }`}
+              >
+                R
+              </div>
+              <span className={`hidden sm:block font-bold text-sm tracking-widest transition-colors duration-300 ${
+                  isScrolled ? "text-ink" : "text-surface"
+              }`}>
+                RISTEK FT
+              </span>
+            </>
+          )}
         </Link>
 
         {/* Navigasi Desktop dengan Animasi Garis Bawah */}

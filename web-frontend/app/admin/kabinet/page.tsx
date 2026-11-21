@@ -12,6 +12,7 @@ import {
   Users,
   Landmark,
 } from "lucide-react";
+import { uploadImage } from "@/lib/upload-image";
 
 type Mission = { id: string; content: string; sortOrder: number };
 type Cabinet = { name: string; year: string; vision: string; missions: Mission[] };
@@ -109,12 +110,14 @@ export default function AdminCabinetPage() {
   const [loading, setLoading] = useState(true);
   const [savingCabinet, setSavingCabinet] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [modal, setModal] = useState<"management" | "department" | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [managementForm, setManagementForm] =
     useState<ManagementForm>(EMPTY_MANAGEMENT);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [departmentForm, setDepartmentForm] =
     useState<DepartmentForm>(EMPTY_DEPARTMENT);
 
@@ -253,6 +256,7 @@ export default function AdminCabinetPage() {
 
   const openManagement = (item?: Management) => {
     setEditingId(item?.id ?? null);
+    setSelectedFile(null);
     setManagementForm(
       item
         ? {
@@ -273,6 +277,7 @@ export default function AdminCabinetPage() {
 
   const openDepartment = (item?: Department) => {
     setEditingId(item?.id ?? null);
+    setSelectedFile(null);
     setDepartmentForm(
       item
         ? {
@@ -304,17 +309,30 @@ export default function AdminCabinetPage() {
     setNotice("");
     const isManagement = modal === "management";
     const endpoint = isManagement ? "/api/management" : "/api/department";
-    const payload = isManagement
-      ? { ...managementForm, sortOrder: Number(managementForm.sortOrder) }
-      : {
-          ...departmentForm,
-          sortOrder: Number(departmentForm.sortOrder),
-          staffMembers: departmentForm.staffMembers.map(({ role, name }) => ({
-            role,
-            name,
-          })),
-        };
     try {
+      let image = managementForm.image;
+      if (isManagement && selectedFile) {
+        setUploadingImage(true);
+        image = await uploadImage(selectedFile);
+        setManagementForm((current) => ({ ...current, image }));
+        setSelectedFile(null);
+        setUploadingImage(false);
+      }
+
+      const payload = isManagement
+        ? {
+            ...managementForm,
+            image,
+            sortOrder: Number(managementForm.sortOrder),
+          }
+        : {
+            ...departmentForm,
+            sortOrder: Number(departmentForm.sortOrder),
+            staffMembers: departmentForm.staffMembers.map(({ role, name }) => ({
+              role,
+              name,
+            })),
+          };
       const response = await fetch(
         editingId ? `${endpoint}/${editingId}` : endpoint,
         {
@@ -338,6 +356,7 @@ export default function AdminCabinetPage() {
       );
     } finally {
       setSubmitting(false);
+      setUploadingImage(false);
     }
   };
 
@@ -774,9 +793,10 @@ export default function AdminCabinetPage() {
               </h2>
               <button
                 type="button"
+                disabled={submitting}
                 onClick={() => setModal(null)}
                 aria-label="Tutup form"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 disabled:opacity-50"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -863,20 +883,28 @@ export default function AdminCabinetPage() {
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-semibold">
-                      URL Foto
+                      Unggah Foto
                     </label>
                     <input
-                      type="url"
-                      value={managementForm.image}
-                      onChange={(event) =>
-                        setManagementForm({
-                          ...managementForm,
-                          image: event.target.value,
-                        })
-                      }
+                      type="file"
+                      accept="image/*"
+                      disabled={submitting}
+                      onChange={(event) => {
+                        setSelectedFile(event.target.files?.[0] ?? null);
+                        event.target.value = "";
+                      }}
                       className="w-full rounded-lg border px-3.5 py-2 text-sm"
-                      placeholder="https://..."
                     />
+                    {selectedFile && (
+                      <p className="mt-1 text-xs text-slate-500">
+                        File dipilih: {selectedFile.name}
+                      </p>
+                    )}
+                    {!selectedFile && managementForm.image && (
+                      <p className="mt-1 text-xs text-slate-500">
+                        Foto saat ini akan dipertahankan jika tidak memilih file baru.
+                      </p>
+                    )}
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-semibold">
@@ -1141,8 +1169,9 @@ export default function AdminCabinetPage() {
               <div className="flex justify-end gap-3 border-t border-slate-100 pt-4">
                 <button
                   type="button"
+                  disabled={submitting}
                   onClick={() => setModal(null)}
-                  className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50"
+                  className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 disabled:opacity-50"
                 >
                   Batal
                 </button>
@@ -1154,7 +1183,11 @@ export default function AdminCabinetPage() {
                   {submitting && (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   )}
-                  Simpan
+                  {uploadingImage
+                    ? "Mengunggah foto..."
+                    : submitting
+                      ? "Menyimpan..."
+                      : "Simpan"}
                 </button>
               </div>
             </form>
