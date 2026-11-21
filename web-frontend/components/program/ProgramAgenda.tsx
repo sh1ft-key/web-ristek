@@ -60,12 +60,7 @@ export default function ProgramAgenda({
                         {agenda.locationNote}
                       </span>
                     </div>
-                  </div>
-
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-extrabold uppercase tracking-wider text-ristek-deep bg-ristek-gold/30 px-3 py-1.5 rounded-xs w-fit">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-ristek-deep" />
-                    {content.agenda_open_status || "Terbuka Umum"}
-                  </span>
+                  </div> 
                 </div>
               </article>
             </Reveal>

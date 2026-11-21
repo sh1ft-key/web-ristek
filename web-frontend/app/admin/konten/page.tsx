@@ -136,11 +136,23 @@ export default function KelolaKontenPage() {
 
   // Mengelompokkan data berdasarkan 'page' (Beranda, Tentang, dll)
   const groupedContents = useMemo(() => {
-    return contents.filter((item) => item.page !== "Global").reduce((acc, item) => {
-      if (!acc[item.page]) acc[item.page] = [];
-      acc[item.page].push(item);
-      return acc;
-    }, {} as Record<string, PageContent[]>);
+    return contents
+      .filter((item) => item.page !== "Global") // Sembunyikan tab Global
+      .filter((item) => {
+        // Sembunyikan item yang mengandung kata "visi" atau "misi" khusus di halaman Tentang
+        if (item.page === "Tentang") {
+          const keyString = item.key.toLowerCase();
+          if (keyString.includes("vision") || keyString.includes("mission")) {
+            return false; // Abaikan / jangan tampilkan
+          }
+        }
+        return true;
+      })
+      .reduce((acc, item) => {
+        if (!acc[item.page]) acc[item.page] = [];
+        acc[item.page].push(item);
+        return acc;
+      }, {} as Record<string, PageContent[]>);
   }, [contents]);
 
   const availableTabs = Object.keys(groupedContents);
