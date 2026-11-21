@@ -11,7 +11,9 @@ import {
   Users, 
   LogOut,
   Megaphone,
-  PhoneCall
+  PhoneCall,
+  SlidersHorizontal,
+  Building2
 } from "lucide-react";
 
 export default function AdminLayout({
@@ -28,6 +30,8 @@ export default function AdminLayout({
     { name: "Galeri", href: "/admin/galeri", icon: ImageIcon },
     { name: "Kampanye Donasi", href: "/admin/kampanye", icon: Megaphone },
     { name: "Kontak & Sosial", href: "/admin/kontak", icon: PhoneCall },
+    { name: "Kabinet & Struktur", href: "/admin/kabinet", icon: Building2 },
+    { name: "Pengaturan Global", href: "/admin/pengaturan", icon: SlidersHorizontal },
     { name: "Konten Halaman", href: "/admin/konten", icon: Settings },
   ];
 

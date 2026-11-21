@@ -4,14 +4,27 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import DepartmentStaffSlider from "@/components/about/DepartmentStaffSlider";
-import {
-  DEFAULT_DEPARTMENT_STAFF,
-  DEPARTMENTS,
-  type DepartmentStaffMember,
-} from "@/data/ristek-data";
+import type { DepartmentStaffMember } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 
-export default function DepartmentsSection({ content }: { content: PageContent }) {
+type DepartmentItem = {
+  id: string;
+  name: string;
+  alias: string;
+  focus: string;
+  headName: string;
+  description: string;
+  code: string | null;
+  staff?: DepartmentStaffMember[];
+};
+
+export default function DepartmentsSection({
+  content,
+  departments,
+}: {
+  content: PageContent;
+  departments: DepartmentItem[];
+}) {
   const [openDeptIdx, setOpenDeptIdx] = useState<number | null>(0);
 
   const toggleDept = (index: number) => {
@@ -32,21 +45,13 @@ export default function DepartmentsSection({ content }: { content: PageContent }
         </Reveal>
 
         <div className="space-y-4">
-          {DEPARTMENTS.map((department, index) => {
+          {departments.map((department, index) => {
             const isOpen = openDeptIdx === index;
             const deptCode =
               department.code ||
-              `0${index + 1}${content.departments_code_suffix || " / DEPT"}`;
+              `${String(index + 1).padStart(2, "0")}${content.departments_code_suffix || " / DEPT"}`;
             const deptDesc = department.description || department.focus;
-            const staffMembers: DepartmentStaffMember[] =
-              department.staff ||
-              DEFAULT_DEPARTMENT_STAFF.map((member) => ({
-                role: member.role,
-                name: member.nameTemplate.replace(
-                  "{department}",
-                  department.name
-                ),
-              }));
+            const staffMembers: DepartmentStaffMember[] = department.staff || [];
 
             return (
               <Reveal key={department.id} delay={index * 60}>
@@ -83,7 +88,7 @@ export default function DepartmentsSection({ content }: { content: PageContent }
                         </h3>
                         {!isOpen && (
                           <p className="text-xs sm:text-sm text-ink-muted line-clamp-1 mt-1">
-                            {deptDesc}
+                            {department.alias} • {department.focus || deptDesc}
                           </p>
                         )}
                       </div>
@@ -116,13 +121,24 @@ export default function DepartmentsSection({ content }: { content: PageContent }
                           <p className="text-sm sm:text-base text-surface/90 leading-relaxed">
                             {deptDesc}
                           </p>
+                          {department.headName && department.headName !== "-" && (
+                            <p className="text-sm text-surface/75">
+                              Kepala Departemen: {department.headName}
+                            </p>
+                          )}
                         </div>
 
-                        <DepartmentStaffSlider
-                          deptName={department.name}
-                          staffList={staffMembers}
-                          content={content}
-                        />
+                        {staffMembers.length > 0 ? (
+                          <DepartmentStaffSlider
+                            deptName={department.name}
+                            staffList={staffMembers}
+                            content={content}
+                          />
+                        ) : (
+                          <p className="text-sm text-surface/70">
+                            Data anggota staf belum tersedia.
+                          </p>
+                        )}
                       </div>
                     </div>
                   </div>

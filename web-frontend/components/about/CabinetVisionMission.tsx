@@ -1,21 +1,29 @@
 import Reveal from "@/components/Reveal";
-import { CABINET_INFO, SITE_CONFIG } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
+
+type CabinetData = {
+  name: string;
+  year: string;
+  vision: string;
+  missions: { id: string; content: string }[];
+};
 
 export default function CabinetVisionMission({
   content,
+  cabinet,
 }: {
   content: PageContent;
+  cabinet: CabinetData;
 }) {
   return (
     <section className="bg-surface-muted py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-b border-divider">
       <div className="max-w-4xl mx-auto space-y-16">
         <Reveal className="text-center space-y-3">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-ristek-teal block">
-            {SITE_CONFIG.hijriYear}
+            {cabinet.year}
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
-            {SITE_CONFIG.cabinetName}
+            {cabinet.name}
           </h2>
         </Reveal>
 
@@ -25,7 +33,7 @@ export default function CabinetVisionMission({
               {content.vision_label || "VISI"}
             </span>
             <p className="font-editorial text-2xl sm:text-3xl lg:text-4xl text-surface leading-snug max-w-3xl mx-auto">
-              “{content.cabinet_vision || CABINET_INFO.vision}”
+              “{cabinet.vision}”
             </p>
           </div>
         </Reveal>
@@ -40,17 +48,15 @@ export default function CabinetVisionMission({
           </Reveal>
 
           <div className="grid grid-cols-1 gap-4">
-            {CABINET_INFO.missions.map((fallbackMission, index) => {
-              const mission =
-                content[`cabinet_mission_${index + 1}`] || fallbackMission;
+            {cabinet.missions.map((mission, index) => {
               return (
-                <Reveal key={mission} delay={240 + index * 90}>
+                <Reveal key={mission.id} delay={240 + index * 90}>
                   <div className="group bg-surface border border-divider hover:border-ristek-teal p-6 rounded-lg flex items-start gap-5 transition-all duration-300 shadow-xs hover:shadow-md">
                     <span className="font-mono text-xl font-extrabold bg-ristek-deep text-ristek-gold px-3 py-1.5 rounded-xs shrink-0 group-hover:bg-ristek-gold group-hover:text-ristek-void transition-colors">
                       0{index + 1}
                     </span>
                     <p className="text-base sm:text-lg text-ink font-medium leading-relaxed">
-                      {mission}
+                      {mission.content}
                     </p>
                   </div>
                 </Reveal>

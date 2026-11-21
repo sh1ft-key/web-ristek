@@ -133,3 +133,61 @@ model SocialLink {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+
+model Cabinet {
+  id        String    @id @default("main")
+  name      String
+  year      String
+  vision    String    @db.Text
+  missions  Mission[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Mission {
+  id        String   @id @default(cuid())
+  cabinetId String
+  content   String   @db.Text
+  sortOrder Int      @default(0)
+  cabinet   Cabinet  @relation(fields: [cabinetId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Management {
+  id        String   @id @default(cuid())
+  role      String
+  name      String
+  major     String
+  quote     String   @db.Text
+  image     String?
+  groupName String   @default("core")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  name        String
+  alias       String
+  focus       String
+  headName    String   @default("-")
+  description String   @db.Text
+  code        String?
+  sortOrder   Int      @default(0)
+  staffMembers DepartmentStaff[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model DepartmentStaff {
+  id           String     @id @default(cuid())
+  departmentId String
+  role         String
+  name         String
+  sortOrder    Int        @default(0)
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
