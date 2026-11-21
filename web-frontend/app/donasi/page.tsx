@@ -3,6 +3,8 @@ import { getPageContent } from "@/lib/page-content";
 import { prisma } from "@/lib/prisma";
 import { connection } from "next/server";
 
+export const instant = false;
+
 export default async function DonasiPage() {
   await connection();
   const content = await getPageContent("Donasi");

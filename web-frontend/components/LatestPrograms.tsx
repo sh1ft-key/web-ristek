@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { ArrowRight, Image as ImageIcon } from "lucide-react";
-import { PROGRAMS } from "@/data/ristek-data";
+import type { ProgramItem } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 import Reveal from "@/components/Reveal";
 
-export default function LatestPrograms({ content }: { content: PageContent }) {
+export default function LatestPrograms({
+  content,
+  programs,
+}: {
+  content: PageContent;
+  programs: ProgramItem[];
+}) {
   return (
     <section className="bg-surface-muted py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-t border-divider/50 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
@@ -23,18 +29,26 @@ export default function LatestPrograms({ content }: { content: PageContent }) {
             className="flex gap-6 overflow-x-auto pb-8 pt-4 snap-x snap-mandatory scrollbar-none"
             style={{ scrollbarWidth: "none" }}
           >
-            {PROGRAMS.slice(0, 5).map((program, index) => (
+            {programs.map((program, index) => (
               <Reveal
                 key={program.id}
                 delay={index * 100}
                 direction="right"
                 className="snap-center shrink-0 w-[280px] sm:w-[340px]"
               >
-                <div className="relative h-48 bg-ristek-deep overflow-hidden">
+                <div className="group relative h-48 bg-ristek-deep overflow-hidden">
+                  {program.image ? (
+                    <img
+                      src={program.image}
+                      alt={program.title}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <ImageIcon className="w-12 h-12 text-surface/20" />
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-ristek-void via-ristek-void/40 to-transparent z-10" />
-                  <div className="absolute inset-0 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-700 ease-out">
-                    <ImageIcon className="w-12 h-12 text-surface/20" />
-                  </div>
                   <div className="absolute top-4 right-4 z-20">
                     <span className="bg-ristek-gold text-ristek-void text-[10px] font-mono font-extrabold uppercase px-2.5 py-1 rounded-sm shadow-md">
                       {program.highlightTag}

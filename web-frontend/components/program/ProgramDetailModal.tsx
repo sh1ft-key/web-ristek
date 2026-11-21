@@ -2,19 +2,21 @@
 
 import { useEffect } from "react";
 import { X } from "lucide-react";
-import { SITE_CONFIG, type ProgramItem } from "@/data/ristek-data";
+import type { ProgramItem } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 
 interface ProgramDetailModalProps {
   program: ProgramItem;
   onClose: () => void;
   content: PageContent;
+  mosqueBase?: string;
 }
 
 export default function ProgramDetailModal({
   program,
   onClose,
   content,
+  mosqueBase,
 }: ProgramDetailModalProps) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -84,7 +86,9 @@ export default function ProgramDetailModal({
           <div className="pt-4 border-t border-divider flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="text-xs font-mono text-ink-muted">
               {content.detail_modal_base_prefix || "Basis Pelaksanaan: "}
-              <strong className="text-ink">{SITE_CONFIG.mosqueBase}</strong>
+              <strong className="text-ink">
+                {mosqueBase || "Masjid Salman Al-Farisi FT UNNES"}
+              </strong>
             </div>
             <button
               type="button"

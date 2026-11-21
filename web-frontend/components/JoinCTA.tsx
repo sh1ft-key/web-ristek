@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { SITE_CONFIG } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 
 export default function JoinCTA({ content }: { content: PageContent }) {
@@ -21,7 +20,11 @@ export default function JoinCTA({ content }: { content: PageContent }) {
         {/* Tombol Aksi Tunggal (Super Besar) */}
         <div className="pt-2">
           <a
-            href={SITE_CONFIG.recruitmentFormUrl}
+            href={
+              content.recruitment_form_url ||
+              content.recruitmentFormUrl ||
+              "https://docs.google.com/forms/u/0/?placeholder=open-recruitment-ristek-2026"
+            }
             target="_blank"
             rel="noopener noreferrer"
             className="group relative inline-flex items-center justify-center gap-3 bg-ristek-gold text-ristek-void font-extrabold text-xs sm:text-sm uppercase tracking-widest px-6 sm:px-8 py-3 sm:py-4 rounded-xs shadow-2xl hover:shadow-ristek-gold/20 transition-all duration-500 overflow-hidden"

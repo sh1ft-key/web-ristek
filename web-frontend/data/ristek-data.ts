@@ -378,6 +378,7 @@ export const LEADERSHIP_CORE = [
 export interface DepartmentStaffMember {
   role: string;
   name: string;
+  image?: string | null;
 }
 
 export interface RistekDepartment {

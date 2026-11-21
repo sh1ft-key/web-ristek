@@ -18,9 +18,11 @@ const ITEMS_PER_PAGE = 12;
 export default function ProgramCatalog({
   content,
   programs,
+  mosqueBase,
 }: {
   content: PageContent;
   programs: ProgramItem[];
+  mosqueBase?: string;
 }) {
   const allCategory = content.catalog_all_category || "SEMUA";
   const [activeCategory, setActiveCategory] = useState(allCategory);
@@ -252,6 +254,7 @@ export default function ProgramCatalog({
           program={selectedProgram}
           onClose={() => setSelectedProgram(null)}
           content={content}
+          mosqueBase={mosqueBase}
         />
       )}
     </>

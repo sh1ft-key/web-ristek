@@ -1,56 +1,137 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { Loader2, Save, Edit2, X, MonitorPlay, PanelLeftClose, PanelRightClose } from "lucide-react";
+import { Loader2, Save, Edit2, MonitorPlay, PanelRightClose } from "lucide-react";
 
 type PageContent = {
   id: string;
   page: string;
   key: string;
   value: string;
+  isNew?: boolean;
 };
+
+const JOIN_CTA_DEFAULTS = [
+  {
+    key: "join_cta_description",
+    value:
+      "Mari bergabung bersama keluarga besar Mahasiswa Muslim Fakultas Teknik UNNES",
+  },
+  { key: "join_cta_button_text", value: "Daftar" },
+  {
+    key: "recruitment_form_url",
+    value:
+      "https://docs.google.com/forms/u/0/?placeholder=open-recruitment-ristek-2026",
+  },
+];
+
+async function loadPageContents(): Promise<PageContent[]> {
+  const response = await fetch("/api/content");
+  const data = await response.json();
+  if (!response.ok || !Array.isArray(data)) {
+    throw new Error(data.error || "Gagal memuat konten halaman.");
+  }
+
+  const missingJoinFields = JOIN_CTA_DEFAULTS.filter(
+    (field) =>
+      !data.some(
+        (item: PageContent) =>
+          item.page === "Beranda" && item.key === field.key
+      )
+  ).map((field) => ({
+    ...field,
+    id: `new-beranda-${field.key}`,
+    page: "Beranda",
+    isNew: true,
+  }));
+  return [...data, ...missingJoinFields];
+}
 
 export default function KelolaKontenPage() {
   const [contents, setContents] = useState<PageContent[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
   
   // State untuk Tab & Mode
   const [activeTab, setActiveTab] = useState<string>("Beranda");
   const [showPreview, setShowPreview] = useState(false);
-  const [refreshKey, setRefreshKey] = useState(Date.now()); // Triggers iframe reload
+  const [refreshKey, setRefreshKey] = useState(0);
 
   // State untuk Edit
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
 
   const fetchContents = async () => {
-    setIsLoading(true);
-    const res = await fetch("/api/content");
-    const data = await res.json();
-    setContents(data);
-    
-    // Set tab default ke halaman pertama yang ada datanya
-    if (data.length > 0 && !activeTab) {
-      setActiveTab(data[0].page);
+    try {
+      setContents(await loadPageContents());
+      setError("");
+    } catch (loadError) {
+      setError(
+        loadError instanceof Error
+          ? loadError.message
+          : "Gagal memuat konten halaman."
+      );
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   useEffect(() => {
-    fetchContents();
+    let active = true;
+    loadPageContents()
+      .then((data) => {
+        if (!active) return;
+        setContents(data);
+        setError("");
+      })
+      .catch((loadError: unknown) => {
+        if (!active) return;
+        setError(
+          loadError instanceof Error
+            ? loadError.message
+            : "Gagal memuat konten halaman."
+        );
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const handleSaveEdit = async (id: string) => {
-    await fetch("/api/content", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, value: editValue }),
-    });
-    setEditingId(null);
-    await fetchContents();
-    
-    // Refresh iframe preview setelah simpan
-    setRefreshKey(Date.now());
+  const handleSaveEdit = async (item: PageContent) => {
+    setIsSaving(true);
+    setError("");
+    try {
+      const response = await fetch("/api/content", {
+        method: item.isNew ? "POST" : "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          item.isNew
+            ? { page: item.page, key: item.key, value: editValue }
+            : { id: item.id, value: editValue }
+        ),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Gagal menyimpan konten.");
+      }
+
+      setEditingId(null);
+      await fetchContents();
+      setRefreshKey((key) => key + 1);
+    } catch (saveError) {
+      setError(
+        saveError instanceof Error
+          ? saveError.message
+          : "Gagal menyimpan konten."
+      );
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   // Mengelompokkan data berdasarkan 'page' (Beranda, Tentang, dll)
@@ -81,6 +162,12 @@ export default function KelolaKontenPage() {
           <p className="text-sm text-slate-500 mt-1">Pilih halaman untuk mengedit konten teks. Pengaturan global tersedia di menu Pengaturan.</p>
         </div>
         
+        {error && (
+          <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+
         <button
           onClick={() => setShowPreview(!showPreview)}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
@@ -141,8 +228,8 @@ export default function KelolaKontenPage() {
                             autoFocus
                           />
                           <div className="flex gap-2">
-                            <button onClick={() => handleSaveEdit(item.id)} className="flex items-center gap-1.5 bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-emerald-700">
-                              <Save className="w-4 h-4" /> Simpan
+                            <button onClick={() => void handleSaveEdit(item)} disabled={isSaving} className="flex items-center gap-1.5 bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-emerald-700 disabled:opacity-50">
+                              {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Simpan
                             </button>
                             <button onClick={() => setEditingId(null)} className="flex items-center gap-1.5 bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded-lg text-sm hover:bg-slate-50">
                               Batal

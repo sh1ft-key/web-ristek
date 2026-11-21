@@ -3,30 +3,36 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Image as ImageIcon } from "lucide-react";
-import { GALLERY_PHOTOS } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
 import Reveal from "@/components/Reveal";
 
-const HERO_CARDS = GALLERY_PHOTOS.slice(0, 5).map((photo, index) => ({
-  id: photo.code,
-  tag: photo.category,
-  title: photo.title,
-  desc: photo.caption,
-  imageBg: ["bg-ristek-void", "bg-ristek-teal", "bg-ristek-deep"][index % 3],
-}));
+export type HomeHeroCard = {
+  id: string;
+  code: string;
+  tag: string;
+  title: string;
+  desc: string;
+  image?: string;
+};
 
-export default function HomeHero({ content }: { content: PageContent }) {
+export default function HomeHero({
+  content,
+  cards,
+}: {
+  content: PageContent;
+  cards: HomeHeroCard[];
+}) {
   const [activeCard, setActiveCard] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [mouseTilt, setMouseTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || cards.length === 0) return;
     const interval = setInterval(() => {
-      setActiveCard((previous) => (previous + 1) % HERO_CARDS.length);
+      setActiveCard((previous) => (previous + 1) % cards.length);
     }, 4000);
     return () => clearInterval(interval);
-  }, [isPaused]);
+  }, [isPaused, cards.length]);
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -98,10 +104,10 @@ export default function HomeHero({ content }: { content: PageContent }) {
                 transform: `rotateX(${mouseTilt.y}deg) rotateY(${mouseTilt.x}deg)`,
               }}
             >
-              {HERO_CARDS.map((card, index) => {
+              {cards.map((card, index) => {
                 const offset =
-                  (index - activeCard + HERO_CARDS.length) % HERO_CARDS.length;
-                const isExiting = offset === HERO_CARDS.length - 1;
+                  (index - activeCard + cards.length) % cards.length;
+                const isExiting = cards.length > 0 && offset === cards.length - 1;
                 const leftPos = isExiting ? "-6%" : `${6 + offset * 10}%`;
                 const translateZ = isExiting ? 60 : offset * -80;
                 const opacity = isExiting ? 0 : 1 - offset * 0.25;
@@ -111,11 +117,10 @@ export default function HomeHero({ content }: { content: PageContent }) {
                   <div
                     key={card.id}
                     onClick={() =>
-                      setActiveCard(
-                        (previous) => (previous + 1) % HERO_CARDS.length
-                      )
+                      cards.length > 0 &&
+                      setActiveCard((previous) => (previous + 1) % cards.length)
                     }
-                    className={`absolute top-0 w-[90%] h-full rounded-2xl overflow-hidden cursor-pointer shadow-2xl border border-ristek-gold/30 ${card.imageBg} group select-none`}
+                    className="absolute top-0 w-[90%] h-full rounded-2xl overflow-hidden cursor-pointer shadow-2xl border border-ristek-gold/30 bg-ristek-deep group select-none"
                     style={{
                       left: leftPos,
                       zIndex,
@@ -126,6 +131,13 @@ export default function HomeHero({ content }: { content: PageContent }) {
                     }}
                   >
                     <div className="absolute inset-0 bg-gradient-to-t from-ristek-void/95 via-ristek-void/30 to-transparent z-10" />
+                    {card.image && (
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    )}
                     <div className="absolute inset-0 flex items-center justify-center z-0 opacity-20 group-hover:scale-110 transition-transform duration-700 ease-out">
                       <ImageIcon className="w-24 h-24 sm:w-32 sm:h-32 text-surface" />
                     </div>
@@ -146,7 +158,7 @@ export default function HomeHero({ content }: { content: PageContent }) {
             </div>
 
             <div className="mt-15 mr-0 lg:mr-70 flex items-center gap-2.5 z-20">
-              {HERO_CARDS.map((card, index) => {
+              {cards.map((card, index) => {
                 const isActive = index === activeCard;
                 return (
                   <button

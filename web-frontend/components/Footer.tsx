@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Mail } from "lucide-react";
 import SocialIcon from "@/components/SocialIcon";
-import { SITE_CONFIG, SOCIAL_LINKS } from "@/data/ristek-data";
 import type { PageContent } from "@/lib/page-content";
+import type { SocialLink } from "@/data/ristek-data";
 
 const EXPLORE_LINKS = [
   { href: "/", key: "footer_home_link", fallback: "Beranda" },
@@ -19,7 +19,17 @@ const SERVICE_LINKS = [
   { href: "/donasi", key: "footer_donation_link", fallback: "Donasi QRIS" },
 ];
 
-export default function Footer({ content }: { content: PageContent }) {
+export default function Footer({
+  content,
+  siteConfig,
+  socialLinks,
+  logoUrl,
+}: {
+  content: PageContent;
+  siteConfig: Record<string, string>;
+  socialLinks: SocialLink[];
+  logoUrl?: string;
+}) {
   const currentYear = new Date().getFullYear();
   const pathname = usePathname();
   if (pathname.startsWith("/admin") || pathname.startsWith("/login")) {
@@ -37,18 +47,26 @@ export default function Footer({ content }: { content: PageContent }) {
           {/* Bagian Kiri: Identitas Utama (6 Kolom) */}
           <div className="lg:col-span-6 space-y-8">
             <div className="flex items-center gap-4">
-              <div
-                aria-hidden="true"
-                className="w-12 h-14 bg-ristek-gold text-ristek-void mihrab-arch flex items-center justify-center font-extrabold text-xl shadow-lg"
-              >
-                R
-              </div>
+              {logoUrl ? (
+                <img
+                  src={logoUrl}
+                  alt={siteConfig.name || content.site_name || "Ristek FT UNNES"}
+                  className="h-14 w-auto max-w-[190px] object-contain"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="w-12 h-14 bg-ristek-gold text-ristek-void mihrab-arch flex items-center justify-center font-extrabold text-xl shadow-lg"
+                >
+                  R
+                </div>
+              )}
               <div>
                 <span className="block font-extrabold text-2xl tracking-tight text-surface">
-                  {SITE_CONFIG.name}
+                  {siteConfig.name || content.site_name || "Ristek FT UNNES"}
                 </span>
                 <span className="block text-xs font-mono uppercase tracking-widest text-ristek-teal">
-                  {content.faculty || "FAKULTAS TEKNIK UNNES"}
+                  {siteConfig.faculty || content.faculty || "FAKULTAS TEKNIK UNNES"}
                 </span>
               </div>
             </div>
@@ -63,14 +81,14 @@ export default function Footer({ content }: { content: PageContent }) {
                 <MapPin className="w-5 h-5 text-ristek-teal shrink-0" />
                 <p>
                   {content.footer_office_label || "Sekretariat Ristek FT"}<br />
-                  {SITE_CONFIG.mosqueBase}<br />
+                  {siteConfig.mosqueBase || content.mosque_base || "Masjid Salman Al-Farisi FT UNNES, Kampus Sekaran"}<br />
                   {content.footer_campus_address || "Kampus Timur UNNES, Sekaran, Gunungpati"}
                 </p>
               </div>
               <div className="flex items-center gap-3 text-sm text-divider font-mono">
                 <Mail className="w-5 h-5 text-ristek-teal shrink-0" />
-                <a href={`mailto:${content.email || "ristekft@gmail.com"}`} className="hover:text-ristek-gold transition-colors">
-                  {content.email || "ristekft@gmail.com"}
+                <a href={`mailto:${siteConfig.email || content.email || "ristekft@gmail.com"}`} className="hover:text-ristek-gold transition-colors">
+                  {siteConfig.email || content.email || "ristekft@gmail.com"}
                 </a>
               </div>
             </div>
@@ -122,7 +140,7 @@ export default function Footer({ content }: { content: PageContent }) {
                 {content.footer_social_title || "Sosial Media"}
               </h4>
               <div className="flex flex-col gap-3">
-                {SOCIAL_LINKS.map((social) => (
+                {socialLinks.map((social) => (
                   <a
                     key={social.id}
                     href={social.url}
@@ -146,7 +164,7 @@ export default function Footer({ content }: { content: PageContent }) {
         {/* Baris Bawah: Copyright */}
         <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-divider">
           <p>
-            © {currentYear} {SITE_CONFIG.name}.{" "}
+            © {currentYear} {siteConfig.name || content.site_name || "Ristek FT UNNES"}.{" "}
             {content.footer_copyright || "Hak Cipta Dilindungi."}
           </p>
           <p className="text-ristek-teal/80 text-center md:text-right">

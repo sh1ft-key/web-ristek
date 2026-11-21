@@ -34,9 +34,10 @@ export default async function TentangPage() {
         content={content}
         departments={departments.map((department) => ({
           ...department,
-          staff: department.staffMembers.map(({ role, name }) => ({
+          staff: department.staffMembers.map(({ role, name, image }) => ({
             role,
             name,
+            image,
           })),
         }))}
       />

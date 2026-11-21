@@ -4,7 +4,8 @@ import { cache } from "react";
 import "./globals.css";
 import SiteHeader from "@/components/Navbar";
 import SiteFooter from "@/components/Footer";
-import { getPageContent } from "@/lib/page-content";
+import { getPageContent, getSiteConfig } from "@/lib/page-content";
+import { prisma } from "@/lib/prisma";
 
 const getGlobalContent = cache(() => getPageContent("Global"));
 
@@ -22,6 +23,8 @@ const sourceSerif = Source_Serif_4({
   weight: ["400", "600", "700"],
   style: ["normal", "italic"],
 });
+
+export const instant = false;
 
 const baseMetadata: Metadata = {
   title: {
@@ -54,14 +57,31 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const content = await getGlobalContent();
+  const [content, siteConfig, socialLinks] = await Promise.all([
+    getGlobalContent(),
+    getSiteConfig(),
+    prisma.socialLink.findMany({ orderBy: { createdAt: "asc" } }),
+  ]);
 
   return (
     <html lang="id" className={`${plusJakarta.variable} ${sourceSerif.variable}`}>
       <body className="min-h-screen flex flex-col selection:bg-[#F2C037] selection:text-[#0B4649]">
         <SiteHeader logoUrl={content.site_logo_url} />
         <div className="flex-grow">{children}</div>
-        <SiteFooter content={content} />
+        <SiteFooter
+          content={content}
+          siteConfig={siteConfig}
+          logoUrl={content.site_logo_url}
+          socialLinks={socialLinks.map((social) => ({
+            id: social.id,
+            label: social.label,
+            footerLabel: social.footerLabel ?? undefined,
+            url: social.url,
+            icon: social.icon as "instagram" | "youtube" | "tiktok" | "link",
+            variant: social.variant as "instagram" | "youtube" | undefined,
+            description: social.description ?? undefined,
+          }))}
+        />
       </body>
     </html>
   );

@@ -41,12 +41,15 @@ type DepartmentStaff = {
   id: string;
   role: string;
   name: string;
+  image: string | null;
   sortOrder: number;
 };
 type DepartmentStaffForm = {
   id: string;
   role: string;
   name: string;
+  image: string;
+  selectedFile: File | null;
 };
 
 type ManagementForm = {
@@ -292,6 +295,8 @@ export default function AdminCabinetPage() {
               id: member.id,
               role: member.role,
               name: member.name,
+              image: member.image ?? "",
+              selectedFile: null,
             })),
           }
         : { ...EMPTY_DEPARTMENT, sortOrder: String(departments.length) }
@@ -319,6 +324,23 @@ export default function AdminCabinetPage() {
         setUploadingImage(false);
       }
 
+      const hasStaffUploads =
+        !isManagement &&
+        departmentForm.staffMembers.some((member) => member.selectedFile);
+      if (hasStaffUploads) setUploadingImage(true);
+
+      const staffMembers = isManagement
+        ? undefined
+        : await Promise.all(
+            departmentForm.staffMembers.map(async (member) => ({
+              role: member.role,
+              name: member.name,
+              image: member.selectedFile
+                ? await uploadImage(member.selectedFile)
+                : member.image || null,
+            }))
+          );
+
       const payload = isManagement
         ? {
             ...managementForm,
@@ -328,10 +350,7 @@ export default function AdminCabinetPage() {
         : {
             ...departmentForm,
             sortOrder: Number(departmentForm.sortOrder),
-            staffMembers: departmentForm.staffMembers.map(({ role, name }) => ({
-              role,
-              name,
-            })),
+            staffMembers,
           };
       const response = await fetch(
         editingId ? `${endpoint}/${editingId}` : endpoint,
@@ -1080,6 +1099,8 @@ export default function AdminCabinetPage() {
                                 id: crypto.randomUUID(),
                                 role: "",
                                 name: "",
+                                image: "",
+                                selectedFile: null,
                               },
                             ],
                           }))
@@ -1099,50 +1120,93 @@ export default function AdminCabinetPage() {
                         {departmentForm.staffMembers.map((member, index) => (
                           <div
                             key={member.id}
-                            className="grid gap-2 rounded-lg bg-white p-3 sm:grid-cols-[1fr_1.5fr_auto]"
+                            className="grid items-start gap-3 rounded-lg bg-white p-3 sm:grid-cols-[1fr_1.5fr_1.2fr_auto]"
                           >
-                            <input
-                              required
-                              value={member.role}
-                              onChange={(event) =>
-                                setDepartmentForm((current) => ({
-                                  ...current,
-                                  staffMembers: current.staffMembers.map(
-                                    (currentMember) =>
-                                      currentMember.id === member.id
-                                        ? {
-                                            ...currentMember,
-                                            role: event.target.value,
-                                          }
-                                        : currentMember
-                                  ),
-                                }))
-                              }
-                              placeholder="Jabatan, mis. Kepala Departemen"
-                              aria-label={`Jabatan anggota ${index + 1}`}
-                              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-                            />
-                            <input
-                              required
-                              value={member.name}
-                              onChange={(event) =>
-                                setDepartmentForm((current) => ({
-                                  ...current,
-                                  staffMembers: current.staffMembers.map(
-                                    (currentMember) =>
-                                      currentMember.id === member.id
-                                        ? {
-                                            ...currentMember,
-                                            name: event.target.value,
-                                          }
-                                        : currentMember
-                                  ),
-                                }))
-                              }
-                              placeholder="Nama anggota"
-                              aria-label={`Nama anggota ${index + 1}`}
-                              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-                            />
+                            <div>
+                              <input
+                                required
+                                value={member.role}
+                                onChange={(event) =>
+                                  setDepartmentForm((current) => ({
+                                    ...current,
+                                    staffMembers: current.staffMembers.map(
+                                      (currentMember) =>
+                                        currentMember.id === member.id
+                                          ? {
+                                              ...currentMember,
+                                              role: event.target.value,
+                                            }
+                                          : currentMember
+                                    ),
+                                  }))
+                                }
+                                placeholder="Jabatan, mis. Kepala Departemen"
+                                aria-label={`Jabatan anggota ${index + 1}`}
+                                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                              />
+                            </div>
+                            <div>
+                              <input
+                                required
+                                value={member.name}
+                                onChange={(event) =>
+                                  setDepartmentForm((current) => ({
+                                    ...current,
+                                    staffMembers: current.staffMembers.map(
+                                      (currentMember) =>
+                                        currentMember.id === member.id
+                                          ? {
+                                              ...currentMember,
+                                              name: event.target.value,
+                                            }
+                                          : currentMember
+                                    ),
+                                  }))
+                                }
+                                placeholder="Nama anggota"
+                                aria-label={`Nama anggota ${index + 1}`}
+                                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                              />
+                            </div>
+                            <div className="space-y-2">
+                              {member.image && (
+                                <img
+                                  src={member.image}
+                                  alt={`Foto ${member.name || `anggota ${index + 1}`}`}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="h-16 w-16 rounded-lg border border-slate-200 object-cover"
+                                />
+                              )}
+                              <input
+                                type="file"
+                                accept="image/*"
+                                disabled={submitting}
+                                onChange={(event) => {
+                                  const file = event.target.files?.[0] ?? null;
+                                  event.target.value = "";
+                                  setDepartmentForm((current) => ({
+                                    ...current,
+                                    staffMembers: current.staffMembers.map(
+                                      (currentMember) =>
+                                        currentMember.id === member.id
+                                          ? {
+                                              ...currentMember,
+                                              selectedFile: file,
+                                            }
+                                          : currentMember
+                                    ),
+                                  }));
+                                }}
+                                aria-label={`Unggah foto anggota ${index + 1}`}
+                                className="w-full text-xs"
+                              />
+                              {member.selectedFile && (
+                                <p className="text-xs text-slate-500">
+                                  {member.selectedFile.name}
+                                </p>
+                              )}
+                            </div>
                             <button
                               type="button"
                               onClick={() =>

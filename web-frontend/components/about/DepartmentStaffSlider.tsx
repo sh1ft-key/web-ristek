@@ -61,8 +61,22 @@ export default function DepartmentStaffSlider({
             key={`${member.role}-${member.name}`}
             className="snap-start shrink-0 w-48 sm:w-56 aspect-[4/5] rounded-xl bg-ristek-void border border-ristek-teal/40 hover:border-ristek-gold overflow-hidden relative group/staff transition-all duration-300"
           >
-            <div className="absolute inset-0 flex items-center justify-center text-surface/20 transition-transform duration-500 group-hover/staff:scale-105">
-              <ImageIcon className="h-10 w-10" aria-hidden="true" />
+            {member.image ? (
+              <img
+                src={member.image}
+                alt={`${member.name} - ${member.role}`}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/staff:scale-105"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center text-surface/20">
+                <ImageIcon className="h-10 w-10" aria-hidden="true" />
+              </div>
+            )}
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ristek-void via-ristek-void/80 to-transparent px-4 pb-4 pt-12">
+              <p className="font-bold text-surface leading-snug">{member.name}</p>
+              <p className="mt-1 text-xs text-ristek-gold">{member.role}</p>
             </div>
           </div>
         ))}

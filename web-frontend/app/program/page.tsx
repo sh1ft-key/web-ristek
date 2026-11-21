@@ -3,14 +3,17 @@ import Reveal from "@/components/Reveal";
 import ProgramAgenda from "@/components/program/ProgramAgenda";
 import ProgramCatalog from "@/components/program/ProgramCatalog";
 import ProgramHero from "@/components/program/ProgramHero";
-import { getPageContent } from "@/lib/page-content";
+import { getPageContent, getSiteConfig } from "@/lib/page-content";
 import { prisma } from "@/lib/prisma";
 import type { AgendaItem, ProgramItem } from "@/data/ristek-data";
 import { connection } from "next/server";
 
 export default async function ProgramPage() {
   await connection();
-  const content = await getPageContent("Program");
+  const [content, siteConfig] = await Promise.all([
+    getPageContent("Program"),
+    getSiteConfig(),
+  ]);
   let programs: ProgramItem[] = [];
   let agendas: AgendaItem[] = [];
 
@@ -48,7 +51,11 @@ export default async function ProgramPage() {
   return (
     <main className="overflow-x-hidden">
       <ProgramHero content={content} />
-      <ProgramCatalog content={content} programs={programs} />
+      <ProgramCatalog
+        content={content}
+        programs={programs}
+        mosqueBase={siteConfig.mosqueBase}
+      />
       <ProgramAgenda content={content} agendas={agendas} />
       <Reveal>
         <JoinCTA content={content} />

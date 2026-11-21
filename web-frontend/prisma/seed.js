@@ -88,10 +88,13 @@ const campaigns = [
 ];
 
 const siteConfig = [
+  ["name", "Ristek FT UNNES"],
+  ["faculty", "Fakultas Teknik — Universitas Negeri Semarang"],
   ["mapsUrl", "https://maps.app.goo.gl/QtQHuBMwFCTPkiQ66"],
   ["mapsEmbedUrl", "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1500.0!2d110.3994108086687!3d-7.048391428352963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708bddee3cc54d%3A0x274db94b915bb436!2sMasjid%20Salman%20Al-Farisi%20FT%20UNNES!5e0!3m2!1sid!2sid!4v1794910571823!5m2!1sid!2sid"],
   ["mosqueBase", "Masjid Salman Al-Farisi FT UNNES, Kampus Sekaran"],
   ["email", "ristekftunnes@gmail.com"],
+  ["recruitmentFormUrl", "https://docs.google.com/forms/u/0/?placeholder=open-recruitment-ristek-2026"],
 ];
 
 const socialLinks = [

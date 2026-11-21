@@ -6,14 +6,25 @@ type RouteContext = { params: Promise<{ id: string }> };
 function parseStaffMembers(value: unknown) {
   if (!Array.isArray(value)) return null;
 
-  const members: { role: string; name: string; sortOrder: number }[] = [];
+  const members: {
+    role: string;
+    name: string;
+    image: string | null;
+    sortOrder: number;
+  }[] = [];
   for (const [sortOrder, entry] of value.entries()) {
     if (typeof entry !== "object" || entry === null) return null;
     const member = entry as Record<string, unknown>;
     const role = typeof member.role === "string" ? member.role.trim() : "";
     const name = typeof member.name === "string" ? member.name.trim() : "";
-    if (!role || !name) return null;
-    members.push({ role, name, sortOrder });
+    const image =
+      member.image === undefined || member.image === null
+        ? null
+        : typeof member.image === "string"
+          ? member.image.trim() || null
+          : undefined;
+    if (!role || !name || image === undefined) return null;
+    members.push({ role, name, image, sortOrder });
   }
   return members;
 }
