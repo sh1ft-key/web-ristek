@@ -21,16 +21,19 @@ export default function LeadershipStructure({
 }) {
   const leaders = management.filter((item) => item.groupName === "top");
   const core = management.filter((item) => item.groupName !== "top");
+  
   const primaryLeader = leaders.find((item) =>
-    item.role.toLowerCase().includes("ketua umum")
+    item.role.toLowerCase().includes("ketua")
   );
+  
   const otherLeaders = leaders.filter(
     (item) => item.id !== primaryLeader?.id
   );
-  const orderedLeaders =
-    primaryLeader && leaders.length >= 3
-      ? [otherLeaders[0], primaryLeader, ...otherLeaders.slice(1)]
-      : leaders;
+
+  // PERBAIKAN 1: Pastikan Ketua selalu berada di index 0 (pertama)
+  const orderedLeaders = primaryLeader
+    ? [primaryLeader, ...otherLeaders]
+    : leaders;
 
   return (
     <section className="bg-surface py-24 lg:py-32 px-4 sm:px-6 lg:px-8 border-b border-divider">
@@ -43,29 +46,45 @@ export default function LeadershipStructure({
 
         {leaders.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-start">
-            {orderedLeaders.map((leader, index) => (
-              <Reveal
-                key={leader.id}
-                delay={index * 100}
-                className={
-                  leader.id === primaryLeader?.id
-                    ? orderedLeaders.length === 1
-                      ? "md:col-start-2"
-                      : "md:mt-0"
-                    : "md:mt-14"
-                }
-              >
-                <LeaderPortraitCard
-                  role={leader.role}
-                  name={leader.name}
-                  image={leader.image}
-                  isPrimary={leader.id === primaryLeader?.id}
-                />
-              </Reveal>
-            ))}
+            {orderedLeaders.map((leader, index) => {
+              // PERBAIKAN 2: Atur urutan visual menggunakan CSS Order Tailwind
+              let orderClass = "";
+              if (leader.id === primaryLeader?.id) {
+                // Ketua: Urutan 1 di HP, Urutan 2 (Tengah) di Desktop
+                orderClass = "order-1 md:order-2"; 
+              } else if (index === 1) {
+                // Wakil: Urutan 2 di HP, Urutan 1 (Kiri) di Desktop
+                orderClass = "order-2 md:order-1";
+              } else {
+                // Sisanya (Korwat): Urutan 3 di HP & Desktop
+                orderClass = "order-3";
+              }
+
+              return (
+                <Reveal
+                  key={leader.id}
+                  delay={index * 100}
+                  className={`${orderClass} ${
+                    leader.id === primaryLeader?.id
+                      ? orderedLeaders.length === 1
+                        ? "md:col-start-2"
+                        : "md:mt-0"
+                      : "md:mt-14"
+                  }`}
+                >
+                  <LeaderPortraitCard
+                    role={leader.role}
+                    name={leader.name}
+                    image={leader.image}
+                    isPrimary={leader.id === primaryLeader?.id}
+                  />
+                </Reveal>
+              );
+            })}
           </div>
         )}
 
+        {/* ... sisa kode untuk "core" tetap sama persis ... */}
         {core.length > 0 && (
           <>
             <Reveal delay={200}>
