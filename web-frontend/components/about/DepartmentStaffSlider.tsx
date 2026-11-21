@@ -53,13 +53,13 @@ export default function DepartmentStaffSlider({
 
       <div
         ref={sliderRef}
-        className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 scrollbar-none"
+        className="flex gap-4 overflow-x-auto pb-2 scrollbar-none"
         style={{ scrollbarWidth: "none" }}
       >
         {staffList.map((member) => (
           <div
             key={`${member.role}-${member.name}`}
-            className="snap-start shrink-0 w-48 sm:w-56 aspect-[4/5] rounded-xl bg-ristek-void border border-ristek-teal/40 hover:border-ristek-gold overflow-hidden relative group/staff transition-all duration-300"
+            className="shrink-0 w-48 sm:w-56 aspect-[4/5] rounded-xl bg-ristek-void border border-ristek-teal/40 hover:border-ristek-gold overflow-hidden relative group/staff transition-all duration-300"
           >
             {member.image ? (
               <img

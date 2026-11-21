@@ -81,7 +81,7 @@ export default function AdminLayout({
       </aside>
 
       {/* Konten Utama */}
-      <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <main className="flex-1 flex flex-col min-w-0">
         {/* Header Mobile & Topbar */}
         <header className="h-16 bg-white border-b border-slate-200 flex items-center px-6 justify-between md:justify-end">
           <span className="text-lg font-bold text-slate-800 md:hidden">

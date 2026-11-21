@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, Heart, Phone } from "lucide-react";
@@ -16,31 +16,94 @@ const NAV_LINKS = [
 export default function Navbar({ logoUrl }: { logoUrl?: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isPinned, setIsPinned] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const scrolledRef = useRef(false);
+  const pinnedRef = useRef(false);
+  const hiddenRef = useRef(false);
+  const previousScrollYRef = useRef(0);
+  const heroBottomRef = useRef(0);
   const pathname = usePathname();
 
   useEffect(() => {
+    if (pathname.startsWith("/admin") || pathname.startsWith("/login")) return;
+
+    const hero = document.querySelector<HTMLElement>("main > :first-child");
+    const updateHeroBottom = () => {
+      heroBottomRef.current = hero
+        ? hero.getBoundingClientRect().bottom + window.scrollY
+        : 0;
+    };
+    const updateHidden = (nextIsHidden: boolean) => {
+      if (hiddenRef.current !== nextIsHidden) {
+        hiddenRef.current = nextIsHidden;
+        setIsHidden(nextIsHidden);
+      }
+    };
+    const updatePinned = (nextIsPinned: boolean) => {
+      if (pinnedRef.current !== nextIsPinned) {
+        pinnedRef.current = nextIsPinned;
+        setIsPinned(nextIsPinned);
+      }
+    };
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      const currentScrollY = window.scrollY;
+      const scrollDelta = currentScrollY - previousScrollYRef.current;
+      const nextIsScrolled = currentScrollY > 24;
+
+      if (scrolledRef.current !== nextIsScrolled) {
+        scrolledRef.current = nextIsScrolled;
+        setIsScrolled(nextIsScrolled);
+      }
+
+      if (mobileOpen) {
+        updatePinned(true);
+        updateHidden(false);
+      } else if (currentScrollY <= 4) {
+        updatePinned(false);
+        updateHidden(false);
+      } else if (currentScrollY <= heroBottomRef.current) {
+        updatePinned(false);
+        updateHidden(false);
+      } else if (Math.abs(scrollDelta) > 4) {
+        updatePinned(true);
+        updateHidden(scrollDelta > 0);
+      }
+
+      if (Math.abs(scrollDelta) > 4) {
+        previousScrollYRef.current = currentScrollY;
+      }
     };
 
+    updateHeroBottom();
+    previousScrollYRef.current = window.scrollY;
+    updateHidden(false);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("resize", updateHeroBottom);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateHeroBottom);
+    };
+  }, [mobileOpen, pathname]);
   // Jika URL mengarah ke /admin atau /login, jangan tampilkan (return null)
   if (pathname.startsWith("/admin") || pathname.startsWith("/login")) {
     return null;
   }
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 ease-out ${
-        isScrolled
-          ? "bg-surface/95 backdrop-blur-md text-ink border-b border-divider shadow-sm py-2"
-          : "bg-ristek-void text-surface border-b border-transparent py-4"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+    <>
+      {isPinned && <div className="h-[73px]" aria-hidden="true" />}
+      <header
+        className={`${isPinned ? "fixed inset-x-0 top-0" : "relative"} z-50 py-2 transition-[transform,background-color,color,border-color] duration-300 ease-out ${
+          isHidden ? "-translate-y-full" : "translate-y-0"
+        } ${
+          isScrolled
+            ? "bg-surface text-ink border-b border-divider shadow-sm"
+            : "bg-ristek-void text-surface border-b border-transparent"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
         {/* Logo */}
         <Link
           href="/"
@@ -64,7 +127,7 @@ export default function Navbar({ logoUrl }: { logoUrl?: string }) {
                 }`}
               >
                 R
-              </div>
+                </div>
               <span className={`hidden sm:block font-bold text-sm tracking-widest transition-colors duration-300 ${
                   isScrolled ? "text-ink" : "text-surface"
               }`}>
@@ -214,7 +277,8 @@ export default function Navbar({ logoUrl }: { logoUrl?: string }) {
             </Link>
           </div>
         </div>
-      )}
-    </header>
+        )}
+      </header>
+    </>
   );
 }

@@ -29,7 +29,7 @@ export default function Reveal({
           observer.unobserve(element);
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0, rootMargin: "0px" }
     );
 
     observer.observe(element);
@@ -37,23 +37,20 @@ export default function Reveal({
   }, []);
 
   const hiddenTransform = {
-    up: "translate-y-10",
-    left: "-translate-x-10",
-    right: "translate-x-10",
-    scale: "scale-95 translate-y-6",
+    up: "translate-y-8",
+    left: "-translate-x-8",
+    right: "translate-x-8",
+    scale: "scale-[0.98] translate-y-4",
   }[direction];
 
   return (
     <div
       ref={ref}
-      style={{
-        transitionDelay: `${delay}ms`,
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
-      className={`transition-all duration-1000 will-change-transform ${
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition duration-500 ease-out ${
         isVisible
-          ? "opacity-100 translate-y-0 translate-x-0 scale-100 blur-0"
-          : `opacity-0 blur-[3px] ${hiddenTransform}`
+          ? "opacity-100 translate-y-0 translate-x-0 scale-100"
+          : `opacity-0 ${hiddenTransform}`
       } ${className}`}
     >
       {children}

@@ -114,7 +114,7 @@ export default function KontakPage({
   };
 
   return (
-    <main className="overflow-x-hidden">
+    <main>
       {/* =================================================================
           01. HERO & LOKASI (DARK CINEMATIC)
           ================================================================= */}

@@ -111,7 +111,7 @@ export default function DonasiPage({
   };
 
   return (
-    <main className="overflow-x-hidden">
+    <main>
       
       {/* =================================================================
           02. INFAQ RUTIN & QRIS (CENTERED BENTO)

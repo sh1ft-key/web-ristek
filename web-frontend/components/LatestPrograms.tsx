@@ -26,7 +26,7 @@ export default function LatestPrograms({
 
         <div className="mb-24 relative">
           <div
-            className="flex gap-6 overflow-x-auto pb-8 pt-4 snap-x snap-mandatory scrollbar-none"
+            className="flex gap-6 overflow-x-auto pb-8 pt-4 scrollbar-none"
             style={{ scrollbarWidth: "none" }}
           >
             {programs.map((program, index) => (
@@ -34,7 +34,7 @@ export default function LatestPrograms({
                 key={program.id}
                 delay={index * 100}
                 direction="right"
-                className="snap-center shrink-0 w-[280px] sm:w-[340px]"
+                className="shrink-0 w-[280px] sm:w-[340px]"
               >
                 <div className="group relative h-48 bg-ristek-deep overflow-hidden">
                   {program.image ? (
@@ -73,7 +73,7 @@ export default function LatestPrograms({
             <Reveal
               delay={600}
               direction="right"
-              className="snap-center shrink-0 w-[200px] flex items-center justify-center"
+              className="shrink-0 w-[200px] flex items-center justify-center"
             >
               <Link
                 href="/program"

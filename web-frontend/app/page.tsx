@@ -45,7 +45,7 @@ export default async function HomePage() {
   }));
 
   return (
-    <main className="overflow-x-hidden">
+    <main>
       <HomeHero content={content} cards={heroCards} />
       <HomeVideoProfile content={content} />
       <LatestPrograms content={content} programs={latestPrograms} />

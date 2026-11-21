@@ -26,7 +26,7 @@ export default async function TentangPage() {
   ]);
 
   return (
-    <main className="overflow-x-hidden">
+    <main>
       <AboutHero content={content} />
       {cabinet && <CabinetVisionMission content={content} cabinet={cabinet} />}
       <LeadershipStructure content={content} management={management} />

@@ -49,7 +49,7 @@ export default async function ProgramPage() {
   }
 
   return (
-    <main className="overflow-x-hidden">
+    <main>
       <ProgramHero content={content} />
       <ProgramCatalog
         content={content}

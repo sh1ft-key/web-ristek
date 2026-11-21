@@ -33,7 +33,7 @@ export default async function GaleriPage() {
   }));
 
   return (
-    <main className="overflow-x-hidden">
+    <main>
       <GalleryHero content={content} />
       <GalleryShowcase content={content} photos={photos} />
       <GalleryArchives content={content} archives={archives} />
