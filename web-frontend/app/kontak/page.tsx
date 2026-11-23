@@ -1,6 +1,7 @@
 import ContactPageClient from "@/app/kontak/ContactPageClient";
 import { getPageContent } from "@/lib/page-content";
 import { prisma } from "@/lib/prisma";
+import { getContactServiceUrl } from "@/lib/contact-service-url";
 import { connection } from "next/server";
 
 export default async function KontakPage() {
@@ -35,8 +36,7 @@ export default async function KontakPage() {
         department: service.department,
         description: service.description,
         icon: service.icon,
-        waNumber: service.waNumber,
-        waMessage: service.waMessage,
+        url: getContactServiceUrl(service),
       }))}
     />
   );

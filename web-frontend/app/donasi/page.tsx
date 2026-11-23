@@ -19,11 +19,6 @@ export default async function DonasiPage() {
       campaigns={campaigns.map((campaign) => ({
         id: campaign.id,
         title: campaign.title,
-        category: campaign.category,
-        target: campaign.target,
-        collected: campaign.collected,
-        progress: campaign.progress,
-        deadline: campaign.deadline,
         image: campaign.image ?? "",
         description: campaign.description,
       }))}

@@ -251,6 +251,7 @@ export default function ProgramCatalog({
 
       {selectedProgram && (
         <ProgramDetailModal
+          key={selectedProgram.id}
           program={selectedProgram}
           onClose={() => setSelectedProgram(null)}
           content={content}

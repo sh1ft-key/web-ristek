@@ -28,7 +28,7 @@ export default function AdminLayout({
     { name: "Program Kerja", href: "/admin/program", icon: Users },
     { name: "Agenda", href: "/admin/agenda", icon: CalendarDays },
     { name: "Galeri", href: "/admin/galeri", icon: ImageIcon },
-    { name: "Kampanye Donasi", href: "/admin/kampanye", icon: Megaphone },
+    { name: "Donasi", href: "/admin/donasi", icon: Megaphone },
     { name: "Kontak & Sosial", href: "/admin/kontak", icon: PhoneCall },
     { name: "Kabinet & Struktur", href: "/admin/kabinet", icon: Building2 },
     { name: "Pengaturan Global", href: "/admin/pengaturan", icon: SlidersHorizontal },

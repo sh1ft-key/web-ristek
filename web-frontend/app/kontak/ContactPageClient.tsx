@@ -79,8 +79,7 @@ type ContactService = {
   department: string;
   description: string;
   icon: string;
-  waNumber: string;
-  waMessage: string;
+  url: string;
 };
 
 type SocialLink = {
@@ -217,16 +216,10 @@ export default function KontakPage({
                   : service.icon === "camera"
                     ? Camera
                     : Briefcase;
-              const waLink = `https://wa.me/${service.waNumber}?text=${encodeURIComponent(service.waMessage)}`;
-
+              const openInNewTab = /^https?:\/\//i.test(service.url);
               return (
                 <Reveal key={service.id} delay={idx * 100} className="h-full">
-                  <a
-                    href={waLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group h-full bg-surface-muted border border-divider hover:border-ristek-teal rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 overflow-hidden relative"
-                  >
+                  <article className="group h-full bg-surface-muted border border-divider hover:border-ristek-teal rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 overflow-hidden relative">
                     <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-ristek-teal/5 rounded-full blur-2xl group-hover:bg-ristek-teal/20 transition-colors duration-500" />
 
                     <div>
@@ -248,7 +241,17 @@ export default function KontakPage({
                         </p>
                       </div>
                     </div>
-                  </a>
+                    <a
+                      href={service.url}
+                      target={openInNewTab ? "_blank" : undefined}
+                      rel={openInNewTab ? "noopener noreferrer" : undefined}
+                      aria-label={`Buka tautan layanan ${service.title}`}
+                      className="relative z-10 mt-6 inline-flex w-fit cursor-pointer items-center gap-2 rounded-md text-xs font-bold uppercase tracking-wider text-ristek-teal transition-colors hover:text-ristek-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ristek-teal"
+                    >
+                      Buka tautan layanan
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </article>
                 </Reveal>
               );
             })}

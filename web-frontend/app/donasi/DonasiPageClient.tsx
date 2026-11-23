@@ -2,14 +2,7 @@
 
 import { useState, useEffect, useRef, ReactNode } from "react";
 import {
-  HeartHandshake,
   QrCode,
-  CreditCard,
-  ArrowRight,
-  Sparkles,
-  Share2,
-  Copy,
-  CheckCircle2,
   Image as ImageIcon,
   Download,
 } from "lucide-react";
@@ -79,21 +72,9 @@ function Reveal({
 type DonationCampaign = {
   id: string;
   title: string;
-  category: string;
-  target: number;
-  collected: number;
-  progress: number;
-  deadline: string;
   image: string;
   description: string;
 };
-
-const formatRupiah = (amount: number) =>
-  new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(amount);
 
 export default function DonasiPage({
   content,
@@ -102,14 +83,6 @@ export default function DonasiPage({
   content: PageContent;
   campaigns: DonationCampaign[];
 }) {
-  const [copiedRekening, setCopiedRekening] = useState<string | null>(null);
-
-  const copyToClipboard = (text: string, id: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedRekening(id);
-    setTimeout(() => setCopiedRekening(null), 2000);
-  };
-
   return (
     <main>
       
@@ -203,12 +176,6 @@ export default function DonasiPage({
                       )}
                     </div>
                     
-                    {/* Badge Kategori */}
-                    <div className="absolute top-4 left-4 z-20">
-                      <span className="bg-ristek-gold text-ristek-void text-[10px] font-extrabold uppercase px-3 py-1.5 rounded-sm shadow-md">
-                        {campaign.category}
-                      </span>
-                    </div>
                   </div>
 
                   {/* Isi Kampanye */}
@@ -220,31 +187,6 @@ export default function DonasiPage({
                       {campaign.description}
                     </p>
 
-                    <div className="mt-auto space-y-4">
-                      {/* Progres Bar */}
-                      <div>
-                        <div className="flex items-center justify-between text-xs font-mono font-bold text-ink mb-2">
-                          <span>
-                            {content.campaigns_collected_label || "Terkumpul: "}
-                            <span className="text-ristek-teal">
-                              {formatRupiah(campaign.collected)}
-                            </span>
-                          </span>
-                          <span className="text-ink-muted">
-                            {content.campaigns_target_prefix || "dari "}
-                            {formatRupiah(campaign.target)}
-                          </span>
-                        </div>
-                        <div className="w-full h-2 bg-divider rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-gradient-to-r from-ristek-teal to-ristek-gold rounded-full relative"
-                            style={{ width: `${campaign.progress}%` }}
-                          >
-                            <div className="absolute top-0 right-0 bottom-0 left-0 bg-white/20 animate-pulse" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
                   </div>
                 </article>
               </Reveal>

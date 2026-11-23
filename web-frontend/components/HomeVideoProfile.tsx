@@ -43,9 +43,6 @@ export default function HomeVideoProfile({ content }: { content: PageContent }) 
                     </svg>
                   </div>
                 </div>
-                <span className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest text-ristek-gold mb-1 sm:mb-2 drop-shadow-md">
-                  {content.video_eyebrow || "OFFICIAL SHORT MOVIE"}
-                </span>
                 <h2 className="text-xl sm:text-4xl font-extrabold text-surface drop-shadow-md leading-tight transition-transform duration-500 group-hover:-translate-y-0.5">
                   {content.video_title || "Panggilan (2026)"}
                 </h2>

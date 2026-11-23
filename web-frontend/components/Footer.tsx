@@ -15,8 +15,8 @@ const EXPLORE_LINKS = [
 ];
 
 const SERVICE_LINKS = [
-  { href: "/kontak", key: "footer_contact_link", fallback: "Kontak Medpart" },
-  { href: "/donasi", key: "footer_donation_link", fallback: "Donasi QRIS" },
+  { href: "/kontak", key: "footer_contact_link", fallback: "Kontak" },
+  { href: "/donasi", key: "footer_donation_link", fallback: "Donasi" },
 ];
 
 export default function Footer({
@@ -165,10 +165,9 @@ export default function Footer({
         <div className="py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-divider">
           <p>
             © {currentYear} {siteConfig.name || content.site_name || "Ristek FT UNNES"}.{" "}
-            {content.footer_copyright || "Hak Cipta Dilindungi."}
           </p>
           <p className="text-ristek-teal/80 text-center md:text-right">
-            {content.footer_managed_by || "Dikelola oleh Departemen Pelumat, Ekraf & Komdigi"}
+            {"@"}
           </p>
         </div>
       </div>

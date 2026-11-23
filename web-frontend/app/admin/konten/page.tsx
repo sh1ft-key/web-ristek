@@ -25,6 +25,42 @@ const JOIN_CTA_DEFAULTS = [
   },
 ];
 
+const HOME_VIDEO_DEFAULT = {
+  key: "video_embed_url",
+  value: "https://www.youtube.com/embed/orjlcto_I98",
+};
+
+function toYouTubeEmbedUrl(value: string) {
+  let url: URL;
+  try {
+    url = new URL(value.trim());
+  } catch {
+    throw new Error("URL video YouTube tidak valid.");
+  }
+
+  const host = url.hostname.toLowerCase();
+  let videoId: string | null = null;
+  if (host === "youtu.be") {
+    videoId = url.pathname.split("/").filter(Boolean)[0] ?? null;
+  } else if (
+    ["youtube.com", "www.youtube.com", "m.youtube.com"].includes(host)
+  ) {
+    if (url.pathname === "/watch") {
+      videoId = url.searchParams.get("v");
+    } else {
+      videoId = url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1] ?? null;
+    }
+  }
+
+  if (!videoId || !/^[\w-]{11}$/.test(videoId)) {
+    throw new Error(
+      "Masukkan URL video YouTube yang valid (watch, youtu.be, shorts, atau embed)."
+    );
+  }
+
+  return `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+}
+
 async function loadPageContents(): Promise<PageContent[]> {
   const response = await fetch("/api/content");
   const data = await response.json();
@@ -32,7 +68,8 @@ async function loadPageContents(): Promise<PageContent[]> {
     throw new Error(data.error || "Gagal memuat konten halaman.");
   }
 
-  const missingJoinFields = JOIN_CTA_DEFAULTS.filter(
+  const homeDefaults = [...JOIN_CTA_DEFAULTS, HOME_VIDEO_DEFAULT];
+  const missingJoinFields = homeDefaults.filter(
     (field) =>
       !data.some(
         (item: PageContent) =>
@@ -106,13 +143,17 @@ export default function KelolaKontenPage() {
     setIsSaving(true);
     setError("");
     try {
+      const value =
+        item.key === HOME_VIDEO_DEFAULT.key
+          ? toYouTubeEmbedUrl(editValue)
+          : editValue;
       const response = await fetch("/api/content", {
         method: item.isNew ? "POST" : "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
           item.isNew
-            ? { page: item.page, key: item.key, value: editValue }
-            : { id: item.id, value: editValue }
+            ? { page: item.page, key: item.key, value }
+            : { id: item.id, value }
         ),
       });
       const data = await response.json();
@@ -227,18 +268,37 @@ export default function KelolaKontenPage() {
                   <div className="flex justify-between items-start gap-4">
                     <div className="flex-1">
                       <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-                        {item.key.replace(/_/g, " ")}
+                        {item.key === HOME_VIDEO_DEFAULT.key
+                          ? "URL Video Profil YouTube"
+                          : item.key.replace(/_/g, " ")}
                       </label>
 
                       {editingId === item.id ? (
                         <div className="space-y-3">
-                          <textarea
-                            rows={3}
-                            value={editValue}
-                            onChange={(e) => setEditValue(e.target.value)}
-                            className="w-full p-3 border border-emerald-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 rounded-lg text-sm bg-white"
-                            autoFocus
-                          />
+                          {item.key === HOME_VIDEO_DEFAULT.key ? (
+                            <div className="space-y-2">
+                              <input
+                                type="url"
+                                required
+                                value={editValue}
+                                onChange={(e) => setEditValue(e.target.value)}
+                                placeholder="https://www.youtube.com/watch?v=..."
+                                className="w-full p-3 border border-emerald-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 rounded-lg text-sm bg-white"
+                                autoFocus
+                              />
+                              <p className="text-xs text-slate-500">
+                                Bisa menggunakan link YouTube biasa, youtu.be, Shorts, atau embed.
+                              </p>
+                            </div>
+                          ) : (
+                            <textarea
+                              rows={3}
+                              value={editValue}
+                              onChange={(e) => setEditValue(e.target.value)}
+                              className="w-full p-3 border border-emerald-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 rounded-lg text-sm bg-white"
+                              autoFocus
+                            />
+                          )}
                           <div className="flex gap-2">
                             <button onClick={() => void handleSaveEdit(item)} disabled={isSaving} className="flex items-center gap-1.5 bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-emerald-700 disabled:opacity-50">
                               {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Simpan

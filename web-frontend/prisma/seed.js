@@ -52,7 +52,7 @@ const programs = [
     number: "06",
     title: "Gebyar Ramadhan Teknik (GRT) & Open Rental",
     fullName: "Kolaborasi Akbar Ramadhan & Kemandirian Ekraf",
-    department: "Lintas Departemen & Ekonomi Kreatif",
+    department: "Departemen Ekonomi Kreatif",
     summary: "Semarak Ramadhan 1447 H melalui Kare x Muse, Kabata, Tabata, SOTR (RISTEK x BEM FT), dan Diskusi Gazebo Teknik, didukung unit usaha Ristek Open Rental serta layanan Media Partner.",
     details: "Menghubungkan syiar kolaboratif lintas lembaga di Fakultas Teknik dengan kemandirian finansial organisasi.",
     highlightTag: "Kolaborasi & Ekraf",
@@ -63,7 +63,7 @@ const agendas = [
   { dateNumber: "23–25", monthLabel: "OKT 2026", title: "Pelaksanaan PKMIT 3 Ristek FT UNNES", category: "Departemen Kaderisasi", locationNote: "Fakultas Teknik UNNES • Kaderisasi Tingkat Lanjut", edition: "Ristek Reminder — October Edition" },
   { dateNumber: "22", monthLabel: "OKT 2026", title: "PECIS (Pembuka Cakrawala Islam): 'Sentuh Iman'", category: "Departemen Syiar", locationNote: "15.45 WIB–Maghrib • Masjid Baitul Al-Fikri FT UNNES (Ustadz Zaidan Al-Hafidz)", edition: "Ristek Reminder — October Edition" },
   { dateNumber: "16", monthLabel: "OKT 2026", title: "Muslimah Academy: Ruang Belajar Muslimah FT", category: "Departemen Kemuslimahan", locationNote: "19.30–21.30 WIB • Online via Zoom Meeting", edition: "Ristek Reminder — October Edition" },
-  { dateNumber: "26–29", monthLabel: "SEP 2026", title: "MECCA RISTEK & Sidang LPJ Tengah Periode (LPJ TP)", category: "Internal & Kaderisasi", locationNote: "Kampus Sekaran FT UNNES • Kabinet Lentera Ukhuwah", edition: "Ristek Reminder — September Edition" },
+  { dateNumber: "26–29", monthLabel: "SEP 2026", title: "MECCA RISTEK & Sidang LPJ Tengah Periode (LPJ TP)", category: "Manajemen Internal Organisasi", locationNote: "Kampus Sekaran FT UNNES • Kabinet Lentera Ukhuwah", edition: "Ristek Reminder — September Edition" },
 ];
 
 const galleryPhotos = [
@@ -82,9 +82,9 @@ const archives = [
 ];
 
 const campaigns = [
-  { title: "Ristek Peduli Bencana Karhutla", category: "Kemanusiaan", target: 10000000, collected: 7500000, progress: 75, deadline: "Berakhir dalam 5 Hari", description: "Penyaluran bantuan masker, obat-obatan, dan logistik untuk korban terdampak kabut asap akibat kebakaran hutan dan lahan." },
-  { title: "Tebar Buka & Sahur Ramadhan 1447H", category: "Syiar & Sosial", target: 15000000, collected: 4500000, progress: 30, deadline: "Berakhir dalam 20 Hari", description: "Program berbagi paket berbuka puasa dan sahur gratis untuk mahasiswa perantauan dan masyarakat sekitar area kampus." },
-  { title: "Pemeliharaan Inventaris Masjid", category: "Fasilitas Ummat", target: 5000000, collected: 4900000, progress: 98, deadline: "Hampir Terpenuhi", description: "Pengadaan Al-Qur'an baru, mukena layak pakai, dan perbaikan sound system untuk kenyamanan ibadah di Masjid Salman Al-Farisi." },
+  { title: "Ristek Peduli Bencana Karhutla", category: "", target: 0, collected: 0, progress: 0, deadline: "", description: "Penyaluran bantuan masker, obat-obatan, dan logistik untuk korban terdampak kabut asap akibat kebakaran hutan dan lahan." },
+  { title: "Tebar Buka & Sahur Ramadhan 1447H", category: "", target: 0, collected: 0, progress: 0, deadline: "", description: "Program berbagi paket berbuka puasa dan sahur gratis untuk mahasiswa perantauan dan masyarakat sekitar area kampus." },
+  { title: "Pemeliharaan Inventaris Masjid", category: "", target: 0, collected: 0, progress: 0, deadline: "", description: "Pengadaan Al-Qur'an baru, mukena layak pakai, dan perbaikan sound system untuk kenyamanan ibadah di Masjid Salman Al-Farisi." },
 ];
 
 const siteConfig = [
@@ -104,9 +104,9 @@ const socialLinks = [
 ];
 
 const contactServices = [
-  { title: "Media Partner & Humas", department: "Dept. Komdigi", description: "Untuk pengajuan kerja sama media partner, studi banding, atau undangan kelembagaan.", icon: "users", waNumber: "6281234567890", waMessage: "Halo Admin Ristek FT UNNES, saya ingin berdiskusi terkait kerja sama / media partner..." },
-  { title: "Ristek Open Rental", department: "Dept. Ekonomi Kreatif", description: "Penyewaan proyektor, kamera, HT, tripod, dan sound system untuk wilayah UNNES sekitarnya.", icon: "camera", waNumber: "6281234567891", waMessage: "Halo Admin Ekraf Ristek, saya ingin bertanya tentang penyewaan barang (Open Rental)..." },
-  { title: "Layanan Umum & Mentoring", department: "Sekretariat & Pembinaan", description: "Informasi pendaftaran anggota, jadwal kajian, atau pertanyaan seputar kelompok mentoring.", icon: "briefcase", waNumber: "6281234567892", waMessage: "Assalamu'alaikum, saya ingin bertanya terkait kegiatan dan mentoring di Ristek FT UNNES..." },
+  { title: "Media Partner & Humas", department: "Departemen Komunikasi & Digital", description: "Untuk pengajuan kerja sama media partner, studi banding, atau undangan kelembagaan.", icon: "users", waNumber: "", waMessage: "https://wa.me/6281234567890?text=Halo%20Admin%20Ristek%20FT%20UNNES" },
+  { title: "Ristek Open Rental", department: "Departemen Ekonomi Kreatif", description: "Penyewaan proyektor, kamera, HT, tripod, dan sound system untuk wilayah UNNES sekitarnya.", icon: "camera", waNumber: "", waMessage: "https://wa.me/6281234567891?text=Halo%20Admin%20Ekraf%20Ristek" },
+  { title: "Layanan Umum & Mentoring", department: "Departemen Pembinaan", description: "Informasi pendaftaran anggota, jadwal kajian, atau pertanyaan seputar kelompok mentoring.", icon: "briefcase", waNumber: "", waMessage: "https://wa.me/6281234567892?text=Assalamu%27alaikum" },
 ];
 
 async function main() {

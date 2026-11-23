@@ -15,14 +15,6 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 
-function formatRupiah(amount: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
-
 // 1. Komponen utama langsung merender Suspense boundary
 export default function AdminDashboard() {
   return (
@@ -139,9 +131,9 @@ async function DashboardContent() {
       bg: "bg-purple-100",
     },
     {
-      name: "Kampanye",
+      name: "Donasi",
       stat: campaignCount.toString(),
-      subtext: "Kampanye donasi aktif",
+      subtext: "Penggalangan dana aktif",
       href: "/admin/donasi",
       icon: Megaphone,
       color: "text-orange-600",
@@ -344,7 +336,7 @@ async function DashboardContent() {
           <div className="bg-white rounded-xl border border-slate-200 shadow-sm">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
               <h2 className="text-base font-semibold text-slate-900">
-                Kampanye Donasi Aktif
+              Donasi Aktif
               </h2>
               <Link
                 href="/admin/donasi"
@@ -360,45 +352,16 @@ async function DashboardContent() {
               </p>
             ) : (
               <div className="p-5 space-y-4">
-                {activeCampaigns.map((campaign) => {
-                  const pct =
-                    campaign.progress > 0
-                      ? Math.min(campaign.progress, 100)
-                      : campaign.target > 0
-                        ? Math.min(
-                            Math.round((campaign.collected / campaign.target) * 100),
-                            100
-                          )
-                        : 0;
-
-                  return (
-                    <div key={campaign.id} className="space-y-1.5">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-slate-900 truncate">
-                            {campaign.title}
-                          </p>
-                          <p className="text-xs text-slate-500">
-                            {formatRupiah(campaign.collected)} dari{" "}
-                            {formatRupiah(campaign.target)}
-                          </p>
-                        </div>
-                        <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 flex-shrink-0">
-                          {pct}%
-                        </span>
-                      </div>
-                      <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-                        <div
-                          className="h-2 rounded-full bg-emerald-500"
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                      <p className="text-[11px] text-slate-400">
-                        {campaign.deadline}
-                      </p>
-                    </div>
-                  );
-                })}
+                {activeCampaigns.map((campaign) => (
+                  <div key={campaign.id} className="space-y-1.5">
+                    <p className="text-sm font-semibold text-slate-900 truncate">
+                      {campaign.title}
+                    </p>
+                    <p className="line-clamp-2 text-xs text-slate-500">
+                      {campaign.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             )}
           </div>

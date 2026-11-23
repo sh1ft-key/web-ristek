@@ -37,22 +37,13 @@ type FormState = {
   image: string;
 };
 
-const DEPARTMENT_OPTIONS = [
-  "Departemen Syiar",
-  "Departemen Kaderisasi",
-  "Departemen Kemuslimahan",
-  "Departemen Pembinaan",
-  "Departemen Pelayanan Umat",
-  "Lintas Departemen & Ekonomi Kreatif",
-];
-
-const FILTER_OPTIONS = ["SEMUA", ...DEPARTMENT_OPTIONS];
+type Department = { id: string; name: string };
 
 const INITIAL_FORM: FormState = {
   number: "01",
   title: "",
   fullName: "",
-  department: DEPARTMENT_OPTIONS[0],
+  department: "",
   summary: "",
   details: "",
   highlightTag: "",
@@ -61,6 +52,7 @@ const INITIAL_FORM: FormState = {
 
 export default function AdminProgramPage() {
   const [programs, setPrograms] = useState<ProgramItem[]>([]);
+  const [departments, setDepartments] = useState<Department[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [fetchError, setFetchError] = useState("");
@@ -95,12 +87,25 @@ export default function AdminProgramPage() {
       setLoading(true);
       setFetchError("");
       try {
-        const res = await fetch("/api/programs");
-        if (!res.ok) throw new Error("Gagal memuat program");
-        const data = await res.json();
-        setPrograms(Array.isArray(data) ? data : []);
+        const [programResponse, departmentResponse] = await Promise.all([
+          fetch("/api/programs"),
+          fetch("/api/department"),
+        ]);
+        if (!programResponse.ok || !departmentResponse.ok) {
+          throw new Error("Gagal memuat program atau departemen");
+        }
+        const [programData, departmentData] = await Promise.all([
+          programResponse.json(),
+          departmentResponse.json(),
+        ]);
+        setPrograms(Array.isArray(programData) ? programData : []);
+        setDepartments(
+          Array.isArray(departmentData)
+            ? departmentData.map(({ id, name }: Department) => ({ id, name }))
+            : []
+        );
       } catch {
-        setFetchError("Gagal mengambil data program dari server.");
+        setFetchError("Gagal mengambil data program atau departemen dari server.");
       } finally {
         setLoading(false);
       }
@@ -111,7 +116,11 @@ export default function AdminProgramPage() {
   const openCreateModal = () => {
     const nextNumber = String(programs.length + 1).padStart(2, "0");
     setEditingId(null);
-    setForm({ ...INITIAL_FORM, number: nextNumber });
+    setForm({
+      ...INITIAL_FORM,
+      number: nextNumber,
+      department: departments[0]?.name ?? "",
+    });
     setSelectedFile(null);
     setFormError("");
     setIsModalOpen(true);
@@ -197,6 +206,10 @@ export default function AdminProgramPage() {
   });
 
   const hasActiveFilter = selectedDept !== "SEMUA" || search.trim() !== "";
+  const filterOptions = [
+    "SEMUA",
+    ...new Set(departments.map((department) => department.name)),
+  ];
 
   return (
     <div className="space-y-6">
@@ -259,7 +272,7 @@ export default function AdminProgramPage() {
         </div>
 
         <div className="pt-4 flex flex-wrap gap-2.5">
-          {FILTER_OPTIONS.map((dept) => {
+          {filterOptions.map((dept) => {
             const isActive = selectedDept === dept;
             return (
               <button
@@ -467,15 +480,25 @@ export default function AdminProgramPage() {
                     }
                     className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   >
-                    {!DEPARTMENT_OPTIONS.includes(form.department) && (
+                    {!departments.some(
+                      (department) => department.name === form.department
+                    ) && form.department && (
                       <option value={form.department}>{form.department}</option>
                     )}
-                    {DEPARTMENT_OPTIONS.map((dept) => (
-                      <option key={dept} value={dept}>
-                        {dept}
+                    <option value="" disabled>
+                      Pilih departemen
+                    </option>
+                    {departments.map((department) => (
+                      <option key={department.id} value={department.name}>
+                        {department.name}
                       </option>
                     ))}
                   </select>
+                  {departments.length === 0 && (
+                    <p className="mt-1 text-xs text-red-600">
+                      Tambahkan departemen terlebih dahulu di menu Kabinet &amp; Struktur.
+                    </p>
+                  )}
                 </div>
 
                 <div>

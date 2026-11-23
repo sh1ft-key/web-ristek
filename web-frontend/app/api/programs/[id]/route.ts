@@ -5,6 +5,27 @@ type RouteContext = {
   params: Promise<{ id: string }>;
 };
 
+export async function GET(_req: Request, { params }: RouteContext) {
+  try {
+    const { id } = await params;
+    const program = await prisma.program.findUnique({ where: { id } });
+    if (!program) {
+      return NextResponse.json(
+        { error: "Program kerja tidak ditemukan" },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json(program);
+  } catch (error) {
+    console.error("GET /api/programs/[id] error:", error);
+    return NextResponse.json(
+      { error: "Gagal mengambil detail program kerja" },
+      { status: 500 }
+    );
+  }
+}
+
 export async function PUT(req: Request, { params }: RouteContext) {
   try {
     const { id } = await params;

@@ -32,29 +32,20 @@ type FormState = {
   edition: string;
 };
 
-const CATEGORY_OPTIONS = [
-  "Departemen Syiar",
-  "Departemen Kaderisasi",
-  "Departemen Kemuslimahan",
-  "Departemen Pembinaan",
-  "Departemen Pelayanan Umat",
-  "Internal & Kaderisasi",
-  "Lintas Departemen & Ekonomi Kreatif",
-];
-
-const FILTER_OPTIONS = ["SEMUA", ...CATEGORY_OPTIONS];
+type Department = { id: string; name: string };
 
 const INITIAL_FORM: FormState = {
   dateNumber: "",
   monthLabel: "OKT 2026",
   title: "",
-  category: CATEGORY_OPTIONS[0],
+  category: "",
   locationNote: "",
   edition: "Ristek Reminder — October Edition",
 };
 
 export default function AdminAgendaPage() {
   const [agendas, setAgendas] = useState<AgendaItem[]>([]);
+  const [departments, setDepartments] = useState<Department[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [fetchError, setFetchError] = useState("");
@@ -71,10 +62,23 @@ export default function AdminAgendaPage() {
     setLoading(true);
     setFetchError("");
     try {
-      const res = await fetch("/api/agendas");
-      if (!res.ok) throw new Error("Gagal memuat agenda");
-      const data = await res.json();
-      setAgendas(Array.isArray(data) ? data : []);
+      const [agendaResponse, departmentResponse] = await Promise.all([
+        fetch("/api/agendas"),
+        fetch("/api/department"),
+      ]);
+      if (!agendaResponse.ok || !departmentResponse.ok) {
+        throw new Error("Gagal memuat agenda atau departemen");
+      }
+      const [agendaData, departmentData] = await Promise.all([
+        agendaResponse.json(),
+        departmentResponse.json(),
+      ]);
+      setAgendas(Array.isArray(agendaData) ? agendaData : []);
+      setDepartments(
+        Array.isArray(departmentData)
+          ? departmentData.map(({ id, name }: Department) => ({ id, name }))
+          : []
+      );
     } catch {
       setFetchError("Gagal mengambil data agenda dari server.");
     } finally {
@@ -83,12 +87,38 @@ export default function AdminAgendaPage() {
   };
 
   useEffect(() => {
-    fetchAgendas();
+    async function loadInitialData() {
+      try {
+        const [agendaResponse, departmentResponse] = await Promise.all([
+          fetch("/api/agendas"),
+          fetch("/api/department"),
+        ]);
+        if (!agendaResponse.ok || !departmentResponse.ok) {
+          throw new Error("Gagal memuat agenda atau departemen");
+        }
+        const [agendaData, departmentData] = await Promise.all([
+          agendaResponse.json(),
+          departmentResponse.json(),
+        ]);
+        setAgendas(Array.isArray(agendaData) ? agendaData : []);
+        setDepartments(
+          Array.isArray(departmentData)
+            ? departmentData.map(({ id, name }: Department) => ({ id, name }))
+            : []
+        );
+      } catch {
+        setFetchError("Gagal mengambil data agenda dari server.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    void loadInitialData();
   }, []);
 
   const openCreateModal = () => {
     setEditingId(null);
-    setForm(INITIAL_FORM);
+    setForm({ ...INITIAL_FORM, category: departments[0]?.name ?? "" });
     setFormError("");
     setIsModalOpen(true);
   };
@@ -161,6 +191,10 @@ export default function AdminAgendaPage() {
   });
 
   const hasActiveFilter = selectedCategory !== "SEMUA" || search.trim() !== "";
+  const filterOptions = [
+    "SEMUA",
+    ...new Set(departments.map((department) => department.name)),
+  ];
 
   return (
     <div className="space-y-6">
@@ -223,7 +257,7 @@ export default function AdminAgendaPage() {
         </div>
 
         <div className="pt-4 flex flex-wrap gap-2.5">
-          {FILTER_OPTIONS.map((cat) => {
+          {filterOptions.map((cat) => {
             const isActive = selectedCategory === cat;
             return (
               <button
@@ -282,7 +316,7 @@ export default function AdminAgendaPage() {
                 <tr className="border-b border-slate-200 bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-slate-500">
                   <th className="px-5 py-3.5 w-28">Tanggal</th>
                   <th className="px-5 py-3.5">Agenda &amp; Edisi</th>
-                  <th className="px-5 py-3.5">Kategori</th>
+                  <th className="px-5 py-3.5">Departemen</th>
                   <th className="px-5 py-3.5">Waktu &amp; Lokasi</th>
                   <th className="px-5 py-3.5 text-right">Aksi</th>
                 </tr>
@@ -435,7 +469,7 @@ export default function AdminAgendaPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Kategori / Departemen *
+                    Departemen *
                   </label>
                   <select
                     value={form.category}
@@ -444,15 +478,25 @@ export default function AdminAgendaPage() {
                     }
                     className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   >
-                    {!CATEGORY_OPTIONS.includes(form.category) && (
+                    {!departments.some(
+                      (department) => department.name === form.category
+                    ) && form.category && (
                       <option value={form.category}>{form.category}</option>
                     )}
-                    {CATEGORY_OPTIONS.map((cat) => (
-                      <option key={cat} value={cat}>
-                        {cat}
+                    <option value="" disabled>
+                      Pilih departemen
+                    </option>
+                    {departments.map((department) => (
+                      <option key={department.id} value={department.name}>
+                        {department.name}
                       </option>
                     ))}
                   </select>
+                  {departments.length === 0 && (
+                    <p className="mt-1 text-xs text-red-600">
+                      Tambahkan departemen terlebih dahulu di menu Kabinet &amp; Struktur.
+                    </p>
+                  )}
                 </div>
 
                 <div>

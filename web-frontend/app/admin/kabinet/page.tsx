@@ -100,6 +100,16 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
+function managementPosition(role: string) {
+  const normalizedRole = role.toLocaleLowerCase("id");
+  if (normalizedRole.includes("wakil")) return 1;
+  if (normalizedRole.includes("ketua")) return 0;
+  if (normalizedRole.includes("korwat") || normalizedRole.includes("koordinator akhwat")) return 2;
+  if (normalizedRole.includes("sekretaris")) return 3;
+  if (normalizedRole.includes("bendahara")) return 4;
+  return 5;
+}
+
 export default function AdminCabinetPage() {
   const [activeTab, setActiveTab] = useState<TabId>("identity");
   const [cabinet, setCabinet] = useState<Cabinet>({
@@ -257,22 +267,18 @@ export default function AdminCabinetPage() {
     }
   };
 
-  const openManagement = (item?: Management) => {
-    setEditingId(item?.id ?? null);
+  const openManagement = (item: Management) => {
+    setEditingId(item.id);
     setSelectedFile(null);
-    setManagementForm(
-      item
-        ? {
-            role: item.role,
-            name: item.name,
-            major: item.major,
-            quote: item.quote,
-            image: item.image ?? "",
-            groupName: item.groupName,
-            sortOrder: String(item.sortOrder),
-          }
-        : { ...EMPTY_MANAGEMENT, sortOrder: String(management.length) }
-    );
+    setManagementForm({
+      role: item.role,
+      name: item.name,
+      major: item.major,
+      quote: item.quote,
+      image: item.image ?? "",
+      groupName: item.groupName,
+      sortOrder: String(item.sortOrder),
+    });
     setError("");
     setNotice("");
     setModal("management");
@@ -616,94 +622,52 @@ export default function AdminCabinetPage() {
 
       {activeTab === "management" && (
         <section className="space-y-4">
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() => openManagement()}
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
-            >
-              <Plus className="h-4 w-4" />
-              Tambah Pengurus
-            </button>
-          </div>
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left">
-                <thead>
-                  <tr className="border-b bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    <th className="px-5 py-3.5">Pengurus</th>
-                    <th className="px-5 py-3.5">Jabatan</th>
-                    <th className="px-5 py-3.5">Kelompok</th>
-                    <th className="px-5 py-3.5 text-right">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y text-sm">
-                  {management.map((item) => (
-                    <tr key={item.id} className="hover:bg-slate-50">
-                      <td className="px-5 py-4">
-                        <div className="flex items-center gap-3">
-                          {item.image ? (
-                            <img
-                              src={item.image}
-                              alt={item.name}
-                              className="h-10 w-10 rounded-full object-cover"
-                            />
-                          ) : (
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-blue-700">
-                              {item.name.slice(0, 2).toUpperCase()}
-                            </div>
-                          )}
-                          <div>
-                            <p className="font-semibold text-slate-900">
-                              {item.name}
-                            </p>
-                            <p className="text-xs text-slate-500">
-                              {item.major}
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="px-5 py-4 text-slate-700">{item.role}</td>
-                      <td className="px-5 py-4">
-                        <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
-                          {item.groupName}
-                        </span>
-                      </td>
-                      <td className="px-5 py-4 text-right">
-                        <button
-                          type="button"
-                          onClick={() => openManagement(item)}
-                          aria-label={`Edit ${item.name}`}
-                          className="rounded-lg p-2 text-slate-500 hover:bg-blue-50 hover:text-blue-600"
-                        >
-                          <Pencil className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            void removeRecord("management", item)
-                          }
-                          aria-label={`Hapus ${item.name}`}
-                          className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                  {management.length === 0 && (
-                    <tr>
-                      <td
-                        colSpan={4}
-                        className="px-5 py-12 text-center text-sm text-slate-500"
-                      >
-                        Belum ada data pengurus.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
+          <p className="text-sm text-slate-600">
+            Posisi pengurus sudah tetap. Pilih jabatan untuk mengunggah atau
+            mengganti fotonya.
+          </p>
+          <div className="grid gap-3 md:grid-cols-2">
+            {[...management]
+              .sort(
+                (left, right) =>
+                  managementPosition(left.role) - managementPosition(right.role)
+              )
+              .map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={`Foto ${item.role}`}
+                        className="h-14 w-14 rounded-lg object-cover"
+                      />
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        className="h-14 w-14 rounded-lg bg-slate-100"
+                      />
+                    )}
+                    <p className="font-semibold text-slate-900">{item.role}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openManagement(item)}
+                    aria-label={`Unggah foto ${item.role}`}
+                    className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-emerald-200 px-3 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
+                  >
+                    <Pencil className="h-4 w-4" />
+                    Ubah Foto
+                  </button>
+                </div>
+              ))}
+            {management.length === 0 && (
+              <p className="rounded-xl border border-slate-200 bg-white px-5 py-12 text-center text-sm text-slate-500 md:col-span-2">
+                Data pengurus belum tersedia.
+              </p>
+            )}
           </div>
         </section>
       )}
@@ -807,8 +771,9 @@ export default function AdminCabinetPage() {
           <div className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
               <h2 className="text-lg font-bold text-slate-900">
-                {editingId ? "Edit" : "Tambah"}{" "}
-                {modal === "management" ? "Pengurus" : "Departemen"}
+                {modal === "management"
+                  ? `Foto ${managementForm.role}`
+                  : `${editingId ? "Edit" : "Tambah"} Departemen`}
               </h2>
               <button
                 type="button"
@@ -831,78 +796,13 @@ export default function AdminCabinetPage() {
               )}
               {modal === "management" ? (
                 <>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold">
-                        Jabatan *
-                      </label>
-                      <input
-                        required
-                        value={managementForm.role}
-                        onChange={(event) =>
-                          setManagementForm({
-                            ...managementForm,
-                            role: event.target.value,
-                          })
-                        }
-                        className="w-full rounded-lg border px-3.5 py-2 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold">
-                        Nama *
-                      </label>
-                      <input
-                        required
-                        value={managementForm.name}
-                        onChange={(event) =>
-                          setManagementForm({
-                            ...managementForm,
-                            name: event.target.value,
-                          })
-                        }
-                        className="w-full rounded-lg border px-3.5 py-2 text-sm"
-                      />
-                    </div>
-                  </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold">
-                        Fakultas / Jurusan
-                      </label>
-                      <input
-                        value={managementForm.major}
-                        onChange={(event) =>
-                          setManagementForm({
-                            ...managementForm,
-                            major: event.target.value,
-                          })
-                        }
-                        className="w-full rounded-lg border px-3.5 py-2 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold">
-                        Kelompok Struktur
-                      </label>
-                      <select
-                        value={managementForm.groupName}
-                        onChange={(event) =>
-                          setManagementForm({
-                            ...managementForm,
-                            groupName: event.target.value,
-                          })
-                        }
-                        className="w-full rounded-lg border bg-white px-3.5 py-2 text-sm"
-                      >
-                        <option value="top">Baris Utama</option>
-                        <option value="core">Pengurus Inti</option>
-                      </select>
-                    </div>
-                  </div>
+                  <p className="text-sm text-slate-600">
+                    Unggah foto untuk jabatan <strong>{managementForm.role}</strong>.
+                    Jabatan dan posisi pengurus sudah ditetapkan.
+                  </p>
                   <div>
                     <label className="mb-1 block text-xs font-semibold">
-                      Unggah Foto
+                      Foto {managementForm.role}
                     </label>
                     <input
                       type="file"
@@ -924,39 +824,6 @@ export default function AdminCabinetPage() {
                         Foto saat ini akan dipertahankan jika tidak memilih file baru.
                       </p>
                     )}
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold">
-                      Kutipan
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={managementForm.quote}
-                      onChange={(event) =>
-                        setManagementForm({
-                          ...managementForm,
-                          quote: event.target.value,
-                        })
-                      }
-                      className="w-full rounded-lg border px-3.5 py-2 text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold">
-                      Urutan
-                    </label>
-                    <input
-                      type="number"
-                      min="0"
-                      value={managementForm.sortOrder}
-                      onChange={(event) =>
-                        setManagementForm({
-                          ...managementForm,
-                          sortOrder: event.target.value,
-                        })
-                      }
-                      className="w-full rounded-lg border px-3.5 py-2 text-sm"
-                    />
                   </div>
                 </>
               ) : (
@@ -1082,10 +949,10 @@ export default function AdminCabinetPage() {
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <h3 className="text-sm font-semibold text-slate-800">
-                          Anggota Staf
+                          Foto Anggota Staf
                         </h3>
                         <p className="mt-1 text-xs text-slate-500">
-                          Tambahkan jabatan dan nama anggota yang ditampilkan di halaman Tentang.
+                          Unggah foto saja. Urutan foto mengikuti susunan di sini.
                         </p>
                       </div>
                       <button
@@ -1097,8 +964,8 @@ export default function AdminCabinetPage() {
                               ...current.staffMembers,
                               {
                                 id: crypto.randomUUID(),
-                                role: "",
-                                name: "",
+                                role: "Anggota staf",
+                                name: "Anggota staf",
                                 image: "",
                                 selectedFile: null,
                               },
@@ -1108,7 +975,7 @@ export default function AdminCabinetPage() {
                         className="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
                       >
                         <Plus className="h-4 w-4" />
-                        Tambah Anggota
+                        Tambah Foto
                       </button>
                     </div>
                     {departmentForm.staffMembers.length === 0 ? (
@@ -1120,59 +987,13 @@ export default function AdminCabinetPage() {
                         {departmentForm.staffMembers.map((member, index) => (
                           <div
                             key={member.id}
-                            className="grid items-start gap-3 rounded-lg bg-white p-3 sm:grid-cols-[1fr_1.5fr_1.2fr_auto]"
+                            className="grid items-center gap-3 rounded-lg bg-white p-3 sm:grid-cols-[1fr_auto]"
                           >
-                            <div>
-                              <input
-                                required
-                                value={member.role}
-                                onChange={(event) =>
-                                  setDepartmentForm((current) => ({
-                                    ...current,
-                                    staffMembers: current.staffMembers.map(
-                                      (currentMember) =>
-                                        currentMember.id === member.id
-                                          ? {
-                                              ...currentMember,
-                                              role: event.target.value,
-                                            }
-                                          : currentMember
-                                    ),
-                                  }))
-                                }
-                                placeholder="Jabatan, mis. Kepala Departemen"
-                                aria-label={`Jabatan anggota ${index + 1}`}
-                                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-                              />
-                            </div>
-                            <div>
-                              <input
-                                required
-                                value={member.name}
-                                onChange={(event) =>
-                                  setDepartmentForm((current) => ({
-                                    ...current,
-                                    staffMembers: current.staffMembers.map(
-                                      (currentMember) =>
-                                        currentMember.id === member.id
-                                          ? {
-                                              ...currentMember,
-                                              name: event.target.value,
-                                            }
-                                          : currentMember
-                                    ),
-                                  }))
-                                }
-                                placeholder="Nama anggota"
-                                aria-label={`Nama anggota ${index + 1}`}
-                                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-                              />
-                            </div>
-                            <div className="space-y-2">
+                            <div className="flex items-center gap-3">
                               {member.image && (
                                 <img
                                   src={member.image}
-                                  alt={`Foto ${member.name || `anggota ${index + 1}`}`}
+                                  alt={`Pratinjau foto anggota ${index + 1}`}
                                   loading="lazy"
                                   decoding="async"
                                   className="h-16 w-16 rounded-lg border border-slate-200 object-cover"
