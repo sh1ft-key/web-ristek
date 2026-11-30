@@ -21,7 +21,8 @@
     "next-sanity": "^13.4.0",
     "nextjs-toploader": "^3.9.17",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sweetalert2": "^11.26.26"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",

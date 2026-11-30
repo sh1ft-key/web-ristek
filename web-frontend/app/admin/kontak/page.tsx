@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Search, X, Loader2, ExternalLink, Globe } from "lucide-react";
+import { apiFetch } from "@/lib/client-csrf";
+import { confirmDelete, showError, showSuccess } from "@/lib/sweet-alert";
 
 type Service = { id: string; title: string; department: string; description: string; icon: string; url: string };
 type Social = { id: string; label: string; footerLabel?: string | null; url: string; icon: string; variant?: string | null; description?: string | null };
@@ -27,9 +29,9 @@ export default function AdminKontakPage() {
     setLoading(true);
     try {
       const [serviceResponse, socialResponse, departmentResponse] = await Promise.all([
-        fetch("/api/contact-services"),
-        fetch("/api/social-links"),
-        fetch("/api/department"),
+        apiFetch("/api/contact-services"),
+        apiFetch("/api/social-links"),
+        apiFetch("/api/department"),
       ]);
       if (!serviceResponse.ok || !socialResponse.ok || !departmentResponse.ok) {
         throw new Error("Gagal memuat data kontak atau departemen.");
@@ -53,9 +55,9 @@ export default function AdminKontakPage() {
       setLoading(true);
       try {
         const [serviceResponse, socialResponse, departmentResponse] = await Promise.all([
-          fetch("/api/contact-services"),
-          fetch("/api/social-links"),
-          fetch("/api/department"),
+          apiFetch("/api/contact-services"),
+          apiFetch("/api/social-links"),
+          apiFetch("/api/department"),
         ]);
         if (!serviceResponse.ok || !socialResponse.ok || !departmentResponse.ok) {
           throw new Error("Gagal memuat data kontak atau departemen.");
@@ -94,7 +96,7 @@ export default function AdminKontakPage() {
     const isService = tab === "layanan";
     const url = isService ? (editingId ? `/api/contact-services/${editingId}` : "/api/contact-services") : (editingId ? `/api/social-links/${editingId}` : "/api/social-links");
     try {
-      const res = await fetch(url, { method: editingId ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(isService ? serviceForm : socialForm) });
+      const res = await apiFetch(url, { method: editingId ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(isService ? serviceForm : socialForm) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal menyimpan data");
       setModal(false); await load();
@@ -103,9 +105,22 @@ export default function AdminKontakPage() {
   };
 
   const remove = async (id: string, title: string) => {
-    if (!confirm(`Yakin ingin menghapus "${title}"?`)) return;
-    await fetch(tab === "layanan" ? `/api/contact-services/${id}` : `/api/social-links/${id}`, { method: "DELETE" });
-    await load();
+    const isConfirmed = await confirmDelete(`Hapus "${title}"?`);
+    if (!isConfirmed) return;
+
+    try {
+      const response = await apiFetch(
+        tab === "layanan"
+          ? `/api/contact-services/${id}`
+          : `/api/social-links/${id}`,
+        { method: "DELETE" }
+      );
+      if (!response.ok) throw new Error("Gagal menghapus");
+      await load();
+      await showSuccess("Data berhasil dihapus");
+    } catch {
+      await showError("Gagal menghapus data", "Silakan coba lagi.");
+    }
   };
 
   const filteredServices = services.filter((item) => `${item.title} ${item.department} ${item.url}`.toLowerCase().includes(search.toLowerCase()));

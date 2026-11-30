@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Search, X, Loader2, ImageIcon, FolderOpen, ExternalLink } from "lucide-react";
 import { uploadImage } from "@/lib/upload-image";
+import { apiFetch } from "@/lib/client-csrf";
+import { confirmDelete, showError, showSuccess } from "@/lib/sweet-alert";
 
 type Photo = { id: string; code: string; title: string; category: string; date: string; caption: string; image?: string | null; previewAspect: string };
 type Archive = { id: string; year: string; cabinetName: string; type: string; description: string; link: string };
@@ -28,7 +30,7 @@ export default function AdminGaleriPage() {
 
   const load = async () => {
     setLoading(true);
-    const [photoRes, archiveRes] = await Promise.all([fetch("/api/gallery"), fetch("/api/archives")]);
+    const [photoRes, archiveRes] = await Promise.all([apiFetch("/api/gallery"), apiFetch("/api/archives")]);
     setPhotos(await photoRes.json());
     setArchives(await archiveRes.json());
     setLoading(false);
@@ -37,7 +39,7 @@ export default function AdminGaleriPage() {
   useEffect(() => {
     async function loadInitialData() {
       setLoading(true);
-      const [photoRes, archiveRes] = await Promise.all([fetch("/api/gallery"), fetch("/api/archives")]);
+      const [photoRes, archiveRes] = await Promise.all([apiFetch("/api/gallery"), apiFetch("/api/archives")]);
       setPhotos(await photoRes.json());
       setArchives(await archiveRes.json());
       setLoading(false);
@@ -78,7 +80,7 @@ export default function AdminGaleriPage() {
       }
 
       const payload = isPhoto ? { ...photoForm, image } : archiveForm;
-      const res = await fetch(url, { method: editingId ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const res = await apiFetch(url, { method: editingId ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal menyimpan data");
       setModal(false);
@@ -92,9 +94,20 @@ export default function AdminGaleriPage() {
   };
 
   const remove = async (id: string, title: string) => {
-    if (!confirm(`Yakin ingin menghapus "${title}"?`)) return;
-    await fetch(tab === "foto" ? `/api/gallery/${id}` : `/api/archives/${id}`, { method: "DELETE" });
-    await load();
+    const isConfirmed = await confirmDelete(`Hapus "${title}"?`);
+    if (!isConfirmed) return;
+
+    try {
+      const response = await apiFetch(
+        tab === "foto" ? `/api/gallery/${id}` : `/api/archives/${id}`,
+        { method: "DELETE" }
+      );
+      if (!response.ok) throw new Error("Gagal menghapus");
+      await load();
+      await showSuccess("Data berhasil dihapus");
+    } catch {
+      await showError("Gagal menghapus data", "Silakan coba lagi.");
+    }
   };
 
   const categories = ["SEMUA", ...Array.from(new Set(photos.map((item) => item.category)))];

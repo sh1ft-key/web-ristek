@@ -12,6 +12,8 @@ import {
   X,
   Loader2,
 } from "lucide-react";
+import { apiFetch } from "@/lib/client-csrf";
+import { confirmDelete, showError, showSuccess } from "@/lib/sweet-alert";
 
 type AgendaItem = {
   id: string;
@@ -63,8 +65,8 @@ export default function AdminAgendaPage() {
     setFetchError("");
     try {
       const [agendaResponse, departmentResponse] = await Promise.all([
-        fetch("/api/agendas"),
-        fetch("/api/department"),
+        apiFetch("/api/agendas"),
+        apiFetch("/api/department"),
       ]);
       if (!agendaResponse.ok || !departmentResponse.ok) {
         throw new Error("Gagal memuat agenda atau departemen");
@@ -90,8 +92,8 @@ export default function AdminAgendaPage() {
     async function loadInitialData() {
       try {
         const [agendaResponse, departmentResponse] = await Promise.all([
-          fetch("/api/agendas"),
-          fetch("/api/department"),
+          apiFetch("/api/agendas"),
+          apiFetch("/api/department"),
         ]);
         if (!agendaResponse.ok || !departmentResponse.ok) {
           throw new Error("Gagal memuat agenda atau departemen");
@@ -146,7 +148,7 @@ export default function AdminAgendaPage() {
       const url = editingId ? `/api/agendas/${editingId}` : "/api/agendas";
       const method = editingId ? "PUT" : "POST";
 
-      const res = await fetch(url, {
+      const res = await apiFetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
@@ -165,14 +167,16 @@ export default function AdminAgendaPage() {
   };
 
   const handleDelete = async (id: string, title: string) => {
-    if (!window.confirm(`Yakin ingin menghapus agenda "${title}"?`)) return;
+    const isConfirmed = await confirmDelete(`Hapus agenda "${title}"?`);
+    if (!isConfirmed) return;
 
     try {
-      const res = await fetch(`/api/agendas/${id}`, { method: "DELETE" });
+      const res = await apiFetch(`/api/agendas/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Gagal menghapus");
       setAgendas((prev) => prev.filter((item) => item.id !== id));
+      await showSuccess("Agenda berhasil dihapus");
     } catch {
-      alert("Gagal menghapus agenda. Silakan coba lagi.");
+      await showError("Gagal menghapus agenda", "Silakan coba lagi.");
     }
   };
 

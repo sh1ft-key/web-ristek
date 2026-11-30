@@ -13,6 +13,8 @@ import {
   Landmark,
 } from "lucide-react";
 import { uploadImage } from "@/lib/upload-image";
+import { apiFetch } from "@/lib/client-csrf";
+import { confirmDelete, showError, showSuccess } from "@/lib/sweet-alert";
 
 type Mission = { id: string; content: string; sortOrder: number };
 type Cabinet = { name: string; year: string; vision: string; missions: Mission[] };
@@ -140,9 +142,9 @@ export default function AdminCabinetPage() {
     try {
       const [cabinetResponse, managementResponse, departmentResponse] =
         await Promise.all([
-          fetch("/api/cabinet"),
-          fetch("/api/management"),
-          fetch("/api/department"),
+          apiFetch("/api/cabinet"),
+          apiFetch("/api/management"),
+          apiFetch("/api/department"),
         ]);
       const [cabinetData, managementData, departmentData] = await Promise.all([
         cabinetResponse.json(),
@@ -189,9 +191,9 @@ export default function AdminCabinetPage() {
       try {
         const [cabinetResponse, managementResponse, departmentResponse] =
           await Promise.all([
-            fetch("/api/cabinet"),
-            fetch("/api/management"),
-            fetch("/api/department"),
+            apiFetch("/api/cabinet"),
+            apiFetch("/api/management"),
+            apiFetch("/api/department"),
           ]);
         const [cabinetData, managementData, departmentData] = await Promise.all([
           cabinetResponse.json(),
@@ -235,7 +237,7 @@ export default function AdminCabinetPage() {
     setError("");
     setNotice("");
     try {
-      const response = await fetch("/api/cabinet", {
+      const response = await apiFetch("/api/cabinet", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -358,7 +360,7 @@ export default function AdminCabinetPage() {
             sortOrder: Number(departmentForm.sortOrder),
             staffMembers,
           };
-      const response = await fetch(
+      const response = await apiFetch(
         editingId ? `${endpoint}/${editingId}` : endpoint,
         {
           method: editingId ? "PUT" : "POST",
@@ -390,12 +392,13 @@ export default function AdminCabinetPage() {
     item: Management | Department
   ) => {
     const label = item.name;
-    if (!window.confirm(`Yakin ingin menghapus "${label}"?`)) return;
+    const isConfirmed = await confirmDelete(`Hapus "${label}"?`);
+    if (!isConfirmed) return;
     setError("");
     setNotice("");
     try {
       const endpoint = type === "management" ? "management" : "department";
-      const response = await fetch(`/api/${endpoint}/${item.id}`, {
+      const response = await apiFetch(`/api/${endpoint}/${item.id}`, {
         method: "DELETE",
       });
       const data = await response.json();
@@ -404,12 +407,14 @@ export default function AdminCabinetPage() {
       }
       setNotice("Data berhasil dihapus.");
       await loadData();
+      await showSuccess("Data berhasil dihapus");
     } catch (removeError) {
-      setError(
+      const message =
         removeError instanceof Error
           ? removeError.message
-          : "Gagal menghapus data."
-      );
+          : "Gagal menghapus data.";
+      setError(message);
+      await showError("Gagal menghapus data", message);
     }
   };
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import { cache } from "react";
 import "./globals.css";
+import "sweetalert2/dist/sweetalert2.min.css";
 import SiteHeader from "@/components/Navbar";
 import SiteFooter from "@/components/Footer";
 import { getPageContent, getSiteConfig } from "@/lib/page-content";

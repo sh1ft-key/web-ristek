@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Edit2, ImageIcon, Loader2, Save, Upload, X } from "lucide-react";
 import { uploadImage } from "@/lib/upload-image";
+import { apiFetch } from "@/lib/client-csrf";
 
 const LOGO_KEY = "site_logo_url";
 const ICON_KEY = "site_icon_url";
@@ -34,7 +35,7 @@ export default function GlobalSettingsPage() {
       setLoading(true);
       setLoadError("");
       try {
-        const response = await fetch("/api/content");
+        const response = await apiFetch("/api/content");
         const data = await response.json();
         if (!response.ok) {
           throw new Error(data.error || "Gagal memuat pengaturan global.");
@@ -62,7 +63,7 @@ export default function GlobalSettingsPage() {
     setSaving(true);
     setSaveError("");
     try {
-      const response = await fetch("/api/content", {
+      const response = await apiFetch("/api/content", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, value: editValue }),
@@ -99,7 +100,7 @@ export default function GlobalSettingsPage() {
       const value = await uploadImage(file);
       setUploadingAsset(false);
       const current = settings.find((setting) => setting.key === key);
-      const response = await fetch("/api/content", {
+      const response = await apiFetch("/api/content", {
         method: current ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(

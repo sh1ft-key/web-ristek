@@ -13,6 +13,8 @@ import {
   Loader2,
 } from "lucide-react";
 import { uploadImage } from "@/lib/upload-image";
+import { apiFetch } from "@/lib/client-csrf";
+import { confirmDelete, showError, showSuccess } from "@/lib/sweet-alert";
 
 type ProgramItem = {
   id: string;
@@ -71,7 +73,7 @@ export default function AdminProgramPage() {
     setLoading(true);
     setFetchError("");
     try {
-      const res = await fetch("/api/programs");
+      const res = await apiFetch("/api/programs");
       if (!res.ok) throw new Error("Gagal memuat program");
       const data = await res.json();
       setPrograms(Array.isArray(data) ? data : []);
@@ -88,8 +90,8 @@ export default function AdminProgramPage() {
       setFetchError("");
       try {
         const [programResponse, departmentResponse] = await Promise.all([
-          fetch("/api/programs"),
-          fetch("/api/department"),
+          apiFetch("/api/programs"),
+          apiFetch("/api/department"),
         ]);
         if (!programResponse.ok || !departmentResponse.ok) {
           throw new Error("Gagal memuat program atau departemen");
@@ -161,7 +163,7 @@ export default function AdminProgramPage() {
       const url = editingId ? `/api/programs/${editingId}` : "/api/programs";
       const method = editingId ? "PUT" : "POST";
 
-      const res = await fetch(url, {
+      const res = await apiFetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, image }),
@@ -181,14 +183,21 @@ export default function AdminProgramPage() {
   };
 
   const handleDelete = async (id: string, title: string) => {
-    if (!window.confirm(`Yakin ingin menghapus program "${title}"?`)) return;
+    const isConfirmed = await confirmDelete(
+      `Hapus program "${title}"?`
+    );
+    if (!isConfirmed) return;
 
     try {
-      const res = await fetch(`/api/programs/${id}`, { method: "DELETE" });
+      const res = await apiFetch(`/api/programs/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error("Gagal menghapus");
       setPrograms((prev) => prev.filter((item) => item.id !== id));
+      await showSuccess("Program berhasil dihapus");
     } catch {
-      alert("Gagal menghapus program. Silakan coba lagi.");
+      await showError(
+        "Gagal menghapus program",
+        "Silakan coba lagi."
+      );
     }
   };
 

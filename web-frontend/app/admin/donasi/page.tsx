@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Search, X, Loader2, Megaphone, QrCode, Upload } from "lucide-react";
 import { uploadImage } from "@/lib/upload-image";
+import { apiFetch } from "@/lib/client-csrf";
+import { confirmDelete, showError, showSuccess } from "@/lib/sweet-alert";
 
 type Campaign = { id: string; title: string; image?: string | null; description: string; isActive: boolean };
 type PageContentSetting = { id: string; page: string; key: string; value: string };
@@ -33,8 +35,8 @@ export default function AdminCampaignPage() {
     setLoadError("");
     try {
       const [campaignResponse, contentResponse] = await Promise.all([
-        fetch("/api/campaigns"),
-        fetch("/api/content"),
+        apiFetch("/api/campaigns"),
+        apiFetch("/api/content"),
       ]);
       const [campaignData, contentData] = await Promise.all([
         campaignResponse.json(),
@@ -63,8 +65,8 @@ export default function AdminCampaignPage() {
       setLoading(true);
       try {
         const [campaignResponse, contentResponse] = await Promise.all([
-          fetch("/api/campaigns"),
-          fetch("/api/content"),
+          apiFetch("/api/campaigns"),
+          apiFetch("/api/content"),
         ]);
         const [campaignData, contentData] = await Promise.all([
           campaignResponse.json(),
@@ -98,7 +100,7 @@ export default function AdminCampaignPage() {
     setQrisNotice("");
     try {
       const value = await uploadImage(qrisFile);
-      const response = await fetch("/api/content", {
+      const response = await apiFetch("/api/content", {
         method: qrisSettingId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
@@ -148,7 +150,7 @@ export default function AdminCampaignPage() {
         setUploadingImage(false);
       }
 
-      const res = await fetch(editingId ? `/api/campaigns/${editingId}` : "/api/campaigns", { method: editingId ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, image }) });
+      const res = await apiFetch(editingId ? `/api/campaigns/${editingId}` : "/api/campaigns", { method: editingId ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, image }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal menyimpan kampanye");
       setModal(false);
@@ -162,9 +164,21 @@ export default function AdminCampaignPage() {
   };
 
   const remove = async (item: Campaign) => {
-    if (!confirm(`Yakin ingin menghapus kampanye "${item.title}"?`)) return;
-    await fetch(`/api/campaigns/${item.id}`, { method: "DELETE" });
-    await load();
+    const isConfirmed = await confirmDelete(
+      `Hapus kampanye "${item.title}"?`
+    );
+    if (!isConfirmed) return;
+
+    try {
+      const response = await apiFetch(`/api/campaigns/${item.id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) throw new Error("Gagal menghapus");
+      await load();
+      await showSuccess("Kampanye berhasil dihapus");
+    } catch {
+      await showError("Gagal menghapus kampanye", "Silakan coba lagi.");
+    }
   };
 
   const filtered = campaigns.filter((item) => `${item.title} ${item.description}`.toLowerCase().includes(search.toLowerCase()));

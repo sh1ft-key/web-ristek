@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { Loader2, Save, Edit2, MonitorPlay, PanelRightClose } from "lucide-react";
+import { apiFetch } from "@/lib/client-csrf";
 
 type PageContent = {
   id: string;
@@ -62,7 +63,7 @@ function toYouTubeEmbedUrl(value: string) {
 }
 
 async function loadPageContents(): Promise<PageContent[]> {
-  const response = await fetch("/api/content");
+  const response = await apiFetch("/api/content");
   const data = await response.json();
   if (!response.ok || !Array.isArray(data)) {
     throw new Error(data.error || "Gagal memuat konten halaman.");
@@ -147,7 +148,7 @@ export default function KelolaKontenPage() {
         item.key === HOME_VIDEO_DEFAULT.key
           ? toYouTubeEmbedUrl(editValue)
           : editValue;
-      const response = await fetch("/api/content", {
+      const response = await apiFetch("/api/content", {
         method: item.isNew ? "POST" : "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
